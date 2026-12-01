@@ -50,18 +50,18 @@
         "href": "roadmap.html"
       },
       {
-        "key": "planner",
-        "title": "Treatment Planning Tool",
-        "tagline": "Map your client's risk and protective factors, choose interventions, and build a three-phase plan.",
-        "useWhen": "Sessions 1–4, then as things change",
-        "href": "planning-tool.html"
-      },
-      {
         "key": "safety",
         "title": "Make A Safety Plan",
         "tagline": "Build a safety plan with your client and print a copy for them to keep.",
         "useWhen": "Early on, and whenever risk changes",
         "href": "safety-plan.html"
+      },
+      {
+        "key": "planner",
+        "title": "Treatment Planning Tool",
+        "tagline": "Map your client's risk and protective factors, choose interventions, and build a three-phase plan.",
+        "useWhen": "Sessions 1–4, then as things change",
+        "href": "planning-tool.html"
       },
       {
         "key": "library",
@@ -86,7 +86,7 @@
       },
       {
         "key": "selfcare",
-        "title": "Self-Care & Support",
+        "title": "Therapist Self-Care",
         "tagline": "Grounding practices, self-care tips and a wall of wins, for you.",
         "useWhen": "Any time, not just when things feel hard",
         "href": "self-care.html"

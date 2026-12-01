@@ -3,7 +3,7 @@
     "ecoMapProtectiveLabel": "Protectors",
     "addButtonLabel": "Add",
     "heading": "Treatment Planning Tool",
-    "subheading": "Client Ecological Formulation & Treatment Planner",
+    "subheading": "Client Ecological Formulation & Treatment Plan",
     "rings": [
       {
         "key": "community",
@@ -122,13 +122,11 @@
     },
     "reviewButtonLabel": "Review Plan",
     "reviewHeading": "Review Your Client Ecological Formulation",
-    "centerSub": "current context",
     "intro": "With only 12 sessions, this tool keeps you focused on the core goal of Rise's treatment: reducing suicidal thoughts and behaviors.\n\nFirst, map the risk and protective factors in your client's world, from the individual to the community, to find the right treatment targets. Then choose evidence-based practices for each target to build your plan. ",
     "generateButtonLabel": "Generate Treatment Plan",
     "phase3Checklist": {
       "heading": "Phase 3 Checklist",
       "intro": "Activities to complete before your final session with the client.",
-      "progressLabel": "complete",
       "items": [
         {
           "text": "Assess and consolidate skills, and promote self-efficacy",
@@ -171,11 +169,11 @@
       ]
     },
     "nextButtonLabel": "Next",
-    "phaseCommentPlaceholder": "Add any notes for this phase…",
+    "phaseCommentPlaceholder": "Add any notes for this plan…",
     "riskColumnLabel": "Risk / Vulnerability ",
     "sectionLabel": "Interactive Tool",
     "downloadHint": "Opens your browser's print dialog — choose “Save as PDF” as the destination to download it.",
-    "phaseCommentLabel": "Comments",
+    "phaseCommentLabel": "Notes",
     "orientation": {
       "stepLabel": "Start Here",
       "title": "Start Here",
@@ -194,7 +192,7 @@
         "startLabel": "Start mapping",
         "stepWord": "Part",
         "stepsLabel": "The four parts",
-        "coversLabel": "In the planner",
+        "coversLabel": "In this tool",
         "plannerStepWord": "Step",
         "plannerStepsWord": "Steps"
       },
@@ -204,10 +202,10 @@
           "icon": "ic-layers",
           "title": "Map the factors",
           "shortTitle": "Map the factors",
-          "summary": "Add your client's protective and risk factors at five levels.",
+          "summary": "Add your client's risk and protective factors at five levels.",
           "bullets": [
-            "Start with protective factors.",
-            "Go in any order, and skip any level that doesn’t apply."
+            "Go in any order, and skip any level that doesn’t apply.",
+            "Then see your full map, with all five levels together."
           ],
           "showLevels": true
         },
@@ -215,9 +213,9 @@
           "icon": "ic-star",
           "title": "Choose the top factors",
           "shortTitle": "Top factors",
-          "summary": "Pick the protective factors to amplify and the risk factors to reduce.",
+          "summary": "Pick the risk factors most tied to your client's suicidal thoughts and behaviors.",
           "bullets": [
-            "Drag or click them into the Top Protective and Top Risk boxes.",
+            "Drag or click them into the Top Risk Factors boxes.",
             "These become your treatment targets."
           ],
           "showLevels": false
@@ -226,10 +224,10 @@
           "icon": "ic-tool",
           "title": "Select interventions",
           "shortTitle": "Interventions",
-          "summary": "Choose at least one intervention for each top factor.",
+          "summary": "Choose at least one intervention for each top risk factor.",
           "bullets": [
-            "Start with protective factors. Under each one, Quick Add buttons let you choose how to reinforce it: add it to the safety plan, build self-compassion, put it in a hope kit, or reinforce it generally.",
-            "Pick practices from the Treatment Library, or write in your own."
+            "Pick practices from the Treatment Library, or write in your own.",
+            "Your protective factors are gathered underneath as a reminder: amplify these strengths throughout treatment, and pull them into the safety plan or a hope kit."
           ],
           "showLevels": false
         },
@@ -239,7 +237,7 @@
           "shortTitle": "Review",
           "summary": "Make sure your plan is complete and ready to use.",
           "bullets": [
-            "Review your full plan: your map, your top factors, and the interventions for each. Reorder the factors if your priorities change.",
+            "Review your full plan: your map, your top risk factors and their interventions, your protective factors, and the Phase 3 items. Reorder the factors if your priorities change.",
             "Add notes, then download a PDF or email a de-identified summary."
           ],
           "showLevels": false
@@ -251,11 +249,10 @@
         "buildFrom": 2,
         "buildTo": 4,
         "buildLabel": "Build your plan",
-        "readyLabel": "Plan ready",
         "followLabel": "Follow your plan",
         "buildText": "Get to know your client and build your treatment plan.",
         "followText": "By session 4, you will have a plan to guide sessions 4–12. Things will come up and priorities may shift, so revisit and adjust the plan as you go.",
-        "srText": "Timeline: sessions 2 to 4 build the plan; the plan is ready at session 4; sessions 4 to 12 follow the plan.",
+        "srText": "Sessions 2 to 4: build the plan. Sessions 4 to 12: follow the plan.",
         "sessionsWord": "Sessions"
       }
     },
@@ -267,30 +264,7 @@
     "resetButtonLabel": "Start Over",
     "goal": {
       "label": "Goal",
-      "statement": "Reduce the client's suicidal thoughts and behaviors",
-      "steps": {
-        "ring": "As you map this level, ask: what here protects the client, and what raises their suicidal thoughts and behaviors?",
-        "topFactors": "Choose the factors most closely tied to the client's suicidal thoughts and behaviors. These become the focus of treatment.",
-        "resourcePlan": "Pick interventions that strengthen what protects the client, and that target what drives their suicidal thoughts and behaviors.",
-        "review": "Every phase of this plan works toward one outcome: reducing the client's suicidal thoughts and behaviors.",
-        "orientation": "Keep one question in mind as you go: what raises or lowers this client's suicidal thoughts and behaviors?"
-      },
-      "focusLabel": "In this phase",
-      "checkLabel": "Check",
-      "phases": [
-        {
-          "focus": "Understand what is driving the client's suicidal thoughts and behaviors, and keep them safe while you work on them. Assess current risk, build a safety plan together, and map the factors that raise and lower them.",
-          "check": "Do I know what is driving this client's suicidal thoughts and behaviors, and is a safety plan in place?"
-        },
-        {
-          "focus": "Give the client skills to manage suicidal thoughts when they show up and lower them over time. Teach and practice emotion regulation, problem-solving, and support-seeking, aimed at the top factors you identified.",
-          "check": "Is the client using these skills when suicidal thoughts or urges come up?"
-        },
-        {
-          "focus": "Make the reduction in suicidal thoughts and behaviors last after Rise ends. Consolidate skills, re-screen to measure change since intake, update the safety plan, and link the client to their next step in care.",
-          "check": "Have the client's suicidal thoughts and behaviors decreased since intake, and is care in place to keep it that way?"
-        }
-      ]
+      "statement": "Reduce the client's suicidal thoughts and behaviors"
     },
     "stepHint": "Enter as many or as few factors as apply at this level — you can leave it blank and move on if it isn't relevant to this client.",
     "reviewIntro": "Here's the full map from what you entered. Add, remove, or adjust anything before generating the plan.",
@@ -316,10 +290,6 @@
       "text": "Browse the Treatment Library",
       "hint": "Opens in a new tab, so you won't lose your progress here."
     },
-    "strengthsFirst": {
-      "heading": "Lead with strengths",
-      "text": "Protective factors come first throughout this tool. Amplifying your client's strengths, and reinforcing what's already working, is empowering for them and builds hope for better outcomes."
-    },
     "factorGroups": {
       "protective": {
         "heading": "Protective factors to amplify",
@@ -330,27 +300,28 @@
         "hint": "What raises your client's suicide risk and needs attention."
       }
     },
-    "topFactorsHint": "Drag, or click, your top protective and risk factors into the boxes below. Start with the strengths you want to amplify. At least 3 of each is a good start; add more with the + button or by dropping in extra factors from the lists above.",
-    "protectiveQuickAddLabel": "Quick add",
-    "protectiveQuickAdds": [
-      {
-        "label": "Integrate into the safety plan",
-        "safetyPlan": true
-      },
-      {
-        "label": "Self compassion",
-        "safetyPlan": false
-      },
-      {
-        "label": "Pull into hope kit",
-        "safetyPlan": false
-      },
-      {
-        "label": "Reinforce generally",
-        "safetyPlan": false
-      }
-    ],
-    "exampleSelectLabel": "Or pick a common example…"
+    "topFactorsHint": "Drag, or click, the risk factors most tied to your client's suicidal thoughts and behaviors into the boxes below. These become your treatment targets. At least 3 is a good start; add more with the + button.",
+    "exampleSelectLabel": "Or pick a common example…",
+    "stbLabel": "Suicidal thoughts and behaviors",
+    "fullMap": {
+      "stepLabel": "Full Map",
+      "title": "Your Full Map",
+      "hint": "Here is everything you mapped, all five levels together. Click a circle to see the factors in it.",
+      "prompt": "Click a circle on the map, or a level above, to see the factors in it.",
+      "levelsLabel": "Levels",
+      "riskLabel": "Risk factors",
+      "protectiveLabel": "Protective factors",
+      "noneLabel": "None mapped at this level."
+    },
+    "interventionsHint": "Type to choose a strategy or practice for each top risk factor below, or write in your own. Add as many as you need per factor.",
+    "protectiveReminder": {
+      "heading": "Your protective factors",
+      "text": "You mapped these as protective factors. Remember to amplify these strengths throughout your entire treatment. You can also pull these protective factors into your safety plan or into a hope kit!",
+      "emptyText": "No protective factors mapped yet. Add some on the level steps to see them here.",
+      "safetyPlanLinkText": "Make A Safety Plan",
+      "hopeKitLinkText": "Hope Box in the Treatment Library",
+      "hopeKitPractice": "Hope Box"
+    }
   },
   "resourceCategories": [
     {

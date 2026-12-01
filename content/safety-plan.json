@@ -67,7 +67,7 @@
     "emptyStateText": "Nothing entered yet — fill in at least one step to download or print the plan.",
     "fromPlanner": {
       "heading": "From your Treatment Planning Tool",
-      "intro": "Protective factors you chose to integrate into the safety plan. Add each one to the step where it fits.",
+      "intro": "Protective factors you mapped in the Treatment Planning Tool. Add any that fit to this step.",
       "addLabel": "Add to",
       "addedLabel": "Added"
     }

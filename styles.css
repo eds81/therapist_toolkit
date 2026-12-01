@@ -3198,3 +3198,75 @@ a.sc-item-link:focus-visible { outline: 3px solid var(--yellow); outline-offset:
 @keyframes poPinDrop { 0% { opacity: 0; transform: translateY(-14px) scale(.6); } 70% { opacity: 1; transform: translateY(0) scale(1.08); } 100% { opacity: 1; transform: none; } }
 .po-tl-pin { transform-origin: 50% 100%; }
 .po-timeline.is-playing .po-tl-pin { animation: poPinDrop .5s ease-out 1.1s both; }
+
+/* =============================================
+   TREATMENT PLANNING TOOL — CU Boulder pilot changes
+   ============================================= */
+/* Each level's own instruction is the thing to read on its step: blue, and
+   bolder than the step hint under it (the separate goal box was removed). */
+.planner-step-header .planner-step-definition {
+  background: var(--teal-light); border-left: 4px solid var(--teal); color: var(--teal-dark);
+  font-weight: 700; font-size: 16px; margin-bottom: 10px;
+}
+
+/* The center of the map: suicidal thoughts and behaviors, inside the client ring */
+.planner-stb circle { fill: #C0392B; stroke: #FFFFFF; stroke-width: 3; }
+.planner-stb text { font-family: var(--font); font-size: 11.5px; font-weight: 900; fill: #FFFFFF; letter-spacing: .01em; }
+
+/* Step 7: the full map — click a circle (or a level) to see what's in it */
+.planner-ecomap-wrap.is-fullmap .planner-ring,
+.planner-ecomap-wrap.is-fullmap .planner-ring-label,
+.planner-ecomap-wrap.is-fullmap .planner-stb,
+.planner-ecomap-wrap.is-fullmap .eco-pill { cursor: pointer; }
+.planner-fullmap-panel { background: var(--white); border: 1px solid var(--cream-dark); border-radius: var(--radius); padding: 18px 20px 20px; margin: 4px 0 20px; }
+.fullmap-levels { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.fullmap-level {
+  display: inline-flex; align-items: center; gap: 6px; font: inherit; font-size: 13px; font-weight: 800;
+  color: var(--teal-dark); background: var(--cream); border: 2px solid transparent; border-radius: 100px;
+  padding: 6px 12px; cursor: pointer; transition: background .15s, border-color .15s;
+}
+.fullmap-level svg { stroke: currentColor; }
+.fullmap-level:hover { background: var(--teal-light); }
+.fullmap-level.is-active { background: var(--teal-light); border-color: var(--teal); }
+.fullmap-count { font-size: 11px; font-weight: 900; background: var(--white); color: var(--text-mid); border-radius: 100px; padding: 1px 7px; }
+.fullmap-detail h4 { font-size: 17px; color: var(--text); margin: 0 0 4px; }
+.fullmap-def { font-size: 14px; color: var(--teal-dark); font-weight: 700; margin: 0 0 12px; max-width: 760px; }
+.fullmap-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.fullmap-col h5 { font-size: 12px; font-weight: 900; text-transform: uppercase; letter-spacing: .05em; margin: 0 0 8px; }
+.fullmap-col-risk h5 { color: #C0392B; }
+.fullmap-col-protective h5 { color: var(--green-dark); }
+.fullmap-col ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.fullmap-none { font-size: 13px; color: var(--text-light); font-style: italic; margin: 0; }
+.fullmap-prompt { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700; color: var(--text-mid); margin: 0; }
+.fullmap-prompt svg { stroke: var(--teal); flex-shrink: 0; }
+@media (max-width: 640px) { .fullmap-cols { grid-template-columns: 1fr; } }
+
+/* Step 8: top risk factors only — the list and the boxes side by side */
+.planner-topfactors-risk-only { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.planner-topfactors-risk-only .planner-topfactors-pool,
+.planner-topfactors-risk-only .planner-topfactors-slots { grid-template-columns: 1fr; margin-bottom: 0; }
+@media (max-width: 760px) { .planner-topfactors-risk-only { grid-template-columns: 1fr; } }
+
+/* Protective factors: a reminder to amplify them (Select Interventions and the Treatment Plan) */
+.planner-protective-reminder {
+  background: var(--green-light); border: 1px solid #BEE0B7; border-left: 5px solid var(--green-dark);
+  border-radius: var(--radius-sm); padding: 16px 18px; margin: 20px 0;
+}
+.planner-protective-reminder:empty { display: none; }
+.protective-reminder-head { display: flex; gap: 12px; align-items: flex-start; }
+.protective-reminder-icon { flex-shrink: 0; width: 34px; height: 34px; border-radius: 50%; background: var(--white); display: flex; align-items: center; justify-content: center; }
+.protective-reminder-icon svg { stroke: var(--green-dark); }
+.protective-reminder-head h4 { font-size: 16px; color: #2F5A27; margin: 2px 0 4px; }
+.protective-reminder-head p { font-size: 14px; color: var(--text); line-height: 1.55; margin: 0; max-width: 760px; }
+.protective-reminder-list { list-style: none; margin: 12px 0 0 46px; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.protective-reminder-empty { font-size: 13px; font-style: italic; color: var(--text-mid); margin: 10px 0 0 46px; }
+.protective-reminder-links { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 12px 0 0 46px; }
+.protective-reminder-links a { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 800; color: var(--teal-dark); }
+.protective-reminder-links a svg { stroke: currentColor; }
+@media (max-width: 640px) {
+  .protective-reminder-list, .protective-reminder-empty, .protective-reminder-links { margin-left: 0; }
+}
+
+/* Phase 3 items on the Treatment Plan: listed, not checked off */
+.planner-checklist-row { display: flex; align-items: flex-start; gap: 12px; }
+.planner-checklist-item:hover { border-color: var(--cream-dark); }

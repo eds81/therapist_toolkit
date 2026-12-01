@@ -253,12 +253,8 @@ function render(data) {
   const phases = (data.toolkit && data.toolkit.tabs.roadmap.phases) || [];
   const ext = data.planner && data.planner.extension;
 
-  document.getElementById('roadmapLabel').textContent = page.sectionLabel;
   document.getElementById('roadmapHeading').textContent = page.heading;
   document.getElementById('roadmapIntro').textContent = page.intro;
-  const top = document.getElementById('roadmapCtaTop');
-  top.href = page.cta.href;
-  top.innerHTML = `${icon('ic-target', 'icon-sm')}${escapeHtml(page.cta.buttonText)} ${icon('i-arrow-right', 'icon-xs')}`;
 
   const toolByKey = {};
   ((data.tour && data.tour.tools) || []).forEach(t => { toolByKey[t.key] = t; });

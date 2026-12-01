@@ -1,7 +1,7 @@
 {
   "selfCarePage": {
-    "sectionLabel": "Self-Care and Support",
-    "heading": "Self-Care and Support",
+    "sectionLabel": "Therapist Self-Care",
+    "heading": "Therapist Self-Care",
     "concern": "This work takes a personal toll.",
     "intro": "Working with youth at risk for suicide is some of the hardest clinical work there is. These tools help you spot burnout early, build resilience into your practice, provide tips and tricks from your peers, and let you schedule a consultation call with our licensed clinical psychologist.",
     "quote": {
@@ -105,7 +105,7 @@
       ]
     },
     "gate": {
-      "heading": "Self-Care and Support",
+      "heading": "Therapist Self-Care",
       "intro": "Enter password to continue",
       "label": "Password",
       "buttonLabel": "Continue",

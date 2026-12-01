@@ -155,25 +155,18 @@ function initSafetyPlan() {
   }
 
   // ── From the Treatment Planning Tool ──
-  // Protective factors marked "Integrate into the safety plan" on the
-  // planner's Select Interventions step (read from this browser's saved
-  // planner progress), each with a button to add it to the current step.
+  // Every protective factor mapped in the planner (read from this browser's
+  // saved planner progress), each with a button to add it to the current step.
   const PLANNER_STORAGE_KEY = 'therapistToolkitPlannerState';
   function plannerSafetyFactors() {
     const planner = spState.data.planner || {};
-    const option = (planner.protectiveQuickAdds || []).find(q => q && q.safetyPlan);
-    if (!option) return [];
     let saved = null;
     try { saved = JSON.parse(localStorage.getItem(PLANNER_STORAGE_KEY) || 'null'); } catch (e) { /* ignore */ }
     if (!saved || !saved.factors) return [];
-    const byFactor = saved.interventionsByFactor || {};
     const list = [];
     (planner.rings || []).forEach(r => {
       const factors = (saved.factors[r.key] && saved.factors[r.key].protective) || [];
-      factors.forEach(f => {
-        const picked = byFactor[f.id] || byFactor[String(f.id)] || [];
-        if (f && f.text && picked.includes(option.label)) list.push({ text: f.text, ringLabel: r.label });
-      });
+      factors.forEach(f => { if (f && f.text) list.push({ text: f.text, ringLabel: r.label }); });
     });
     return list;
   }

@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=99" />
+  <link rel="stylesheet" href="styles.css?v=101" />
 </head>
 <body>
 <script src="icons.js?v=5"></script>
@@ -88,24 +88,24 @@
   <nav class="nav-tools" aria-label="Toolkit tools">
     <div class="nav-tools-inner">
       <a href="roadmap.html" class="nav-tool"><svg class="icon" aria-hidden="true"><use href="#ic-map"/></svg><span>Treatment Roadmap</span></a>
-      <a href="planning-tool.html" class="nav-tool active" aria-current="page"><svg class="icon" aria-hidden="true"><use href="#ic-target"/></svg><span>Treatment Planning Tool</span></a>
       <a href="safety-plan.html" class="nav-tool"><svg class="icon" aria-hidden="true"><use href="#ic-shield"/></svg><span>Make A Safety Plan</span></a>
+      <a href="planning-tool.html" class="nav-tool active" aria-current="page"><svg class="icon" aria-hidden="true"><use href="#ic-target"/></svg><span>Treatment Planning Tool</span></a>
       <a href="resource-library.html" class="nav-tool"><svg class="icon" aria-hidden="true"><use href="#ic-book-open"/></svg><span>Treatment Library</span></a>
       <a href="find-referral.html" class="nav-tool"><svg class="icon" aria-hidden="true"><use href="#ic-map-pin"/></svg><span>Community Resources</span></a>
       <a href="schools.html" class="nav-tool"><svg class="icon" aria-hidden="true"><use href="#ic-school"/></svg><span>Navigating Schools</span></a>
-      <a href="self-care.html" class="nav-tool"><svg class="icon" aria-hidden="true"><use href="#ic-heart"/></svg><span>Self-Care &amp; Support</span></a>
+      <a href="self-care.html" class="nav-tool"><svg class="icon" aria-hidden="true"><use href="#ic-heart"/></svg><span>Therapist Self-Care</span></a>
       <a href="consultation.html" class="nav-tool"><svg class="icon" aria-hidden="true"><use href="#ic-message"/></svg><span>Consultation</span></a>
     </div>
   </nav>
   <div class="nav-mobile" id="navMobile">
     <span class="nav-mobile-label">Toolkit tools</span>
     <a href="roadmap.html"><svg class="icon" aria-hidden="true"><use href="#ic-map"/></svg><span>Treatment Roadmap</span></a>
-    <a href="planning-tool.html" class="active" aria-current="page"><svg class="icon" aria-hidden="true"><use href="#ic-target"/></svg><span>Treatment Planning Tool</span></a>
     <a href="safety-plan.html"><svg class="icon" aria-hidden="true"><use href="#ic-shield"/></svg><span>Make A Safety Plan</span></a>
+    <a href="planning-tool.html" class="active" aria-current="page"><svg class="icon" aria-hidden="true"><use href="#ic-target"/></svg><span>Treatment Planning Tool</span></a>
     <a href="resource-library.html"><svg class="icon" aria-hidden="true"><use href="#ic-book-open"/></svg><span>Treatment Library</span></a>
     <a href="find-referral.html"><svg class="icon" aria-hidden="true"><use href="#ic-map-pin"/></svg><span>Community Resources</span></a>
     <a href="schools.html"><svg class="icon" aria-hidden="true"><use href="#ic-school"/></svg><span>Navigating Schools</span></a>
-    <a href="self-care.html"><svg class="icon" aria-hidden="true"><use href="#ic-heart"/></svg><span>Self-Care &amp; Support</span></a>
+    <a href="self-care.html"><svg class="icon" aria-hidden="true"><use href="#ic-heart"/></svg><span>Therapist Self-Care</span></a>
     <a href="consultation.html"><svg class="icon" aria-hidden="true"><use href="#ic-message"/></svg><span>Consultation</span></a>
     <a href="about.html" class="nav-mobile-about"><svg class="icon" aria-hidden="true"><use href="#ic-info"/></svg><span>About Our Partnership</span></a>
   </div>
@@ -120,8 +120,6 @@
     <div class="planner-intro" data-fade data-delay="2" id="plannerIntro"></div>
     <!-- Back to the high-level overview on its own tab -->
     <p class="planner-roadmap-link" data-fade data-delay="2" id="plannerRoadmapLink"></p>
-    <!-- Lead with strengths: protective factors come first throughout the tool -->
-    <div class="planner-strengths" data-fade data-delay="2" id="plannerStrengths" hidden></div>
     <div class="goal-banner" data-goal-banner="planner" hidden></div>
   </div>
 </section>
@@ -140,40 +138,23 @@
 
     <div class="planner-step-header" id="plannerStepHeader">
       <h3 id="plannerStepTitle"></h3>
-      <!-- The level's definition (same text as on Start Here) on its own step -->
+      <!-- The level's definition (same text as on Start Here), highlighted on its own step -->
       <p class="planner-step-definition" id="plannerStepDefinition" hidden></p>
       <p id="plannerStepHint"></p>
-      <p class="planner-step-goal" id="plannerStepGoal"></p>
     </div>
 
-    <!-- Only shown on Review — an at-a-glance Phase 1/2/3 strip. All three
-         cards look the same until hovered/focused or clicked; clicking one
-         jumps to that phase's section below (see initPhaseStripNav). -->
-    <div class="planner-phase-strip" id="plannerPriorityStrip" hidden></div>
-
-    <!-- STEP 1: START HERE — orientation to the tool, the five levels, and the ecosystem -->
+    <!-- STEP 1: START HERE — orientation to the tool and the five levels -->
     <div class="planner-orient" id="plannerOrientationSection" hidden></div>
 
+    <!-- STEPS 2–6: one level at a time; risk factors on the left, protective on the right -->
     <div class="planner-layout" id="plannerLayout">
-      <div class="planner-col planner-col-protective">
-        <h3 class="planner-col-heading planner-col-heading-protective" id="plannerProtectiveLabel"></h3>
-        <div class="planner-rows" id="plannerProtectiveRows"></div>
-      </div>
       <div class="planner-col planner-col-risk">
         <h3 class="planner-col-heading planner-col-heading-risk" id="plannerRiskLabel"></h3>
         <div class="planner-rows" id="plannerRiskRows"></div>
       </div>
-    </div>
-
-    <!-- Only shown on Review — the step header above already covers steps 1–7,
-         and the map/factors below belong conceptually under Phase 1. -->
-    <div class="planner-review-phase-head planner-review-phase-head-1" id="plannerReviewPhase1Head" hidden>
-      <span class="planner-review-phase-num">1</span>
-      <span class="planner-review-phase-icon" aria-hidden="true"><svg class="icon"><use href="#ic-search"/></svg></span>
-      <div>
-        <h3 id="plannerPhase1Title"></h3>
-        <span class="planner-review-phase-sessions" id="plannerPhase1Sessions"></span>
-        <p class="planner-review-phase-goal" id="plannerPhase1Goal"></p>
+      <div class="planner-col planner-col-protective">
+        <h3 class="planner-col-heading planner-col-heading-protective" id="plannerProtectiveLabel"></h3>
+        <div class="planner-rows" id="plannerProtectiveRows"></div>
       </div>
     </div>
 
@@ -182,43 +163,39 @@
          reuses identically for the printed/downloaded plan. -->
     <div class="planner-ecomap-wrap" id="plannerEcoMapWrap">
       <div class="planner-ecomap-titles">
-        <span class="planner-ecomap-title planner-ecomap-title-protective" id="plannerEcoMapProtectiveTitle"></span>
         <span class="planner-ecomap-title planner-ecomap-title-risk" id="plannerEcoMapRiskTitle"></span>
+        <span class="planner-ecomap-title planner-ecomap-title-protective" id="plannerEcoMapProtectiveTitle"></span>
       </div>
       <div id="plannerEcoMap"></div>
     </div>
 
-    <!-- STEP 6: TOP CONTRIBUTORS — drag/click the top protective + top risk factors (protective first) -->
-    <div class="planner-topfactors" id="plannerTopFactorsSection" hidden>
+    <!-- STEP 7: THE FULL MAP — every level together; click a circle (or a
+         level button) to see the factors in it -->
+    <div class="planner-fullmap-panel" id="plannerFullMapPanel" hidden></div>
+
+    <!-- STEP 8: TOP FACTORS — drag/click the top risk factors (the treatment targets) -->
+    <div class="planner-topfactors planner-topfactors-risk-only" id="plannerTopFactorsSection" hidden>
       <div class="planner-topfactors-pool">
         <div class="planner-pool-col">
-          <h4 class="planner-pool-heading planner-col-heading-protective">All Protective Factors</h4>
-          <div class="planner-pool" id="plannerProtectivePool"></div>
-        </div>
-        <div class="planner-pool-col">
-          <h4 class="planner-pool-heading planner-col-heading-risk">All Risk Factors</h4>
+          <h4 class="planner-pool-heading planner-col-heading-risk" id="plannerRiskPoolHeading">All Risk Factors</h4>
           <div class="planner-pool" id="plannerRiskPool"></div>
         </div>
       </div>
       <div class="planner-topfactors-slots">
         <div class="planner-slots-col">
-          <h4 class="planner-pool-heading planner-col-heading-protective">Top Protective Factors</h4>
-          <div class="planner-slots" id="plannerProtectiveSlots" data-valence="protective"></div>
-        </div>
-        <div class="planner-slots-col">
-          <h4 class="planner-pool-heading planner-col-heading-risk">Top Risk Factors</h4>
+          <h4 class="planner-pool-heading planner-col-heading-risk" id="plannerRiskSlotsHeading">Top Risk Factors</h4>
           <div class="planner-slots" id="plannerRiskSlots" data-valence="risk"></div>
         </div>
       </div>
     </div>
 
-    <!-- STEP 7: PHASE 2 — SELECT INTERVENTION — each top factor gets its own
-         intervention picker (dropdown + write-in), so every factor ends up
-         with at least one assigned strategy/practice (multiple allowed) -->
+    <!-- STEP 9: SELECT INTERVENTIONS — each top risk factor gets its own picker
+         (dropdown + write-in); protective factors follow as a reminder -->
     <div class="intervention-step" id="plannerResourcePlanSection" hidden>
       <!-- Opens in a new tab so the plan in progress isn't lost -->
       <p class="planner-library-link" id="plannerLibraryLink"></p>
       <div id="interventionFactorsList" class="intervention-factors-list"></div>
+      <div class="planner-protective-reminder" id="plannerProtectiveReminder"></div>
     </div>
 
     <div class="planner-step-nav" id="plannerStepNav">
@@ -228,44 +205,18 @@
 
     <p class="planner-empty-state" id="plannerEmptyState"></p>
 
+    <!-- STEP 10: TREATMENT PLAN — factors, risk interventions, the protective
+         reminder, then the end-of-treatment items -->
     <div class="planner-output" id="plannerOutput" hidden>
       <div class="planner-output-block" id="plannerOutputTopPlan"></div>
+      <div class="planner-output-block" id="plannerOutputInterventions"></div>
+      <p class="sr-only" id="plannerReorderAnnounce" aria-live="polite"></p>
+      <div class="planner-protective-reminder" id="plannerOutputProtective"></div>
+      <div class="planner-output-block planner-checklist" id="plannerPhase3Checklist"></div>
+      <div class="planner-extension planner-extension-3" id="plannerPhase3Extension"></div>
       <div class="planner-phase-comment" id="plannerPhase1Comment">
         <label for="plannerPhase1CommentInput" id="plannerPhase1CommentLabel"></label>
         <textarea id="plannerPhase1CommentInput" class="planner-phase-comment-input" data-phase-index="0" rows="3"></textarea>
-      </div>
-
-      <div class="planner-review-phase-head planner-review-phase-head-2" id="plannerReviewPhase2Head">
-        <span class="planner-review-phase-num">2</span>
-      <span class="planner-review-phase-icon" aria-hidden="true"><svg class="icon"><use href="#ic-tool"/></svg></span>
-        <div>
-          <h3 id="plannerPhase2Title"></h3>
-          <span class="planner-review-phase-sessions" id="plannerPhase2Sessions"></span>
-        <p class="planner-review-phase-goal" id="plannerPhase2Goal"></p>
-        </div>
-      </div>
-      <div class="planner-output-block" id="plannerOutputInterventions"></div>
-      <p class="sr-only" id="plannerReorderAnnounce" aria-live="polite"></p>
-      <div class="planner-extension" id="plannerPhase2Extension"></div>
-      <div class="planner-phase-comment" id="plannerPhase2Comment">
-        <label for="plannerPhase2CommentInput" id="plannerPhase2CommentLabel"></label>
-        <textarea id="plannerPhase2CommentInput" class="planner-phase-comment-input" data-phase-index="1" rows="3"></textarea>
-      </div>
-
-      <div class="planner-review-phase-head planner-review-phase-head-3" id="plannerReviewPhase3Head">
-        <span class="planner-review-phase-num">3</span>
-      <span class="planner-review-phase-icon" aria-hidden="true"><svg class="icon"><use href="#ic-flag"/></svg></span>
-        <div>
-          <h3 id="plannerPhase3Title"></h3>
-          <span class="planner-review-phase-sessions" id="plannerPhase3Sessions"></span>
-        <p class="planner-review-phase-goal" id="plannerPhase3Goal"></p>
-        </div>
-      </div>
-      <div class="planner-output-block planner-checklist" id="plannerPhase3Checklist"></div>
-      <div class="planner-extension planner-extension-3" id="plannerPhase3Extension"></div>
-      <div class="planner-phase-comment" id="plannerPhase3Comment">
-        <label for="plannerPhase3CommentInput" id="plannerPhase3CommentLabel"></label>
-        <textarea id="plannerPhase3CommentInput" class="planner-phase-comment-input" data-phase-index="2" rows="3"></textarea>
       </div>
       <div class="planner-output-block">
         <div class="planner-actions" id="plannerActions" hidden>
@@ -292,7 +243,7 @@
 
 <script src="content-loader.js?v=4"></script>
 <script src="characters.js?v=2"></script>
-<script src="planner.js?v=92"></script>
+<script src="planner.js?v=93"></script>
 <script src="goal-banner.js?v=3"></script>
 <script src="nav-labels.js?v=1"></script>
 </body>

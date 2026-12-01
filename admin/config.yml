@@ -347,8 +347,8 @@ collections:
               - {label: "Protective Column Label", name: "protectiveColumnLabel", widget: "string"}
               - {label: "Eco Map Risk Title (left side of the circle map)", name: "ecoMapRiskLabel", widget: "string"}
               - {label: "Eco Map Protective Title (right side of the circle map)", name: "ecoMapProtectiveLabel", widget: "string"}
-              - {label: "Center Label", name: "centerLabel", widget: "string"}
-              - {label: "Center Sub-label", name: "centerSub", widget: "string"}
+              - {label: "Client ring label (on the map)", name: "centerLabel", widget: "string"}
+              - {label: "Center bubble (inside the client ring)", name: "stbLabel", widget: "string"}
               - label: "Ecological Levels (fixed set of 5 — do not add or remove; order matters)"
                 name: "rings"
                 widget: "list"
@@ -377,7 +377,7 @@ collections:
                       - {label: "Last Slide Button", name: "startLabel", widget: "string"}
                       - {label: "'Part' word (as in 'Part 2 of 4')", name: "stepWord", widget: "string"}
                       - {label: "Part strip label (for screen readers)", name: "stepsLabel", widget: "string"}
-                      - {label: "'In the planner' label (before each part's step links)", name: "coversLabel", widget: "string"}
+                      - {label: "'In this tool' label (before each part's step links)", name: "coversLabel", widget: "string"}
                       - {label: "'Step' word (as in 'Step 7')", name: "plannerStepWord", widget: "string"}
                       - {label: "'Steps' word (as in 'Steps 2–6')", name: "plannerStepsWord", widget: "string"}
                   - label: "When to use this tool (timeline at the top of Start Here)"
@@ -389,7 +389,6 @@ collections:
                       - {label: "Build the plan from session", name: "buildFrom", widget: "number", value_type: "int", min: 1}
                       - {label: "Plan ready by session", name: "buildTo", widget: "number", value_type: "int", min: 1}
                       - {label: "'Build your plan' label", name: "buildLabel", widget: "string"}
-                      - {label: "'Plan ready' label", name: "readyLabel", widget: "string"}
                       - {label: "'Follow your plan' label", name: "followLabel", widget: "string"}
                       - {label: "'Sessions' word on the two cards", name: "sessionsWord", widget: "string"}
                       - {label: "Build text", name: "buildText", widget: "text"}
@@ -419,13 +418,19 @@ collections:
                       - {label: "'Protective example' Label", name: "protectiveLabel", widget: "string"}
               - {label: "'Any order' note (shown on the five level steps)", name: "levelOrderNote", widget: "string"}
               - {label: "Common-example dropdown prompt (five level steps)", name: "exampleSelectLabel", widget: "string"}
-              - label: "Lead with Strengths note (under the intro — protective factors come first throughout the tool)"
-                name: "strengthsFirst"
+              - label: "Step 7: Full Map (all five levels together; click a circle to see its factors)"
+                name: "fullMap"
                 widget: "object"
                 fields:
-                  - {label: "Heading", name: "heading", widget: "string"}
-                  - {label: "Text", name: "text", widget: "text"}
-              - label: "Factor group headings (Select Interventions and the Treatment Plan; protective first)"
+                  - {label: "Stepper Label", name: "stepLabel", widget: "string"}
+                  - {label: "Step Title", name: "title", widget: "string"}
+                  - {label: "Step Hint", name: "hint", widget: "text"}
+                  - {label: "Prompt (before a level is picked)", name: "prompt", widget: "string"}
+                  - {label: "Level buttons label (for screen readers)", name: "levelsLabel", widget: "string"}
+                  - {label: "'Risk factors' heading", name: "riskLabel", widget: "string"}
+                  - {label: "'Protective factors' heading", name: "protectiveLabel", widget: "string"}
+                  - {label: "Text when a level has none", name: "noneLabel", widget: "string"}
+              - label: "Factor group headings (Select Interventions and the Treatment Plan; only the Risk heading shows now)"
                 name: "factorGroups"
                 widget: "object"
                 fields:
@@ -442,14 +447,17 @@ collections:
                       - {label: "Heading", name: "heading", widget: "string"}
                       - {label: "Hint", name: "hint", widget: "string", required: false}
               - {label: "Top Factors step hint", name: "topFactorsHint", widget: "text"}
-              - {label: "Quick Add label (Select Interventions, protective factors)", name: "protectiveQuickAddLabel", widget: "string"}
-              - label: "Quick Add options for protective factors (Select Interventions)"
-                name: "protectiveQuickAdds"
-                widget: "list"
-                summary: "{{label}}"
+              - {label: "Select Interventions step hint", name: "interventionsHint", widget: "text"}
+              - label: "Protective factors reminder (under Select Interventions and on the Treatment Plan)"
+                name: "protectiveReminder"
+                widget: "object"
                 fields:
-                  - {label: "Option", name: "label", widget: "string"}
-                  - {label: "Sends the factor to the Make A Safety Plan tool", name: "safetyPlan", widget: "boolean", default: false, hint: "Turn on for 'Integrate into the safety plan' only."}
+                  - {label: "Heading", name: "heading", widget: "string"}
+                  - {label: "Text", name: "text", widget: "text"}
+                  - {label: "Text when none are mapped", name: "emptyText", widget: "string"}
+                  - {label: "Safety plan link text", name: "safetyPlanLinkText", widget: "string"}
+                  - {label: "Hope kit link text", name: "hopeKitLinkText", widget: "string"}
+                  - {label: "Treatment Library practice the hope kit link opens", name: "hopeKitPractice", widget: "string"}
               - label: "Treatment Library link (top of Select Interventions; opens in a new tab)"
                 name: "libraryLink"
                 widget: "object"
@@ -462,7 +470,7 @@ collections:
                 fields:
                   - {label: "Link Text", name: "text", widget: "string"}
                   - {label: "Hint (beside the link)", name: "hint", widget: "string", required: false}
-              - label: "File an Extension (Rise portal link: suggested in Phase 2, a button in Phase 3; also shown on the Treatment Roadmap)"
+              - label: "File an Extension (Rise portal link: a button under the Phase 3 items on the Treatment Plan, and links on the Treatment Roadmap's Phase 2 and 3 cards)"
                 name: "extension"
                 widget: "object"
                 fields:
@@ -496,36 +504,18 @@ collections:
                   - {label: "Button Label", name: "buttonLabel", widget: "string"}
                   - {label: "Email Address", name: "address", widget: "string"}
                   - {label: "Hint Text", name: "hint", widget: "text"}
-              - label: "Treatment Goal (reducing suicidal thoughts and behaviors — shown on every step, under each phase on Review, and in the PDF/email)"
+              - label: "Treatment Goal (in the printed plan and email; the goal card at the top of the page is under Site-wide → Goal)"
                 name: "goal"
                 widget: "object"
                 fields:
                   - {label: "Tag Label", name: "label", widget: "string"}
                   - {label: "Goal Statement", name: "statement", widget: "string"}
-                  - label: "Step Reminders"
-                    name: "steps"
-                    widget: "object"
-                    fields:
-                      - {label: "Start Here", name: "orientation", widget: "text", required: false}
-                      - {label: "Mapping steps (Community → Client)", name: "ring", widget: "text"}
-                      - {label: "Identify Top Factors", name: "topFactors", widget: "text"}
-                      - {label: "Select Interventions", name: "resourcePlan", widget: "text"}
-                      - {label: "Treatment Plan (Review)", name: "review", widget: "text"}
-                  - {label: "'In this phase' Label", name: "focusLabel", widget: "string"}
-                  - {label: "'Check' Label", name: "checkLabel", widget: "string"}
-                  - label: "Phase Goals (fixed set of 3 — Phase 1, 2, 3; each repeats the Goal Statement above)"
-                    name: "phases"
-                    widget: "list"
-                    fields:
-                      - {label: "In this phase (how this phase reduces suicidal thoughts and behaviors)", name: "focus", widget: "text"}
-                      - {label: "Check (yes/no question for the therapist)", name: "check", widget: "string"}
-              - label: "Phase 3 Checklist (clickable on the Treatment Plan to track progress; shown with check marks in the printed plan)"
+              - label: "Phase 3 items (filled in on the Treatment Plan automatically, and in the printed plan and email)"
                 name: "phase3Checklist"
                 widget: "object"
                 fields:
                   - {label: "Heading", name: "heading", widget: "string"}
                   - {label: "Intro", name: "intro", widget: "text"}
-                  - {label: "Progress Label (e.g. 'complete' in '2 of 4 complete')", name: "progressLabel", widget: "string"}
                   - label: "Items"
                     name: "items"
                     widget: "list"
@@ -542,8 +532,8 @@ collections:
                         fields:
                           - {label: "Link Text", name: "text", widget: "string"}
                           - {label: "Link Target (e.g. schools.html)", name: "href", widget: "string"}
-              - {label: "Phase Comment Label (Comments box under each Phase 1/2/3 section on Review)", name: "phaseCommentLabel", widget: "string"}
-              - {label: "Phase Comment Placeholder", name: "phaseCommentPlaceholder", widget: "string"}
+              - {label: "Notes box label (Treatment Plan)", name: "phaseCommentLabel", widget: "string"}
+              - {label: "Notes box placeholder", name: "phaseCommentPlaceholder", widget: "string"}
           - label: "Resource Categories (summary cards used by the Treatment Planning Tool's recommendations — for the full searchable library, edit the Treatment Library collection instead)"
             name: "resourceCategories"
             widget: "list"

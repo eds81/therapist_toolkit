@@ -4,7 +4,7 @@
     "headline": "Reducing suicidal thoughts and behaviors.",
     "contexts": {
       "about": "Every section of this toolkit points toward one outcome: reducing suicidal thoughts and behaviors in the youth Rise serves. Use it to keep each session focused on that goal.",
-      "planner": "Every step of this planner works toward one outcome: reducing the client's suicidal thoughts and behaviors. Map, prioritize, and plan around what drives them and what protects against them.",
+      "planner": "Every step of this tool works toward one outcome: reducing the client's suicidal thoughts and behaviors. Map, prioritize, and plan around what drives them and what protects against them.",
       "safetyPlan": "A safety plan helps the client stay safe when suicidal thoughts and behaviors come up, and gives you a shared tool for reducing them over time.",
       "library": "Every resource here is selected for its role in reducing youth suicidal thoughts and behaviors: assessing them, coping with them, or building the supports that protect against them.",
       "referral": "Reductions in suicidal thoughts and behaviors last when care continues. Linking the client to their next step helps protect the progress made in treatment.",
@@ -26,12 +26,12 @@
         "label": "Treatment Roadmap"
       },
       {
-        "page": "planning-tool.html",
-        "label": "Treatment Planning Tool"
-      },
-      {
         "page": "safety-plan.html",
         "label": "Make A Safety Plan"
+      },
+      {
+        "page": "planning-tool.html",
+        "label": "Treatment Planning Tool"
       },
       {
         "page": "resource-library.html",
@@ -47,7 +47,7 @@
       },
       {
         "page": "self-care.html",
-        "label": "Self-Care & Support"
+        "label": "Therapist Self-Care"
       },
       {
         "page": "consultation.html",
