@@ -10,6 +10,9 @@
     <link href="/admin/config.yml" type="text/yaml" rel="cms-config-url" />
   </head>
   <body>
-    <script src="https://unpkg.com/decap-cms@^3.0.0/dist/decap-cms.js"></script>
+    <!-- Pinned to an exact version (tested with this site's config) so an
+         upstream Decap release can't change or break the CMS unannounced.
+         To upgrade: change the number, then check /admin loads and saves. -->
+    <script src="https://unpkg.com/decap-cms@3.18.0/dist/decap-cms.js"></script>
   </body>
 </html>

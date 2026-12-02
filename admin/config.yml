@@ -673,6 +673,8 @@ collections:
             widget: "list"
             summary: "{{title}}"
             fields:
+              # Kept (not shown) so saving in the CMS never drops an item's id; new items get one from their title.
+              - {label: "ID", name: "id", widget: "hidden", required: false}
               - {label: "Title", name: "title", widget: "string"}
               - {label: "Type", name: "type", widget: "select", options: ["Assessment Tool", "Worksheet", "Handout", "Referral List", "Tip Sheet", "Evidence-Based Practice"], hint: "For an Evidence-Based Practice, the Title must match the practice's name on the Planning Tool's Select Interventions step exactly."}
               - label: "Who It's For (select all that apply)"
