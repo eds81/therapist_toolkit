@@ -14,7 +14,10 @@
       "startLabel": "Start",
       "endLabel": "Next step in care",
       "hint": "Hover or click along the road to explore the sessions.",
-      "sliderLabel": "Treatment session"
+      "sliderLabel": "Treatment session",
+      "planStarSession": 4,
+      "planStarLabel": "Treatment Plan",
+      "planStarNote": "By session 4, you'll have a basic idea of the treatment plan."
     }
   },
   "journey": {

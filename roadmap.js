@@ -85,10 +85,20 @@ function phaseSessionRanges(phases) {
     return m ? [+m[1], +m[2]] : [i * 4 + 1, i * 4 + 4];
   });
 }
+// A five-pointed star centered on (cx, cy).
+function starPath(cx, cy, outer, inner) {
+  const pts = [];
+  for (let i = 0; i < 10; i++) {
+    const r = i % 2 ? inner : outer, a = -Math.PI / 2 + i * Math.PI / 5;
+    pts.push(`${(cx + r * Math.cos(a)).toFixed(1)} ${(cy + r * Math.sin(a)).toFixed(1)}`);
+  }
+  return `M ${pts.join(' L ')} Z`;
+}
 function roadHtml(page) {
   const road = page.road || {};
   return `
   <svg viewBox="0 -24 1200 174" class="roadmap-road-svg" preserveAspectRatio="xMidYMid meet"
+       data-plan-star-session="${parseInt(road.planStarSession, 10) || 4}" data-plan-star-label="${escapeHtml(road.planStarLabel || 'Treatment Plan')}"
        role="slider" tabindex="0" aria-label="${escapeHtml(road.sliderLabel || 'Treatment session')}" aria-valuemin="1" aria-valuemax="${ROAD_SESSIONS}" aria-valuenow="1">
     <path d="${ROAD_PATH}" stroke="#D9D1BF" stroke-width="40" fill="none" stroke-linecap="round"/>
     <path id="roadmapRoadPath" d="${ROAD_PATH}" stroke="#4A5560" stroke-width="32" fill="none" stroke-linecap="round"/>
@@ -96,6 +106,7 @@ function roadHtml(page) {
     <path d="${ROAD_PATH}" stroke="#FFFFFF" stroke-width="2.5" fill="none" stroke-dasharray="14 12" opacity=".55"/>
     <g class="road-sessions"></g>
     <g class="road-pins"></g>
+    <g class="road-plan-star"></g>
     <g transform="translate(18 100)">
       <rect x="-14" y="26" width="48" height="22" rx="11" fill="#FFFFFF" stroke="#D9D1BF" stroke-width="2"/>
       <text x="10" y="41" text-anchor="middle" font-size="12" font-weight="900" fill="#4A5560" font-family="Nunito, sans-serif">${escapeHtml(road.startLabel || 'Start')}</text>
@@ -165,6 +176,25 @@ function initRoad(phases) {
     pins.appendChild(g);
   });
 
+  // a star where you'll have a basic idea of the treatment plan (CMS: road.planStarSession)
+  const starEl = svg.querySelector('.road-plan-star');
+  const starSession = Math.max(1, Math.min(ROAD_SESSIONS, parseInt(svg.dataset.planStarSession, 10) || 4));
+  if (starEl) {
+    const p = at(sessionFrac(starSession));
+    starEl.setAttribute('transform', `translate(${p.x.toFixed(1)} ${(p.y - 34).toFixed(1)})`);
+    // the star and its label link to the Treatment Planning Tool
+    starEl.innerHTML = `
+      <line x1="0" y1="8" x2="0" y2="20" stroke="#C9A227" stroke-width="2.5" stroke-linecap="round"/>
+      <a class="road-plan-star-link" href="planning-tool.html">
+        <rect x="-70" y="-42" width="140" height="56" fill="transparent"/>
+        <g class="road-plan-star-shape"><path d="${starPath(0, -4, 15, 6.5)}" stroke="#C9A227" stroke-width="2.5" stroke-linejoin="round"/></g>
+        <text x="0" y="-25" text-anchor="middle" font-size="14" font-weight="900" fill="#8A6D12" font-family="Nunito, sans-serif">${escapeHtml(svg.dataset.planStarLabel || 'Treatment Plan')} →</text>
+      </a>`;
+    const starLink = starEl.querySelector('a');
+    // keep a click on the star from being treated as scrubbing the road
+    ['pointerdown', 'pointermove', 'click'].forEach(type => starLink.addEventListener(type, e => e.stopPropagation()));
+  }
+
   const cards = [...document.querySelectorAll('#journeyPhases .journey-phase')];
   const sessionEls = [...svg.querySelectorAll('.road-session')];
   const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -182,6 +212,7 @@ function initRoad(phases) {
     });
     svg.querySelectorAll('.road-seg').forEach((el, k) => el.classList.toggle('is-active', k === phase));
     svg.querySelectorAll('.road-pin').forEach((el, k) => el.classList.toggle('is-active', k === phase));
+    if (starEl) starEl.classList.toggle('is-reached', session >= starSession);
     cards.forEach((el, k) => el.classList.toggle('is-current-phase', k === phase));
     svg.setAttribute('aria-valuenow', String(session));
     svg.setAttribute('aria-valuetext', `Session ${session}${phase > -1 ? `, ${phaseNames[phase]}` : ''}`);
@@ -283,6 +314,7 @@ function render(data) {
           </div>
         </div>
         <p>${escapeHtml(jp.note)}</p>
+        ${i === 0 && page.road && page.road.planStarNote ? `<a class="journey-plan-star" href="planning-tool.html"><svg viewBox="-16 -20 32 32" aria-hidden="true"><path d="${starPath(0, -4, 14, 6)}"/></svg><span>${escapeHtml(page.road.planStarNote)}</span>${icon('i-arrow-right', 'icon-xs')}</a>` : ''}
         ${(ph.items || []).length ? `<ul class="journey-focus">${ph.items.map(it => `<li>${escapeHtml(it)}</li>`).join('')}</ul>` : ''}
         <div class="journey-chips">${jp.tools.map(chip).join('')}</div>
         ${(ph.interventions || []).length ? `

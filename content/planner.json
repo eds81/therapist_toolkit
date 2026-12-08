@@ -190,11 +190,8 @@
         "backLabel": "Back",
         "nextLabel": "Next",
         "startLabel": "Start mapping",
-        "stepWord": "Part",
         "stepsLabel": "The four parts",
-        "coversLabel": "In this tool",
-        "plannerStepWord": "Step",
-        "plannerStepsWord": "Steps"
+        "coversLabel": "In this tool"
       },
       "note": "What you enter stays in this browser. Remove or de-identify client details before you print or share.",
       "steps": [
@@ -246,13 +243,13 @@
       "timeline": {
         "heading": "When to use this tool",
         "sessions": 12,
-        "buildFrom": 2,
+        "buildFrom": 1,
         "buildTo": 4,
         "buildLabel": "Build your plan",
         "followLabel": "Follow your plan",
         "buildText": "Get to know your client and build your treatment plan.",
         "followText": "By session 4, you will have a plan to guide sessions 4–12. Things will come up and priorities may shift, so revisit and adjust the plan as you go.",
-        "srText": "Sessions 2 to 4: build the plan. Sessions 4 to 12: follow the plan.",
+        "srText": "Sessions 1 to 4: build the plan. Sessions 4 to 12: follow the plan.",
         "sessionsWord": "Sessions"
       }
     },
@@ -321,6 +318,44 @@
       "safetyPlanLinkText": "Make A Safety Plan",
       "hopeKitLinkText": "Hope Box in the Treatment Library",
       "hopeKitPractice": "Hope Box"
+    },
+    "ecoMapTopRiskLabel": "Top Risk Factors",
+    "ecoMapTopEmpty": "No top factors chosen yet. Choose them in Top Factors to see them on the map.",
+    "stages": {
+      "designLabel": "Design",
+      "minimalLabel": "Minimal: essentials only",
+      "guidedMinimalLabel": "Guided minimal: the tour in each stage, essentials only",
+      "sideMinimalLabel": "Side by side minimal: guide on the left, essentials only",
+      "calmLabel": "Calm: guided minimal, easier on the eyes",
+      "simpleLabel": "Simple: fewest words, tap to build",
+      "tipsLabel": "Tips",
+      "hideTipsLabel": "Hide tips",
+      "tapToAddLabel": "Tap to add",
+      "guideLabel": "How this stage works",
+      "roadLabel": "The four stages",
+      "orientSummary": "How this tool works",
+      "orientSummaryHint": "A quick tour of the four stages, and when to use this tool. Click to open or close.",
+      "levelsLabel": "Choose a level to map:",
+      "mapHint": "Add factors for this level, then go to the next. The map shows every level together; click a circle to switch levels.",
+      "nextLevelLabel": "Next level",
+      "items": [
+        {
+          "title": "Map the factors",
+          "description": "Add risk and protective factors at each of the five levels."
+        },
+        {
+          "title": "Top factors",
+          "description": "Pick the risk factors most tied to suicidal thoughts and behaviors."
+        },
+        {
+          "title": "Interventions",
+          "description": "Choose interventions for each top risk factor."
+        },
+        {
+          "title": "Your treatment plan",
+          "description": "Review it, add notes, then print or email it."
+        }
+      ]
     }
   },
   "resourceCategories": [

@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=101" />
+  <link rel="stylesheet" href="styles.css?v=107" />
 </head>
 <body>
 <script src="icons.js?v=5"></script>
@@ -127,14 +127,44 @@
 <!-- PLANNER -->
 <section class="planner" id="planner">
   <div class="section-inner">
+    <!-- Switch between the original step-by-step design and the four-stage design (same plan data) -->
+    <div class="planner-design-switch" id="plannerDesignSwitch">
+      <label for="plannerDesignSelect" id="plannerDesignLabel"></label>
+      <select id="plannerDesignSelect"></select>
+    </div>
+
     <div class="planner-disclaimer" id="plannerDisclaimer"></div>
+
+    <!-- Four-stage design: the orientation sits at the top, open on a first visit -->
+    <details class="planner-orient-details" id="plannerOrientDetails" hidden>
+      <summary><span class="planner-orient-summary-icon" aria-hidden="true"></span><span class="planner-orient-summary-text"><strong id="plannerOrientSummary"></strong><span id="plannerOrientSummaryHint"></span></span></summary>
+      <div class="planner-orient-slot" id="plannerOrientSlot"></div>
+    </details>
+
+    <!-- Guided design: "When to use this tool" sits above the stage tabs -->
+    <div class="planner-guide-timeline" id="plannerGuideTimeline" hidden></div>
 
     <div class="planner-stepper-row">
       <div class="planner-stepper" id="plannerStepper"></div>
+      <!-- Four-stage design: a road with one stop per stage, in place of the step bar -->
+      <nav class="planner-stages" id="plannerStages" hidden></nav>
       <button type="button" class="planner-restart-link" id="plannerRestartLink"></button>
     </div>
+    <!-- Side-by-side design: the stage's guide on the left (plannerSide), the activity on the right -->
+    <div class="planner-body" id="plannerBody">
+    <aside class="planner-side" id="plannerSide" hidden></aside>
+    <div class="planner-activity" id="plannerActivity">
+    <!-- Guided design: this stage's part of the orientation, right above what it describes -->
+    <details class="planner-guide" id="plannerGuide" open hidden>
+      <summary><span class="planner-guide-icon" aria-hidden="true"></span><span class="planner-guide-summary" id="plannerGuideSummary"></span></summary>
+      <div class="planner-guide-slot" id="plannerGuideSlot"></div>
+      <!-- Simple design: one button shows or hides the tips (the guide's bullets and the session notes) -->
+      <button type="button" class="planner-tips-btn" id="plannerTipsBtn" aria-expanded="false" hidden></button>
+    </details>
+
     <!-- Shown on the five level steps: they can be done in any order -->
     <p class="planner-order-note" id="plannerOrderNote" hidden></p>
+
 
     <div class="planner-step-header" id="plannerStepHeader">
       <h3 id="plannerStepTitle"></h3>
@@ -142,6 +172,9 @@
       <p class="planner-step-definition" id="plannerStepDefinition" hidden></p>
       <p id="plannerStepHint"></p>
     </div>
+
+    <!-- Four-stage design: pick which level to map (the map below always shows all five) -->
+    <div class="planner-level-chips" id="plannerLevelChips" hidden></div>
 
     <!-- STEP 1: START HERE — orientation to the tool and the five levels -->
     <div class="planner-orient" id="plannerOrientationSection" hidden></div>
@@ -228,6 +261,8 @@
       </div>
       <div class="planner-output-block" id="plannerOutputMore"></div>
     </div>
+    </div><!-- /planner-activity -->
+    </div><!-- /planner-body -->
   </div>
 
   <div class="planner-print-sheet" id="plannerPrintSheet"></div>
@@ -243,7 +278,7 @@
 
 <script src="content-loader.js?v=4"></script>
 <script src="characters.js?v=2"></script>
-<script src="planner.js?v=93"></script>
+<script src="planner.js?v=97"></script>
 <script src="goal-banner.js?v=3"></script>
 <script src="nav-labels.js?v=1"></script>
 </body>

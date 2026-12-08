@@ -3270,3 +3270,419 @@ a.sc-item-link:focus-visible { outline: 3px solid var(--yellow); outline-offset:
 /* Phase 3 items on the Treatment Plan: listed, not checked off */
 .planner-checklist-row { display: flex; align-items: flex-start; gap: 12px; }
 .planner-checklist-item:hover { border-color: var(--cream-dark); }
+
+/* ── Treatment planning: no step numbers in the Start Here tour ── */
+.po-stepnav-btn b svg, .po-jump b svg { width: 13px; height: 13px; stroke: currentColor; }
+.po-stepnav-btn.is-current b svg { stroke: var(--white); }
+.po-jump b { color: var(--teal-dark); }
+.po-count { display: inline-flex; gap: 6px; align-items: center; }
+.po-count i { width: 8px; height: 8px; border-radius: 50%; background: var(--cream-dark); transition: background .2s, transform .2s; }
+.po-count i.is-on { background: var(--teal); transform: scale(1.25); }
+.planner-ecomap-empty { text-align: center; font-size: 14px; font-weight: 700; color: var(--text-light); margin: -8px 0 8px; }
+
+/* ── Design dropdown (original / four stages) ── */
+.planner-design-switch { display: flex; justify-content: flex-end; align-items: center; gap: 8px; margin-bottom: 12px; font-size: 13px; font-weight: 800; color: var(--text-mid); }
+.planner-design-switch select {
+  font-family: var(--font); font-size: 13px; font-weight: 800; color: var(--teal-dark); background: var(--white);
+  border: 1.5px solid #B9E2E9; border-radius: 100px; padding: 6px 12px; cursor: pointer;
+}
+.planner-design-switch select:focus-visible { outline: 3px solid var(--yellow); outline-offset: 2px; }
+
+/* ── Four-stage design: Start Here at the top ── */
+.planner-orient-details { background: var(--white); border-radius: var(--radius); box-shadow: var(--shadow-sm); margin-bottom: 20px; }
+.planner-orient-details > summary {
+  list-style: none; display: flex; align-items: center; gap: 12px; padding: 14px 18px; cursor: pointer; border-radius: var(--radius);
+}
+.planner-orient-details > summary::-webkit-details-marker { display: none; }
+.planner-orient-details > summary::after {
+  content: ''; margin-left: auto; flex-shrink: 0; width: 10px; height: 10px; border-right: 2.5px solid var(--teal-dark); border-bottom: 2.5px solid var(--teal-dark);
+  transform: rotate(45deg); transition: transform .2s; margin-top: -4px;
+}
+.planner-orient-details[open] > summary::after { transform: rotate(-135deg); margin-top: 4px; }
+.planner-orient-details > summary:hover { background: var(--teal-light); }
+.planner-orient-details > summary:focus-visible { outline: 3px solid var(--yellow); outline-offset: 2px; }
+.planner-orient-summary-icon { width: 38px; height: 38px; border-radius: 50%; background: var(--teal); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.planner-orient-summary-icon svg { stroke: var(--white); }
+.planner-orient-summary-text { display: flex; flex-direction: column; gap: 2px; }
+.planner-orient-summary-text strong { font-size: 17px; font-weight: 900; color: var(--text); }
+.planner-orient-summary-text span { font-size: 13px; color: var(--text-light); }
+.planner-orient-slot { padding: 0 18px 18px; }
+.planner-orient-slot .planner-orient { margin-bottom: 0; }
+.planner-orient-slot .po-tour { box-shadow: none; padding: 4px 0 0; border-top: 1px solid var(--cream-dark); border-radius: 0; padding-top: 18px; }
+/* No separate Full Map step in the four-stage design (the map is always whole) */
+.is-stages-design .po-jump[data-step-key="fullMap"] { display: none; }
+@media (max-width: 760px) {
+  .is-stages-design .planner-stepper-row { flex-direction: column; align-items: stretch; gap: 8px; }
+  .is-stages-design .planner-restart-link { align-self: flex-end; order: 2; }
+  .planner-orient-slot { padding: 0 14px 14px; }
+}
+
+/* ── Four-stage design: the road ── */
+.planner-stages { position: relative; flex: 1; min-width: 0; --stage: 0; }
+.ps-road {
+  position: absolute; top: 19px; left: 12.5%; right: 12.5%; height: 10px; border-radius: 5px;
+  background: #CFC6B3 repeating-linear-gradient(90deg, transparent 0 10px, rgba(255,255,255,.85) 10px 22px) center / 100% 2px no-repeat;
+}
+.ps-road-fill {
+  position: absolute; left: 0; top: 0; bottom: 0; border-radius: 5px; background: var(--teal);
+  width: calc(var(--stage) * 33.333%); transition: width .7s cubic-bezier(.45,0,.25,1);
+}
+.ps-stops { position: relative; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.ps-stop {
+  width: 100%; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 4px;
+  background: none; border: 0; padding: 0 6px; font-family: var(--font); cursor: pointer;
+}
+.ps-dot {
+  width: 48px; height: 48px; border-radius: 50%; background: var(--white); border: 3px solid #CFC6B3;
+  display: flex; align-items: center; justify-content: center; transition: background .3s, border-color .3s, box-shadow .3s, transform .3s;
+}
+.ps-dot svg { width: 22px; height: 22px; stroke: var(--text-light); transition: stroke .3s; }
+.ps-title { font-size: 14px; font-weight: 900; color: var(--text-mid); line-height: 1.2; margin-top: 2px; }
+.ps-desc { font-size: 12px; color: var(--text-light); line-height: 1.35; max-width: 220px; }
+.ps-stop:hover .ps-dot { border-color: var(--teal); }
+.ps-stop:focus-visible { outline: none; }
+.ps-stop:focus-visible .ps-dot { outline: 3px solid var(--yellow); outline-offset: 3px; }
+.ps-stop.is-done .ps-dot { background: var(--teal); border-color: var(--teal); }
+.ps-stop.is-done .ps-dot svg { stroke: var(--white); }
+.ps-stop.is-current .ps-dot { background: var(--yellow); border-color: var(--yellow); box-shadow: 0 0 0 6px rgba(245,200,66,.3); transform: scale(1.08); }
+.ps-stop.is-current .ps-dot svg { stroke: var(--text); }
+.ps-stop.is-current .ps-title { color: var(--text); }
+.ps-current-desc { display: none; }
+@media (max-width: 760px) {
+  .ps-desc { display: none; }
+  .ps-title { font-size: 12px; }
+  .ps-dot { width: 42px; height: 42px; }
+  .ps-road { top: 16px; }
+  .ps-current-desc { display: block; text-align: center; font-size: 13px; color: var(--text-mid); margin: 10px 0 0; }
+}
+
+/* ── Four-stage design: level chips ── */
+.planner-level-chips { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: -4px 0 20px; }
+.plc-label { font-size: 13px; font-weight: 800; color: var(--text-mid); }
+.plc-list { display: flex; flex-wrap: wrap; gap: 8px; }
+.planner-level-chip {
+  display: inline-flex; align-items: center; gap: 6px; font-family: var(--font); font-size: 13px; font-weight: 800; cursor: pointer;
+  color: var(--teal-dark); background: var(--white); border: 1.5px solid #B9E2E9; border-radius: 100px; padding: 6px 12px;
+  transition: background .15s, border-color .15s, color .15s;
+}
+.planner-level-chip svg { stroke: currentColor; }
+.planner-level-chip:hover { border-color: var(--teal); background: var(--teal-light); }
+.planner-level-chip:focus-visible { outline: 3px solid var(--yellow); outline-offset: 2px; }
+.planner-level-chip.is-current { background: var(--teal); border-color: var(--teal); color: var(--white); }
+.plc-count { min-width: 20px; height: 20px; border-radius: 10px; padding: 0 6px; background: var(--teal-light); color: var(--teal-dark); font-size: 11px; font-weight: 900; display: inline-flex; align-items: center; justify-content: center; }
+.planner-level-chip.is-current .plc-count { background: var(--white); }
+.is-stages-design .planner-ecomap-wrap .planner-ring[data-ring], .is-stages-design .planner-ecomap-wrap .planner-stb { cursor: pointer; }
+@media print { .planner-design-switch, .planner-orient-details, .planner-level-chips { display: none !important; } }
+
+/* ── Minimal design: only what's needed to build the plan ── */
+.is-minimal-design .planner-header .section-label,
+.is-minimal-design .planner-header .planner-intro,
+.is-minimal-design .planner-header .planner-roadmap-link,
+.is-minimal-design .planner-header .goal-banner,
+.is-minimal-design .ps-desc,
+.is-minimal-design .ps-current-desc,
+.is-minimal-design .plc-label,
+.is-minimal-design .planner-step-definition,
+.is-minimal-design #plannerStepHint,
+.is-minimal-design .planner-order-note,
+.is-minimal-design .planner-example-select,
+.is-minimal-design .planner-row > label,
+.is-minimal-design .planner-empty-state,
+.is-minimal-design #plannerLibraryLink,
+.is-minimal-design #plannerProtectiveReminder,
+.is-minimal-design #plannerOutputTopPlan,
+.is-minimal-design #plannerPhase3Extension,
+.is-minimal-design #plannerOutputMore,
+.is-minimal-design #plannerDownloadHint,
+.is-minimal-design #plannerEmailHint { display: none !important; }
+.is-minimal-design .planner-header .section-inner { padding-top: 32px; padding-bottom: 0; }
+.is-minimal-design .planner-subheading { margin-bottom: 0; }
+.is-minimal-design .planner-header h1 { font-size: clamp(28px, 4vw, 40px); margin-bottom: 4px; }
+.is-minimal-design .planner-disclaimer { font-size: 12px; padding: 8px 14px; margin-bottom: 16px; }
+.is-minimal-design .ps-dot { width: 36px; height: 36px; border-width: 2px; }
+.is-minimal-design .ps-dot svg { width: 17px; height: 17px; }
+.is-minimal-design .ps-road { top: 14px; height: 8px; }
+.is-minimal-design .ps-title { font-size: 13px; }
+.is-minimal-design .ps-stop.is-current .ps-dot { box-shadow: 0 0 0 4px rgba(245,200,66,.3); }
+.is-minimal-design .planner-level-chips { margin-top: 0; }
+.is-minimal-design .planner-ecomap-wrap { max-width: 660px; margin-left: auto; margin-right: auto; }
+
+/* ── Guided design: the orientation built into each stage; stage tabs, no road ── */
+.planner-guide-timeline .po-timeline { margin-bottom: 16px; }
+.is-guided-design .ps-road,
+.is-guided-design .ps-desc,
+.is-guided-design .ps-current-desc { display: none; }
+.is-guided-design .ps-stops { gap: 10px; padding-bottom: 10px; }
+.is-guided-design .ps-stop {
+  position: relative; height: 100%; flex-direction: row; align-items: center; text-align: left; gap: 10px;
+  background: var(--white); border: 2px solid var(--cream-dark); border-radius: 12px; padding: 10px 14px;
+  transition: border-color .2s, box-shadow .2s;
+}
+.is-guided-design .ps-dot { width: 36px; height: 36px; flex-shrink: 0; border-width: 2px; }
+.is-guided-design .ps-dot svg { width: 17px; height: 17px; }
+.is-guided-design .ps-title { margin: 0; font-size: 14px; }
+.is-guided-design .ps-stop:hover { border-color: var(--teal); }
+.is-guided-design .ps-stop.is-current { border-color: var(--yellow); box-shadow: 0 4px 14px rgba(245,200,66,.35); }
+.is-guided-design .ps-stop.is-current .ps-dot { transform: none; box-shadow: none; }
+/* a small pointer from the current tab down to its guide */
+.is-guided-design .ps-stop.is-current::after {
+  content: ''; position: absolute; left: 50%; bottom: -10px; width: 16px; height: 16px; margin-left: -8px;
+  background: var(--white); border-right: 2px solid var(--yellow); border-bottom: 2px solid var(--yellow); transform: rotate(45deg);
+}
+@media (max-width: 760px) {
+  .is-guided-design .ps-stops { gap: 6px; }
+  .is-guided-design .ps-stop { flex-direction: column; text-align: center; gap: 4px; padding: 8px 4px; }
+  .is-guided-design .ps-title { font-size: 11px; }
+  .is-guided-design .planner-stepper-row { flex-direction: column; align-items: stretch; gap: 4px; }
+  .is-guided-design .planner-restart-link { align-self: flex-end; order: 2; }
+}
+
+/* this stage's part of the orientation */
+.planner-guide { background: var(--white); border-radius: var(--radius); box-shadow: var(--shadow-sm); margin-bottom: 24px; border-left: 5px solid var(--yellow); }
+.planner-guide > summary { list-style: none; display: flex; align-items: center; gap: 10px; padding: 12px 18px; cursor: pointer; font-size: 15px; font-weight: 900; color: var(--text); border-radius: var(--radius); }
+.planner-guide > summary::-webkit-details-marker { display: none; }
+.planner-guide > summary::after {
+  content: ''; margin-left: auto; width: 9px; height: 9px; border-right: 2.5px solid var(--teal-dark); border-bottom: 2.5px solid var(--teal-dark);
+  transform: rotate(45deg); transition: transform .2s; margin-top: -4px;
+}
+.planner-guide[open] > summary::after { transform: rotate(-135deg); margin-top: 4px; }
+.planner-guide > summary:hover { background: var(--teal-light); }
+.planner-guide > summary:focus-visible { outline: 3px solid var(--yellow); outline-offset: 2px; }
+.planner-guide-icon { width: 30px; height: 30px; border-radius: 50%; background: var(--yellow); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.planner-guide-icon svg { stroke: var(--text); }
+.planner-guide-slot { padding: 0 18px 18px; }
+.planner-guide-slot .planner-orient { margin-bottom: 0; }
+.planner-guide-slot .po-tour { box-shadow: none; padding: 14px 0 0; border-top: 1px solid var(--cream-dark); border-radius: 0; }
+.planner-guide-slot .po-tour-top,
+.planner-guide-slot .po-tour-nav,
+.planner-guide-slot .po-covers { display: none !important; }
+.planner-guide-slot .po-slide:not([hidden]) { animation: poFadeUp .45s ease-out both; }
+@media (max-width: 760px) { .planner-guide-slot { padding: 0 12px 12px; } }
+@media print { .planner-guide, .planner-guide-timeline { display: none !important; } }
+
+/* ── Guided minimal: the guided design, trimmed (orientation content all kept) ── */
+.is-minimal-design .is-guided-design .planner-guide { box-shadow: none; border: 1.5px solid var(--cream-dark); border-left: 4px solid var(--yellow); margin-bottom: 18px; }
+.is-minimal-design .is-guided-design .planner-guide > summary { padding: 8px 14px; font-size: 14px; }
+.is-minimal-design .is-guided-design .planner-guide-icon { width: 24px; height: 24px; }
+.is-minimal-design .is-guided-design .planner-guide-icon svg { width: 14px; height: 14px; }
+.is-minimal-design .is-guided-design .planner-guide-slot { padding: 0 14px 12px; }
+.is-minimal-design .is-guided-design .planner-guide-slot .po-tour { padding-top: 10px; }
+/* the summary row already names the stage, so the slide's own big heading goes */
+.is-minimal-design .is-guided-design .po-stepslide-head { display: none; }
+.is-minimal-design .is-guided-design .po-stepslide-grid { grid-template-columns: minmax(0, 1fr) 190px; gap: 16px; }
+.is-minimal-design .is-guided-design .po-illus-wrap svg { max-width: 190px; height: auto; }
+.is-minimal-design .is-guided-design .po-step-summary { font-size: 15px; margin-bottom: 6px; }
+.is-minimal-design .is-guided-design .po-step-list { gap: 3px; }
+.is-minimal-design .is-guided-design .po-step-list li { font-size: 13px; line-height: 1.45; }
+.is-minimal-design .is-guided-design .po-note { font-size: 12px; margin-top: 8px; }
+/* a slimmer "When to use this tool" */
+.is-minimal-design .is-guided-design .planner-guide-timeline .po-timeline { padding: 10px 14px 12px; margin-bottom: 14px; }
+.is-minimal-design .is-guided-design .po-tl-head { margin-bottom: 4px; font-size: 14px; }
+.is-minimal-design .is-guided-design .po-tl-cards { margin-top: 6px; gap: 8px; }
+.is-minimal-design .is-guided-design .po-tl-card { padding: 8px 12px 10px; border-width: 1.5px; border-top-width: 4px; }
+.is-minimal-design .is-guided-design .po-tl-card-range { font-size: 14px; margin: 0 0 2px; }
+.is-minimal-design .is-guided-design .po-tl-card p { font-size: 13px; }
+@media (max-width: 760px) {
+  .is-minimal-design .is-guided-design .po-stepslide-grid { grid-template-columns: 1fr; }
+  .is-minimal-design .is-guided-design .po-illus-wrap svg { max-width: 160px; }
+}
+
+/* ── Side by side: the stage's guide on the left, the activity on the right ── */
+.is-side-design .planner-body { display: grid; grid-template-columns: minmax(280px, 360px) minmax(0, 1fr); gap: 28px; align-items: start; }
+.is-side-design .planner-side {
+  position: sticky; top: calc(var(--nav-h) + 104px); max-height: calc(100vh - var(--nav-h) - 120px); overflow-y: auto;
+  display: flex; flex-direction: column; gap: 14px; padding-bottom: 4px;
+}
+.is-side-design .planner-side .planner-guide { margin-bottom: 0; }
+/* always open in its own column: no fold toggle */
+.is-side-design .planner-guide > summary { pointer-events: none; cursor: default; }
+.is-side-design .planner-guide > summary::after { display: none; }
+.is-side-design .planner-guide-slot { padding: 0 16px 16px; }
+.is-side-design .po-stepslide-grid { grid-template-columns: 1fr; gap: 10px; }
+.is-side-design .po-illus-wrap { order: -1; }
+.is-side-design .po-illus-wrap svg { max-width: 210px; height: auto; }
+.is-side-design .po-stepslide-head { gap: 10px; margin-bottom: 8px; }
+.is-side-design .po-step-badge { width: 40px; height: 40px; border-radius: 12px; }
+.is-side-design .po-step-badge svg { width: 20px; height: 20px; }
+.is-side-design .po-stepslide h4 { font-size: 19px; }
+.is-side-design .po-step-summary { font-size: 15px; }
+.is-side-design .po-step-list li { font-size: 14px; }
+.is-side-design .po-levels-layout { grid-template-columns: 1fr; }
+.is-side-design .planner-side .po-timeline { margin-bottom: 0; padding: 12px 14px; }
+.is-side-design .planner-side .po-tl-head { margin-bottom: 6px; }
+.is-side-design .planner-side .po-tl-cards { grid-template-columns: 1fr; gap: 8px; margin-top: 6px; }
+.is-side-design .planner-side .po-tl-card p { font-size: 13px; }
+/* the current tab's pointer is about the guide, which now sits to the left */
+.is-side-design .ps-stop.is-current::after { display: none; }
+@media (max-width: 960px) {
+  .is-side-design .planner-body { grid-template-columns: 1fr; gap: 18px; }
+  .is-side-design .planner-side { position: static; max-height: none; overflow: visible; }
+}
+
+/* ── Side by side minimal: a narrower, slimmer guide column ── */
+.is-minimal-design .is-side-design .planner-body { grid-template-columns: minmax(250px, 300px) minmax(0, 1fr); gap: 24px; }
+.is-minimal-design .is-side-design .planner-side { gap: 10px; }
+.is-minimal-design .is-side-design .po-stepslide-grid { grid-template-columns: 1fr; gap: 6px; }
+.is-minimal-design .is-side-design .po-illus-wrap svg { max-width: 170px; }
+.is-minimal-design .is-side-design .planner-guide-slot { padding: 0 12px 12px; }
+.is-minimal-design .is-side-design .planner-side .po-tl-cards { grid-template-columns: 1fr; }
+@media (max-width: 960px) {
+  .is-minimal-design .is-side-design .planner-body { grid-template-columns: 1fr; }
+}
+
+/* ── Calm: guided minimal with a softer look ──
+   Lighter page, fewer heavy borders and solid fills, sentence-case labels,
+   softer reds and greens, more breathing room. */
+body.is-calm-design { --calm-bg: #FAF8F4; --calm-line: #ECE6DA; --calm-ink: #34474B; background: var(--calm-bg); }
+.is-calm-design .planner-header, .is-calm-design .planner { background: var(--calm-bg); }
+.is-calm-design .planner-header h1 { font-weight: 800; color: var(--teal-dark); }
+.is-calm-design .planner-subheading { font-weight: 600; color: var(--text-light); }
+.is-calm-design .planner .section-inner { max-width: 1120px; }
+.is-calm-design .planner-disclaimer { background: transparent; border: 1px solid var(--calm-line); border-left-width: 1px; color: var(--text-light); box-shadow: none; }
+.is-calm-design .planner-design-switch select { border-color: var(--calm-line); }
+
+/* stage tabs: quiet cards; the current one is a soft tint, not a heavy outline */
+.is-calm-design .planner-stepper-row { background: var(--calm-bg); }
+.is-calm-design .ps-stop { border: 1px solid var(--calm-line) !important; box-shadow: none !important; }
+.is-calm-design .ps-stop.is-current { background: #FFF8E1; border-color: #F3DF9F !important; }
+.is-calm-design .ps-stop.is-current::after { background: #FFF8E1; border-color: #F3DF9F; border-width: 0 1px 1px 0; }
+.is-calm-design .ps-dot { border: 0 !important; background: #F1EDE4; box-shadow: none !important; }
+.is-calm-design .ps-dot svg { stroke: var(--text-light); }
+.is-calm-design .ps-stop.is-done .ps-dot { background: var(--teal-light); }
+.is-calm-design .ps-stop.is-done .ps-dot svg { stroke: var(--teal-dark); }
+.is-calm-design .ps-stop.is-current .ps-dot { background: #F8E6A8; }
+.is-calm-design .ps-stop.is-current .ps-dot svg { stroke: var(--text); }
+.is-calm-design .ps-title { font-weight: 700; color: var(--text-mid); }
+.is-calm-design .ps-stop.is-current .ps-title { font-weight: 800; color: var(--text); }
+
+/* the guide and the timeline: soft, airy cards */
+.is-calm-design .planner-guide { border: 1px solid var(--calm-line) !important; border-left-width: 1px !important; box-shadow: none !important; }
+.is-calm-design .planner-guide > summary { font-weight: 700; color: var(--calm-ink); }
+.is-calm-design .planner-guide-icon { background: #FFF1C2; }
+.is-calm-design .planner-guide-slot .po-tour { border-top-color: var(--calm-line); }
+.is-calm-design .po-step-summary { font-weight: 600; color: var(--calm-ink); line-height: 1.55; }
+.is-calm-design .po-step-list li { color: var(--text-mid); line-height: 1.6 !important; }
+.is-calm-design .planner-guide-timeline .po-timeline { background: transparent; border: 1px solid var(--calm-line); }
+.is-calm-design .po-tl-head strong { font-weight: 700; }
+.is-calm-design .po-tl-card { border: 1px solid var(--calm-line) !important; border-top: 3px solid #F2B98F !important; box-shadow: none; }
+.is-calm-design .po-tl-card.is-follow { border-top-color: #8FCAD3 !important; }
+.is-calm-design .po-tl-card.is-follow p { font-weight: 600; color: var(--calm-ink); }
+
+/* titles, labels and inputs */
+.is-calm-design .planner-step-header h3 { font-weight: 700; color: var(--calm-ink); }
+.is-calm-design .planner-col-heading, .is-calm-design .planner-ecomap-title, .is-calm-design .planner-pool-heading {
+  text-transform: none; letter-spacing: 0; font-size: 15px; font-weight: 700;
+}
+.is-calm-design .planner-col-heading-risk, .is-calm-design .planner-ecomap-title-risk, .is-calm-design .planner-pool-heading.planner-col-heading-risk { color: #B5584D; }
+.is-calm-design .planner-col-heading-protective, .is-calm-design .planner-ecomap-title-protective { color: #5E8F57; }
+.is-calm-design .planner-input { border: 1px solid var(--calm-line); box-shadow: none; }
+.is-calm-design .planner-input:focus { border-color: #9CC9D0; box-shadow: 0 0 0 3px rgba(0,145,168,.12); }
+.is-calm-design .planner-add-btn { box-shadow: none; }
+.is-calm-design .planner-level-chip { border: 1px solid var(--calm-line); font-weight: 700; color: var(--text-mid); }
+.is-calm-design .planner-level-chip svg { stroke: var(--text-light); }
+.is-calm-design .planner-level-chip.is-current { background: var(--teal-light); border-color: #B9E2E9; color: var(--teal-dark); }
+.is-calm-design .planner-level-chip.is-current svg { stroke: var(--teal-dark); }
+.is-calm-design .plc-count { background: #F1EDE4; color: var(--text-mid); }
+
+/* curation steps and the plan: thin lines instead of shadows */
+.is-calm-design .planner-pool, .is-calm-design .planner-output-block, .is-calm-design .planner-protective-reminder { box-shadow: none !important; border: 1px solid var(--calm-line); }
+.is-calm-design .planner-ecomap-wrap { opacity: .97; }
+.is-calm-design .btn { box-shadow: none; }
+.is-calm-design .po-tl-card-tag { text-transform: none; letter-spacing: 0; font-size: 13px; font-weight: 700; }
+.is-calm-design .planner-slot:not(.is-filled) { border: 1.5px dashed #D9D1BF; }
+.is-calm-design .planner-chip-ring, .is-calm-design .planner-chip small { letter-spacing: 0; }
+
+/* ── Simple: fewest words, tap to build ── */
+.planner-example-chips { display: none; }
+.planner-tips-btn { display: none; }
+.is-simple-design .is-guided-design .planner-example-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.is-simple-design .is-guided-design .planner-example-chip {
+  display: inline-flex; align-items: center; gap: 5px; font-family: var(--font); font-size: 13px; font-weight: 700; cursor: pointer;
+  background: var(--white); border: 1.5px solid; border-radius: 100px; padding: 5px 11px 5px 8px; line-height: 1.2; text-align: left;
+  transition: background .15s, color .15s, transform .15s;
+}
+.is-simple-design .is-guided-design .planner-example-chip svg { width: 13px; height: 13px; stroke: currentColor; flex-shrink: 0; }
+.is-simple-design .is-guided-design .planner-example-chip-risk { border-color: #EBC1BB; color: #A8443A; }
+.is-simple-design .is-guided-design .planner-example-chip-protective { border-color: #BFDDB9; color: #4E8146; }
+.is-simple-design .is-guided-design .planner-example-chip:hover { transform: translateY(-1px); }
+.is-simple-design .is-guided-design .planner-example-chip-risk.is-on { background: #F6D3CE; border-color: #F6D3CE; }
+.is-simple-design .is-guided-design .planner-example-chip-protective.is-on { background: #DFF0DA; border-color: #DFF0DA; }
+.is-simple-design .is-guided-design .planner-example-chip:focus-visible { outline: 3px solid var(--yellow); outline-offset: 2px; }
+
+/* the guide: one picture, one sentence; tips behind a button */
+.is-simple-design .is-guided-design .planner-guide { position: relative; border: 1px solid var(--cream-dark); box-shadow: none; overflow: hidden; }
+.is-simple-design .is-guided-design .planner-guide > summary { display: none; }
+.is-simple-design .is-guided-design .planner-guide-slot { padding: 0; }
+.is-simple-design .is-guided-design .planner-guide-slot .po-tour { border-top: 0; padding: 0; }
+.is-simple-design .is-guided-design .po-stepslide { max-width: none; }
+.is-simple-design .is-guided-design .po-stepslide-head { display: none !important; }
+.is-simple-design .is-guided-design .po-stepslide-grid { grid-template-columns: 170px minmax(0, 1fr); gap: 0; align-items: stretch; }
+.is-simple-design .is-guided-design .po-illus-wrap { order: -1; background: var(--teal-light); align-items: center; padding: 6px 10px; }
+.is-simple-design .is-guided-design .po-illus-wrap svg { width: 100%; max-width: 160px !important; height: auto; }
+.is-simple-design .is-guided-design .po-stepslide-grid > div:not(.po-illus-wrap) { padding: 16px 110px 16px 22px; align-self: center; }
+.is-simple-design .is-guided-design .po-step-summary { font-size: 19px; font-weight: 800; color: var(--text); margin: 0; line-height: 1.35; }
+.is-simple-design .is-guided-design .po-step-list, .is-simple-design .is-guided-design .po-stepslide > .po-levels { display: none; }
+.is-simple-design.simple-show-tips .is-guided-design .po-step-list { display: flex; margin-top: 10px; }
+.is-simple-design.simple-show-tips .is-guided-design .po-stepslide > .po-levels { display: block; margin: 0 22px 14px; }
+.is-simple-design .is-guided-design .po-step-list li { font-size: 14px !important; }
+.is-simple-design .is-guided-design .po-stepslide > .po-note { margin: 0 22px 12px; font-size: 12px; }
+.is-simple-design .is-guided-design .planner-tips-btn {
+  display: inline-flex; align-items: center; gap: 6px; position: absolute; top: 12px; right: 14px; z-index: 2;
+  font-family: var(--font); font-size: 13px; font-weight: 800; color: var(--teal-dark); cursor: pointer;
+  background: var(--white); border: 1.5px solid #B9E2E9; border-radius: 100px; padding: 4px 12px 4px 5px;
+}
+.is-simple-design .is-guided-design .planner-tips-btn span { width: 20px; height: 20px; border-radius: 50%; background: var(--teal); color: var(--white); display: inline-flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 900; }
+.is-simple-design .is-guided-design .planner-tips-btn:hover { background: var(--teal-light); }
+.is-simple-design .is-guided-design .planner-tips-btn:focus-visible { outline: 3px solid var(--yellow); outline-offset: 2px; }
+.is-simple-design .is-guided-design .planner-tips-btn[hidden] { display: none; }
+
+/* when to use this tool: the session bar; its notes show with Tips */
+.is-simple-design .is-guided-design .planner-guide-timeline .po-timeline { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 12px; background: none; padding: 0; margin-bottom: 16px; }
+.is-simple-design .is-guided-design .po-tl-head { margin: 0 !important; white-space: nowrap; }
+.is-simple-design .is-guided-design .po-tl-head strong { font-size: 14px; }
+.is-simple-design .is-guided-design .po-tl-cards { margin: 0; gap: 3px; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
+.is-simple-design .is-guided-design .po-tl-card { border: 0 !important; border-radius: 0; padding: 7px 14px; box-shadow: none; }
+.is-simple-design .is-guided-design .po-tl-card.is-build { background: #FCE7D6; border-radius: 100px 0 0 100px; padding-left: 18px; }
+.is-simple-design .is-guided-design .po-tl-card.is-follow { background: var(--teal-light); border-radius: 0 100px 100px 0; }
+.is-simple-design .is-guided-design .po-tl-card-tag { display: inline; font-size: 13px; text-transform: none; letter-spacing: 0; }
+.is-simple-design .is-guided-design .po-tl-card-range { display: inline; font-size: 13px; margin: 0 0 0 4px; }
+.is-simple-design .is-guided-design .po-tl-card-range::before { content: '· '; color: var(--text-light); }
+.is-simple-design .is-guided-design .po-tl-card p { display: none; }
+.is-simple-design.simple-show-tips .is-guided-design .po-tl-card p { display: block; font-size: 12.5px !important; font-weight: 600 !important; line-height: 1.4; margin-top: 2px; }
+.is-simple-design.simple-show-tips .is-guided-design .po-tl-card.is-build, .is-simple-design.simple-show-tips .is-guided-design .po-tl-card.is-follow { border-radius: 14px; }
+
+/* the activity: bigger, friendlier controls */
+.is-simple-design .is-guided-design .planner-step-header h3 { font-size: 24px; }
+.is-simple-design .is-guided-design .planner-level-chip { font-size: 14px; padding: 8px 14px; }
+.is-simple-design .is-guided-design .planner-input { font-size: 16px; padding-top: 12px; padding-bottom: 12px; }
+.is-simple-design .is-guided-design .planner-col-heading { text-transform: none; letter-spacing: 0; font-size: 17px; }
+@media (max-width: 760px) {
+  .is-simple-design .is-guided-design .po-stepslide-grid { grid-template-columns: 110px minmax(0, 1fr); }
+  .is-simple-design .is-guided-design .po-stepslide-grid > div:not(.po-illus-wrap) { padding: 44px 14px 14px; }
+  .is-simple-design .is-guided-design .po-step-summary { font-size: 16px; }
+  .is-simple-design .is-guided-design .planner-guide-timeline .po-timeline { grid-template-columns: 1fr; gap: 6px; }
+  .is-simple-design .is-guided-design .po-tl-cards { grid-template-columns: 1fr; }
+  .is-simple-design .is-guided-design .po-tl-card.is-build, .is-simple-design .is-guided-design .po-tl-card.is-follow { border-radius: 14px; padding: 7px 14px; }
+}
+.is-simple-design .is-guided-design .planner-pool-heading, .is-simple-design .is-guided-design .planner-ecomap-title { text-transform: none; letter-spacing: 0; font-size: 17px; }
+
+/* Treatment Roadmap: the star where you'll have a basic idea of the treatment plan */
+.road-plan-star-shape path { fill: #FFFFFF; transition: fill .3s ease; }
+.road-plan-star-shape { transform-box: fill-box; transform-origin: 50% 50%; }
+.road-plan-star.is-reached .road-plan-star-shape path { fill: #F5C842; }
+.road-plan-star.is-reached .road-plan-star-shape { animation: roadStarPop .5s ease-out; }
+@keyframes roadStarPop { 0% { transform: scale(1); } 45% { transform: scale(1.35) rotate(12deg); } 100% { transform: scale(1); } }
+@media (prefers-reduced-motion: reduce) { .road-plan-star.is-reached .road-plan-star-shape { animation: none; } }
+.journey-plan-star { display: flex; align-items: center; gap: 8px; background: #FDF3D3; border-radius: 10px; padding: 7px 12px; font-size: 14px; font-weight: 800; color: #6E5A12; margin: 10px 0 4px; }
+.journey-plan-star svg { width: 20px; height: 20px; flex-shrink: 0; fill: #F5C842; stroke: #C9A227; stroke-width: 2.5; stroke-linejoin: round; }
+
+.road-plan-star-link { cursor: pointer; }
+.road-plan-star-link:hover text { fill: var(--teal-dark); text-decoration: underline; }
+.road-plan-star-link:hover .road-plan-star-shape path { fill: #F5C842; }
+.road-plan-star-link:focus { outline: none; }
+.road-plan-star-link:focus-visible rect { stroke: var(--yellow); stroke-width: 3; rx: 10px; }
+a.journey-plan-star { text-decoration: none; transition: background .15s; }
+a.journey-plan-star:hover { background: #FBE9B0; }
+a.journey-plan-star:hover span { text-decoration: underline; }
+a.journey-plan-star .icon { margin-left: auto; flex-shrink: 0; fill: none; stroke: #6E5A12; width: 14px; height: 14px; }
+a.journey-plan-star:focus-visible { outline: 3px solid var(--yellow); outline-offset: 2px; }

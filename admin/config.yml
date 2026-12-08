@@ -288,6 +288,9 @@ collections:
                   - {label: "Finish label", name: "endLabel", widget: "string"}
                   - {label: "Hint under the road", name: "hint", widget: "string", required: false}
                   - {label: "Screen-reader label for the road", name: "sliderLabel", widget: "string"}
+                  - {label: "Star: session when you'll have a basic idea of the treatment plan", name: "planStarSession", widget: "number", value_type: "int", min: 1, max: 12, required: false}
+                  - {label: "Star: label above it on the road (links to the Treatment Planning Tool)", name: "planStarLabel", widget: "string", required: false}
+                  - {label: "Star: note on the Phase 1 card (links to the Treatment Planning Tool; also shown on phones)", name: "planStarNote", widget: "string", required: false}
               - label: "Call-to-Action into the Treatment Planning Tool"
                 name: "cta"
                 widget: "object"
@@ -347,6 +350,36 @@ collections:
               - {label: "Protective Column Label", name: "protectiveColumnLabel", widget: "string"}
               - {label: "Eco Map Risk Title (left side of the circle map)", name: "ecoMapRiskLabel", widget: "string"}
               - {label: "Eco Map Protective Title (right side of the circle map)", name: "ecoMapProtectiveLabel", widget: "string"}
+              - {label: "Eco Map Title on the Treatment Plan (its map shows only the top risk factors)", name: "ecoMapTopRiskLabel", widget: "string", required: false}
+              - {label: "Treatment Plan map: message when no top factors are chosen", name: "ecoMapTopEmpty", widget: "string", required: false}
+              - label: "Design options (the Design dropdown above the tool, and the four stages)"
+                name: "stages"
+                widget: "object"
+                collapsed: true
+                fields:
+                  - {label: "Design dropdown label", name: "designLabel", widget: "string"}
+                  - {label: "Dropdown: minimal design (the four stages, essentials only)", name: "minimalLabel", widget: "string", required: false}
+                  - {label: "Dropdown: guided minimal design (guided, essentials only)", name: "guidedMinimalLabel", widget: "string", required: false}
+                  - {label: "Dropdown: side-by-side minimal design", name: "sideMinimalLabel", widget: "string", required: false}
+                  - {label: "Dropdown: calm design (guided minimal, easier on the eyes)", name: "calmLabel", widget: "string", required: false}
+                  - {label: "Dropdown: simple design (fewest words, tap to build)", name: "simpleLabel", widget: "string", required: false}
+                  - {label: "Simple design: 'Tips' button", name: "tipsLabel", widget: "string", required: false}
+                  - {label: "Simple design: 'Hide tips' button", name: "hideTipsLabel", widget: "string", required: false}
+                  - {label: "Simple design: label for the tap-to-add example chips (for screen readers)", name: "tapToAddLabel", widget: "string", required: false}
+                  - {label: "Guided design: heading of each stage's guide (followed by the stage name)", name: "guideLabel", widget: "string", required: false}
+                  - {label: "Stage road label (for screen readers)", name: "roadLabel", widget: "string"}
+                  - {label: "'How this tool works' heading (Start Here, at the top)", name: "orientSummary", widget: "string"}
+                  - {label: "'How this tool works' hint", name: "orientSummaryHint", widget: "string", required: false}
+                  - {label: "Level chips label", name: "levelsLabel", widget: "string"}
+                  - {label: "Map the factors: hint under the level's title", name: "mapHint", widget: "text", required: false}
+                  - {label: "'Next level' button word", name: "nextLevelLabel", widget: "string"}
+                  - label: "The four stages (in order; do not add or remove)"
+                    name: "items"
+                    widget: "list"
+                    allow_add: false
+                    fields:
+                      - {label: "Title", name: "title", widget: "string"}
+                      - {label: "One-line description", name: "description", widget: "string"}
               - {label: "Client ring label (on the map)", name: "centerLabel", widget: "string"}
               - {label: "Center bubble (inside the client ring)", name: "stbLabel", widget: "string"}
               - label: "Ecological Levels (fixed set of 5 — do not add or remove; order matters)"
@@ -375,11 +408,8 @@ collections:
                       - {label: "Back Button", name: "backLabel", widget: "string"}
                       - {label: "Next Button", name: "nextLabel", widget: "string"}
                       - {label: "Last Slide Button", name: "startLabel", widget: "string"}
-                      - {label: "'Part' word (as in 'Part 2 of 4')", name: "stepWord", widget: "string"}
                       - {label: "Part strip label (for screen readers)", name: "stepsLabel", widget: "string"}
                       - {label: "'In this tool' label (before each part's step links)", name: "coversLabel", widget: "string"}
-                      - {label: "'Step' word (as in 'Step 7')", name: "plannerStepWord", widget: "string"}
-                      - {label: "'Steps' word (as in 'Steps 2–6')", name: "plannerStepsWord", widget: "string"}
                   - label: "When to use this tool (timeline at the top of Start Here)"
                     name: "timeline"
                     widget: "object"

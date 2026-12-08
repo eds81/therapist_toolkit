@@ -57,6 +57,59 @@ const TOP_VALENCES = ['risk']; // which kinds of factor are picked as top factor
 // and the final plan: pick the top risk factors, then choose interventions.
 const STEP_KEYS = ['orientation', ...RING_ORDER, 'fullMap', 'topFactors', 'resourcePlan', 'review'];
 const NON_RING_STEP_KEYS = ['orientation', 'fullMap', 'topFactors', 'resourcePlan', 'review'];
+// ── The design options (Design dropdown). All share one plan (same saved
+// state) and walk four stages: Map the factors → Top factors → Interventions
+// → Your treatment plan, showing only what's needed to build the plan.
+// 'minimal': stage road, with Start Here ("How this tool works") at the top.
+// 'guidedMinimal': stage tabs; each stage opens with its own part of Start Here.
+// 'sideMinimal': like guidedMinimal, with that guide in a column on the left.
+// 'calm': guidedMinimal with a softer, easier-on-the-eyes look.
+// 'simple' (default): one picture and one sentence per stage (tips behind a
+// button), tap-to-add example chips, short titles.
+// (The original ten-step design and the non-minimal versions were retired in
+// Dec 2026; their step-bar code remains underneath as the shared engine.)
+const PLANNER_DESIGNS = ['minimal', 'guidedMinimal', 'sideMinimal', 'calm', 'simple'];
+const DEFAULT_PLANNER_DESIGN = 'simple';
+const PLANNER_DESIGN_KEY = 'therapistToolkitPlannerDesign';
+const STAGES = [
+  { icon: 'ic-layers', steps: ['orientation', ...RING_ORDER, 'fullMap'] },
+  { icon: 'ic-star', steps: ['topFactors'] },
+  { icon: 'ic-tool', steps: ['resourcePlan'] },
+  { icon: 'ic-clipboard', steps: ['review'] }
+];
+const STAGE_DEFAULTS = [
+  { title: 'Map the factors', description: 'Add risk and protective factors at each of the five levels.' },
+  { title: 'Top factors', description: 'Pick the risk factors most tied to suicidal thoughts and behaviors.' },
+  { title: 'Interventions', description: 'Choose interventions for each top risk factor.' },
+  { title: 'Your treatment plan', description: 'Review it, add notes, then print or email it.' }
+];
+// The order Back/Next walk in the four-stage design (no Start Here or Full Map step).
+const STAGES_FLOW = [...RING_ORDER, 'topFactors', 'resourcePlan', 'review'];
+// Every current design moves through the four stages and is minimal.
+function isStagesDesign() { return PLANNER_DESIGNS.includes(plannerState.design); }
+function isGuidedDesign() { return ['guidedMinimal', 'sideMinimal', 'calm', 'simple'].includes(plannerState.design); }
+function isSimpleDesign() { return plannerState.design === 'simple'; }
+function isSideDesign() { return plannerState.design === 'sideMinimal'; }
+function isMinimalDesign() { return PLANNER_DESIGNS.includes(plannerState.design); }
+function stageIndexForStep(key) { return STAGES.findIndex(st => st.steps.includes(key)); }
+function stageText(i) {
+  const items = (plannerState.data.planner.stages && plannerState.data.planner.stages.items) || [];
+  return { ...STAGE_DEFAULTS[i], ...Object.fromEntries(Object.entries(items[i] || {}).filter(([, v]) => v)) };
+}
+// ?design=stages (or original) in the link wins; otherwise the last design used here.
+function initialPlannerDesign() {
+  const param = new URLSearchParams(window.location.search).get('design');
+  if (PLANNER_DESIGNS.includes(param)) return param;
+  try {
+    const saved = localStorage.getItem(PLANNER_DESIGN_KEY);
+    if (PLANNER_DESIGNS.includes(saved)) return saved;
+  } catch (e) { /* ignore */ }
+  return DEFAULT_PLANNER_DESIGN;
+}
+
+// Each step's icon (the step bar, the Start Here jump buttons and the level chips).
+const STEP_ICONS = { orientation: 'ic-compass', community: 'ic-building', school: 'ic-school', family: 'ic-home', peer: 'ic-users', client: 'ic-user',
+  fullMap: 'ic-layers', topFactors: 'ic-star', resourcePlan: 'ic-tool', review: 'ic-clipboard' };
 // Saved progress from older versions of the step list points at the wrong
 // step; this version number tells the loader how to shift it.
 //   1 → 2: Start Here was added in front (everything moves up one)
@@ -249,9 +302,11 @@ function mapWrapAtWidth(text, w) {
   return lines.length ? lines : [''];
 }
 
-function mapRingVisual(ring) {
-  const riskFactors = plannerState.factors[ring].risk;
-  const protFactors = plannerState.factors[ring].protective;
+// topIds (the Treatment Plan's map): color rings by the top factors shown only.
+function mapRingVisual(ring, topIds) {
+  const keep = valence => f => !topIds || (TOP_VALENCES.includes(valence) && topIds.has(f.id));
+  const riskFactors = plannerState.factors[ring].risk.filter(keep('risk'));
+  const protFactors = plannerState.factors[ring].protective.filter(keep('protective'));
   const hasRisk = riskFactors.length > 0, hasProt = protFactors.length > 0;
   let stroke = 'var(--cream-dark)';
   if (hasRisk && hasProt) stroke = 'var(--teal)';
@@ -271,6 +326,10 @@ function buildEcoMapSvg(opts) {
   // e.g. School's factors don't appear while working on Peer. Review and the
   // other curation steps pass this as false and still see every ring.
   const onlyCurrentRing = !!opts.onlyCurrentRing;
+  // The Treatment Plan (and its PDF) shows only the top risk factors chosen
+  // in Top Factors, not everything that was mapped.
+  const onlyTopFactors = !!opts.onlyTopFactors;
+  const topIds = onlyTopFactors ? new Set(TOP_VALENCES.flatMap(v => plannerState.topContributors[v].filter(id => id !== null))) : null;
   const p = plannerState.data.planner;
 
   // One pill per ring per side — never more than 5 pills on either side. A
@@ -280,7 +339,8 @@ function buildEcoMapSvg(opts) {
     const rings = onlyCurrentRing && currentRing ? [currentRing] : RING_ORDER;
     const pills = [];
     rings.forEach(ring => {
-      const rows = plannerState.factors[ring][valence].map((f, idx) => ({ idx, id: f.id, text: f.text }));
+      const rows = plannerState.factors[ring][valence].map((f, idx) => ({ idx, id: f.id, text: f.text }))
+        .filter(r => !topIds || (TOP_VALENCES.includes(valence) && topIds.has(r.id)));
       if (rows.length) pills.push({ ring, id: `${valence}-${ring}`, rows }); // group id drives hover/highlight
     });
     return pills;
@@ -335,7 +395,7 @@ function buildEcoMapSvg(opts) {
   // "this is the ring you're looking at" everywhere in the tool.
   const ringsSvg = RING_ORDER.map(ring => {
     const r = ringRadii[ring];
-    const v = mapRingVisual(ring);
+    const v = mapRingVisual(ring, topIds);
     const isCurrent = ring === currentRing;
     // A separate class from is-ring-match: applyReviewHighlight() toggles
     // is-ring-match off on every ring whenever nothing is hovered, which
@@ -682,6 +742,15 @@ function renderPlanner(data) {
     </select>`;
   }
 
+  // Simple design: the same common examples as tap-to-add chips (tap again to remove).
+  function exampleChipsHtml(r, valence) {
+    const opts = (valence === 'risk' ? r.riskOptions : r.protectiveOptions) || [];
+    if (!opts.length) return '';
+    return `<div class="planner-example-chips" role="group" aria-label="${escapeXml((p.stages && p.stages.tapToAddLabel) || 'Tap to add')}">
+      ${opts.map(o => `<button type="button" class="planner-example-chip planner-example-chip-${valence}" data-ring="${r.key}" data-valence="${valence}" data-text="${escapeXml(o)}" aria-pressed="false">${icon('i-plus', 'icon-xs')}${escapeXml(o)}</button>`).join('')}
+    </div>`;
+  }
+
   function rowsHtml(valence) {
     return p.rings.map(r => `
       <div class="planner-row" data-ring="${r.key}">
@@ -692,6 +761,7 @@ function renderPlanner(data) {
           <button type="button" class="planner-add-btn planner-add-btn-${valence}" data-ring="${r.key}" data-valence="${valence}" aria-label="${p.addButtonLabel}">${icon('i-plus', 'icon-xs')}</button>
         </div>
         ${exampleSelectHtml(r, valence)}
+        ${exampleChipsHtml(r, valence)}
       </div>`).join('');
   }
 
@@ -701,17 +771,54 @@ function renderPlanner(data) {
   const orient = p.orientation || {};
   const stepLabels = [orient.stepLabel || 'Start Here'].concat(p.rings.map(r => r.label),
     [(p.fullMap && p.fullMap.stepLabel) || 'Full Map', 'Top Factors', 'Interventions', 'Treatment Plan']);
-  // Each step's icon shows what it covers (the step title still gives its number).
-  const STEP_ICONS = { orientation: 'ic-compass', community: 'ic-building', school: 'ic-school', family: 'ic-home', peer: 'ic-users', client: 'ic-user',
-    fullMap: 'ic-layers', topFactors: 'ic-star', resourcePlan: 'ic-tool', review: 'ic-clipboard' };
 
   document.getElementById('plannerStepper').innerHTML = `
     <div class="planner-stepper-steps">${stepLabels.map((label, i) => `
-      <button type="button" class="planner-step-item" data-step-index="${i}" data-ring="${STEP_KEYS[i]}" aria-label="Step ${i + 1}: ${label}">
+      <button type="button" class="planner-step-item" data-step-index="${i}" data-ring="${STEP_KEYS[i]}" aria-label="${escapeXml(label)}">
         <span class="planner-step-dot">${icon(STEP_ICONS[STEP_KEYS[i]] || 'ic-clipboard', 'step-icon')}</span>
         <span class="planner-step-label">${label}</span>
       </button>`).join('')}
     </div>`;
+
+  // ── Four-stage design ──
+  const sg = p.stages || {};
+  const designNames = { minimal: sg.minimalLabel || 'Minimal: essentials only',
+    guidedMinimal: sg.guidedMinimalLabel || 'Guided minimal: the tour in each stage, essentials only',
+    sideMinimal: sg.sideMinimalLabel || 'Side by side minimal: guide on the left, essentials only',
+    calm: sg.calmLabel || 'Calm: guided minimal, easier on the eyes',
+    simple: sg.simpleLabel || 'Simple: fewest words, tap to build' };
+  document.getElementById('plannerDesignLabel').textContent = sg.designLabel || 'Design';
+  document.getElementById('plannerDesignSelect').innerHTML = PLANNER_DESIGNS
+    .map(key => `<option value="${key}">${escapeXml(designNames[key] || key)}</option>`).join('');
+
+  document.getElementById('plannerStages').setAttribute('aria-label', sg.roadLabel || 'The four stages');
+  document.getElementById('plannerStages').innerHTML = `
+    <div class="ps-road" aria-hidden="true"><span class="ps-road-fill"></span></div>
+    <ol class="ps-stops">${STAGES.map((st, i) => {
+      const txt = stageText(i);
+      return `
+      <li><button type="button" class="ps-stop" data-stage="${i}">
+        <span class="ps-dot">${icon(st.icon, 'step-icon')}</span>
+        <span class="ps-title">${escapeXml(txt.title)}</span>
+        <span class="ps-desc">${escapeXml(txt.description)}</span>
+      </button></li>`;
+    }).join('')}
+    </ol>
+    <p class="ps-current-desc" aria-hidden="true"></p>`;
+
+  document.getElementById('plannerLevelChips').innerHTML = `
+    <span class="plc-label">${escapeXml(sg.levelsLabel || 'Choose a level to map:')}</span>
+    <div class="plc-list">${p.rings.map(r => `
+      <button type="button" class="planner-level-chip" data-ring="${r.key}">
+        ${icon(STEP_ICONS[r.key], 'icon-sm')}<span>${escapeXml(r.label)}</span><span class="plc-count" hidden></span>
+      </button>`).join('')}
+    </div>`;
+
+  document.querySelector('.planner-guide-icon').innerHTML = icon('ic-compass', 'icon-sm');
+
+  document.getElementById('plannerOrientSummary').textContent = sg.orientSummary || 'How this tool works';
+  document.getElementById('plannerOrientSummaryHint').textContent = sg.orientSummaryHint || '';
+  document.querySelector('.planner-orient-summary-icon').innerHTML = icon('ic-compass', 'icon-sm');
 }
 
 // ── Step 1: Start Here ──
@@ -887,9 +994,6 @@ function renderOrientation(data) {
   const STEP_NAMES = { fullMap: (p.fullMap && p.fullMap.stepLabel) || 'Full Map', topFactors: 'Top Factors', resourcePlan: 'Interventions', review: 'Treatment Plan' };
   const stepName = key => STEP_NAMES[key] || (p.rings.find(r => r.key === key) || {}).label || key;
   const partSteps = i => (ORIENT_PART_STEPS[i] || []).map(key => ({ key, num: STEP_KEYS.indexOf(key) + 1 })).filter(x => x.num > 0);
-  const stepRange = list => !list.length ? '' : list.length === 1
-    ? `${t.plannerStepWord || 'Step'} ${list[0].num}`
-    : `${t.plannerStepsWord || 'Steps'} ${list[0].num}–${list[list.length - 1].num}`;
 
   const stepSlide = (st, i) => {
     const covers = partSteps(i);
@@ -899,17 +1003,14 @@ function renderOrientation(data) {
         <div>
           <div class="po-stepslide-head">
             <span class="po-step-badge" aria-hidden="true">${icon(st.icon || 'ic-check-circle')}</span>
-            <div>
-              <span class="po-step-kicker">${escapeXml(t.stepWord || 'Part')} ${i + 1} of ${steps.length}${covers.length ? ` · ${escapeXml(stepRange(covers))}` : ''}</span>
-              <h4>${escapeXml(st.title)}</h4>
-            </div>
+            <h4>${escapeXml(st.title)}</h4>
           </div>
           ${st.summary ? `<p class="po-step-summary">${escapeXml(st.summary)}</p>` : ''}
           ${(st.bullets || []).length ? `<ul class="po-step-list">${st.bullets.map(x => `<li>${escapeXml(x)}</li>`).join('')}</ul>` : ''}
           ${covers.length ? `
           <div class="po-covers">
             <span class="po-covers-label">${escapeXml(t.coversLabel || 'In the planner')}:</span>
-            ${covers.map(c => `<button type="button" class="po-jump" data-goto-step="${c.num - 1}"><b>${c.num}</b>${escapeXml(stepName(c.key))}</button>`).join('')}
+            ${covers.map(c => `<button type="button" class="po-jump" data-goto-step="${c.num - 1}" data-step-key="${c.key}"><b>${icon(STEP_ICONS[c.key] || 'ic-check-circle', 'icon-xs')}</b>${escapeXml(stepName(c.key))}</button>`).join('')}
           </div>` : ''}
         </div>
         <div class="po-illus-wrap">${ORIENT_ILLUSTRATIONS[i] || ''}</div>
@@ -952,14 +1053,14 @@ function renderOrientation(data) {
       ${timelineHtml}
       <div class="po-tour-top">
         <ol class="po-stepnav" aria-label="${escapeXml(t.stepsLabel || 'The four steps')}">
-          ${steps.map((st, i) => `<li><button type="button" class="po-stepnav-btn" data-slide-to="${i}"><b>${i + 1}</b><span>${escapeXml(st.shortTitle || st.title)}</span></button></li>`).join('')}
+          ${steps.map((st, i) => `<li><button type="button" class="po-stepnav-btn" data-slide-to="${i}"><b>${icon(st.icon || 'ic-check-circle', 'icon-xs')}</b><span>${escapeXml(st.shortTitle || st.title)}</span></button></li>`).join('')}
         </ol>
         <button type="button" class="po-skip" data-goto-step="${firstRingStep}">${escapeXml(t.skipLabel || 'Skip intro')} ${icon('i-arrow-right', 'icon-xs')}</button>
       </div>
       ${slides.map((html, i) => `<div class="po-slide" data-slide="${i}" hidden>${html}</div>`).join('')}
       <div class="po-tour-nav">
         <button type="button" class="btn btn-outline po-back">${escapeXml(t.backLabel || 'Back')}</button>
-        <span class="po-count" aria-live="polite"></span>
+        <span class="po-count" aria-hidden="true">${steps.map((_, i) => `<i data-dot="${i}"></i>`).join('')}</span>
         <button type="button" class="btn btn-primary po-next">${escapeXml(t.nextLabel || 'Next')}</button>
         <button type="button" class="btn btn-primary po-start" data-goto-step="${firstRingStep}">${escapeXml(t.startLabel || 'Start mapping')} ${icon('i-arrow-right', 'icon-xs')}</button>
       </div>
@@ -980,13 +1081,14 @@ function renderOrientation(data) {
     const last = current === slides.length - 1;
     el.querySelector('.po-next').hidden = last;
     el.querySelector('.po-start').hidden = !last;
-    el.querySelector('.po-count').textContent = `${current + 1} of ${slides.length}`;
+    el.querySelectorAll('.po-count i').forEach(d => d.classList.toggle('is-on', parseInt(d.dataset.dot, 10) === current));
   };
   el.querySelectorAll('.po-stepnav-btn').forEach(btn => {
     btn.addEventListener('click', () => show(parseInt(btn.dataset.slideTo, 10)));
   });
   el.querySelector('.po-back').addEventListener('click', () => show(current - 1));
   el.querySelector('.po-next').addEventListener('click', () => show(current + 1));
+  plannerState.showOrientSlide = i => show(i); // the guided design shows one part per stage
   plannerState.resetOrientationTour = () => {
     show(0);
     // replay the timeline animation each time Start Here is shown
@@ -1182,10 +1284,41 @@ function initPlanner() {
     const stepKey = STEP_KEYS[plannerState.currentStep];
     const locked = stepKey === 'review' || stepKey === 'fullMap';
     const currentRing = RING_ORDER.includes(stepKey) ? stepKey : null;
-    container.innerHTML = buildEcoMapSvg({ currentRing, locked, idPrefix: 'live', onlyCurrentRing: !!currentRing });
+    const onReview = stepKey === 'review';
+    // Original design: a level step shows only that level's factors. Four-stage
+    // design: the whole map stays in view, with the level being mapped lit.
+    container.innerHTML = buildEcoMapSvg({ currentRing, locked, idPrefix: 'live',
+      onlyCurrentRing: !!currentRing && !isStagesDesign(), onlyTopFactors: onReview });
+    // The Treatment Plan's map shows the top risk factors only.
+    document.getElementById('plannerEcoMapRiskTitle').textContent = onReview ? (p.ecoMapTopRiskLabel || 'Top Risk Factors') : p.ecoMapRiskLabel;
+    document.getElementById('plannerEcoMapProtectiveTitle').hidden = onReview;
+    if (onReview && !selectedTopContributors().length) {
+      container.insertAdjacentHTML('beforeend', `<p class="planner-ecomap-empty">${escapeXml(p.ecoMapTopEmpty || 'No top factors chosen yet. Choose them in Top Factors to see them on the map.')}</p>`);
+    }
     applyReviewHighlight(reviewHighlightState.ring);
     applyPillHighlight(pillHighlightState.factorId);
+    renderStagesState(); // keeps the level chips' factor counts current
+    updateExampleChips();
   }
+  // Simple design: a chip shows as picked while that factor is on the map.
+  function updateExampleChips() {
+    document.querySelectorAll('.planner-example-chip').forEach(chip => {
+      const { ring, valence, text } = chip.dataset;
+      const on = plannerState.factors[ring][valence].some(f => f.text.toLowerCase() === text.toLowerCase());
+      chip.classList.toggle('is-on', on);
+      chip.setAttribute('aria-pressed', String(on));
+      chip.querySelector('svg use').setAttribute('href', on ? '#ic-check-circle' : '#i-plus');
+    });
+  }
+  // Simple design: one Tips button shows or hides the longer orientation text.
+  function setSimpleTips(on) {
+    const sg = plannerState.data.planner.stages || {};
+    document.body.classList.toggle('simple-show-tips', on);
+    const btn = document.getElementById('plannerTipsBtn');
+    btn.setAttribute('aria-expanded', String(on));
+    btn.innerHTML = `<span aria-hidden="true">?</span>${escapeXml(on ? (sg.hideTipsLabel || 'Hide tips') : (sg.tipsLabel || 'Tips'))}`;
+  }
+  document.getElementById('plannerTipsBtn').addEventListener('click', () => setSimpleTips(!document.body.classList.contains('simple-show-tips')));
 
   function updateGenerateState() {
     const any = RING_ORDER.some(r => plannerState.factors[r].risk.length || plannerState.factors[r].protective.length);
@@ -1205,6 +1338,100 @@ function initPlanner() {
     });
   }
 
+  // The four-stage road and the level chips (four-stage design only).
+  function renderStagesState() {
+    if (!isStagesDesign()) return;
+    const stepKey = STEP_KEYS[plannerState.currentStep];
+    const cur = stageIndexForStep(stepKey);
+    const road = document.getElementById('plannerStages');
+    road.style.setProperty('--stage', cur);
+    road.querySelectorAll('.ps-stop').forEach(btn => {
+      const i = parseInt(btn.dataset.stage, 10);
+      btn.classList.toggle('is-current', i === cur);
+      btn.classList.toggle('is-done', i < cur);
+      if (i === cur) btn.setAttribute('aria-current', 'step'); else btn.removeAttribute('aria-current');
+    });
+    road.querySelector('.ps-current-desc').textContent = stageText(cur).description;
+    if (isGuidedDesign()) renderGuideState(cur);
+    document.querySelectorAll('.planner-level-chip').forEach(chip => {
+      const ring = chip.dataset.ring;
+      const n = plannerState.factors[ring].risk.length + plannerState.factors[ring].protective.length;
+      chip.classList.toggle('is-current', ring === stepKey);
+      if (ring === stepKey) chip.setAttribute('aria-current', 'true'); else chip.removeAttribute('aria-current');
+      const count = chip.querySelector('.plc-count');
+      count.hidden = !n;
+      count.textContent = n;
+    });
+  }
+
+  // Guided design: show this stage's part of the orientation above its tools.
+  function renderGuideState(cur) {
+    if (plannerState.showOrientSlide) plannerState.showOrientSlide(cur);
+    updateGuideSummary();
+  }
+  // The guide's fold bar names the stage.
+  function updateGuideSummary() {
+    const sg = plannerState.data.planner.stages || {};
+    const cur = stageIndexForStep(STEP_KEYS[plannerState.currentStep]);
+    document.getElementById('plannerGuideSummary').textContent = `${sg.guideLabel || 'How this stage works'}: ${stageText(Math.max(0, cur)).title}`;
+  }
+
+  // Back/Next: one step at a time in the original design; in the four-stage
+  // design, the five levels and then each stage in turn.
+  function neighborStep(index, dir) {
+    if (!isStagesDesign()) return Math.max(0, Math.min(STEP_KEYS.length - 1, index + dir));
+    const pos = STAGES_FLOW.indexOf(STEP_KEYS[index]);
+    return STEP_KEYS.indexOf(STAGES_FLOW[Math.max(0, Math.min(STAGES_FLOW.length - 1, pos + dir))]);
+  }
+
+  function applyPlannerDesign(design) {
+    plannerState.design = PLANNER_DESIGNS.includes(design) ? design : DEFAULT_PLANNER_DESIGN;
+    const stages = isStagesDesign();
+    document.getElementById('planner').classList.toggle('is-stages-design', stages);
+    // On <body> so the page header above the tool can slim down too.
+    document.body.classList.toggle('is-minimal-design', isMinimalDesign());
+    document.body.classList.toggle('is-calm-design', plannerState.design === 'calm');
+    document.body.classList.toggle('is-simple-design', isSimpleDesign());
+    document.getElementById('plannerTipsBtn').hidden = !isSimpleDesign();
+    if (isSimpleDesign()) { document.getElementById('plannerGuide').open = true; setSimpleTips(false); }
+    const guided = isGuidedDesign();
+    document.getElementById('planner').classList.toggle('is-guided-design', guided);
+    document.getElementById('plannerStepper').hidden = stages;
+    document.getElementById('plannerStages').hidden = !stages;
+    document.getElementById('plannerGuide').hidden = !guided;
+    document.getElementById('plannerGuideTimeline').hidden = !guided;
+    document.getElementById('plannerDesignSelect').value = plannerState.design;
+    const details = document.getElementById('plannerOrientDetails');
+    const orient = document.getElementById('plannerOrientationSection');
+    details.hidden = !stages || guided;
+    // Start Here moves to the top of the page in the four-stage design; in the
+    // guided design it's split across the stages (one part each), with its
+    // timeline above the road.
+    if (guided) document.getElementById('plannerGuideSlot').appendChild(orient);
+    else if (stages) document.getElementById('plannerOrientSlot').appendChild(orient);
+    else document.getElementById('plannerLevelChips').after(orient);
+    // Side by side: the timeline and this stage's guide move into the left column.
+    const side = isSideDesign();
+    document.getElementById('planner').classList.toggle('is-side-design', side);
+    const sideCol = document.getElementById('plannerSide');
+    const guideTimeline = document.getElementById('plannerGuideTimeline');
+    const guide = document.getElementById('plannerGuide');
+    sideCol.hidden = !side;
+    if (side) {
+      sideCol.append(guide, guideTimeline); // this stage's guide first, then when to use the tool
+      guide.open = true;
+    } else {
+      document.querySelector('.planner-stepper-row').before(guideTimeline);
+      document.getElementById('plannerOrderNote').before(guide);
+    }
+    const timeline = orient.querySelector('.po-timeline') || document.querySelector('#plannerGuideTimeline .po-timeline');
+    if (timeline) {
+      if (guided) document.getElementById('plannerGuideTimeline').appendChild(timeline);
+      else orient.querySelector('.po-tour').prepend(timeline);
+    }
+    try { localStorage.setItem(PLANNER_DESIGN_KEY, plannerState.design); } catch (e) { /* ignore */ }
+  }
+
   // When you move to another step from further down the page, bring the new
   // step's start up to just under the sticky step bar (no jump if it's already
   // in view, e.g. on first load).
@@ -1222,6 +1449,11 @@ function initPlanner() {
 
   function goToStep(index) {
     if (index < 0 || index > STEP_KEYS.length - 1) return;
+    const stages = isStagesDesign();
+    // The four-stage design has no Start Here or Full Map step: Start Here is
+    // at the top of the page, and the map is always whole while mapping.
+    if (stages && STEP_KEYS[index] === 'orientation') index = STEP_KEYS.indexOf(RING_ORDER[0]);
+    if (stages && STEP_KEYS[index] === 'fullMap') index = STEP_KEYS.indexOf(RING_ORDER[RING_ORDER.length - 1]);
     plannerState.currentStep = index;
     plannerState.furthestStep = Math.max(plannerState.furthestStep, index);
 
@@ -1232,6 +1464,7 @@ function initPlanner() {
     const isTopFactorsStep = stepKey === 'topFactors';
     const isResourcePlanStep = stepKey === 'resourcePlan';
     const onReview = stepKey === 'review';
+    if (isRingStep) plannerState.lastRing = stepKey;
 
     reviewHighlightState.ring = null;
     applyReviewHighlight(null);
@@ -1262,10 +1495,11 @@ function initPlanner() {
     document.getElementById('plannerEcoMapWrap').hidden = isOrientation || isTopFactorsStep || isResourcePlanStep;
     document.getElementById('plannerEcoMapWrap').classList.toggle('is-fullmap', isFullMapStep);
     document.getElementById('plannerFullMapPanel').hidden = !isFullMapStep;
-    document.getElementById('plannerOrientationSection').hidden = !isOrientation;
+    document.getElementById('plannerOrientationSection').hidden = !isOrientation && !stages;
     // Smaller map while entering factors, so the whole step (and the sticky
     // step bar) fits on screen; full size on the Treatment Plan.
-    document.getElementById('plannerEcoMapWrap').classList.toggle('is-compact', isRingStep);
+    document.getElementById('plannerEcoMapWrap').classList.toggle('is-compact', isRingStep && (!stages || isMinimalDesign()));
+    document.getElementById('plannerLevelChips').hidden = !(stages && isRingStep);
     document.getElementById('plannerTopFactorsSection').hidden = !isTopFactorsStep;
     document.getElementById('plannerResourcePlanSection').hidden = !isResourcePlanStep;
 
@@ -1276,28 +1510,36 @@ function initPlanner() {
     // Review gets the same "Step X of Y: Label" header as every other step —
     // no separate custom heading/intro. The last three steps conclude the
     // mapping activity as three named phases.
+    // No step numbers in the titles (only session numbers appear in the tool).
     let title, hint, definition = '';
     if (isOrientation) {
-      title = `Step ${index + 1} of ${STEP_KEYS.length}: ${(p.orientation && p.orientation.title) || 'Start Here'}`;
+      title = (p.orientation && p.orientation.title) || 'Start Here';
       hint = (p.orientation && p.orientation.hint) || '';
     } else if (onReview) {
-      title = `Step ${index + 1} of ${STEP_KEYS.length}: Treatment Plan`;
+      title = stages ? stageText(3).title : 'Treatment Plan';
       hint = '';
     } else if (isRingStep) {
       const ringData = p.rings.find(r => r.key === stepKey);
-      title = `Step ${index + 1} of ${STEP_KEYS.length}: ${ringData.label}`;
-      hint = p.stepHint;
+      title = stages ? `${stageText(0).title}: ${ringData.label}` : ringData.label;
+      hint = stages ? ((p.stages && p.stages.mapHint) || p.stepHint) : p.stepHint;
       definition = ringData.description || '';
     } else if (isFullMapStep) {
       const fm = p.fullMap || {};
-      title = `Step ${index + 1} of ${STEP_KEYS.length}: ${fm.title || 'Your Full Map'}`;
+      title = fm.title || 'Your Full Map';
       hint = fm.hint || 'Here is everything you mapped, all five levels together. Click a circle to see the factors in it.';
     } else if (isTopFactorsStep) {
-      title = `Step ${index + 1} of ${STEP_KEYS.length}: Identify Top Factors Impacting the Client`;
+      title = 'Identify Top Factors Impacting the Client';
       hint = p.topFactorsHint || 'Drag, or click, the risk factors most tied to your client\'s suicidal thoughts and behaviors into the boxes below. These become your treatment targets.';
     } else {
-      title = `Step ${index + 1} of ${STEP_KEYS.length}: Select Interventions`;
+      title = 'Select Interventions';
       hint = p.interventionsHint || 'Type to choose a strategy or practice for each top risk factor below, or write in your own. Add as many as you need per factor.';
+    }
+    // Minimal design: the title only (the road already names the stage).
+    if (isMinimalDesign()) {
+      hint = ''; definition = '';
+      if (isRingStep) title = p.rings.find(r => r.key === stepKey).label;
+      // Simple: every other stage's title is just its name.
+      if (isSimpleDesign() && !isRingStep) title = stageText(stageIndexForStep(stepKey)).title;
     }
     document.getElementById('plannerStepTitle').textContent = title;
     // Each level's definition comes from the same planner.rings[].description
@@ -1305,19 +1547,27 @@ function initPlanner() {
     const defEl = document.getElementById('plannerStepDefinition');
     defEl.textContent = definition;
     defEl.hidden = !definition;
-    document.getElementById('plannerOrderNote').hidden = !isRingStep || !p.levelOrderNote;
+    document.getElementById('plannerOrderNote').hidden = !isRingStep || !p.levelOrderNote || isMinimalDesign();
     document.getElementById('plannerStepHint').textContent = hint;
     document.getElementById('plannerStepHint').hidden = !hint;
 
     if (!onReview) {
-      document.getElementById('plannerBackBtn').hidden = index === 0;
+      document.getElementById('plannerBackBtn').hidden = neighborStep(index, -1) === index;
       // The step right before Review doubles as "Generate" — one click both
       // reviews and generates the plan, instead of a separate button on Review.
-      document.getElementById('plannerNextBtn').textContent = index === STEP_KEYS.length - 2 ? p.generateButtonLabel
-        : p.nextButtonLabel;
+      let nextLabel = index === STEP_KEYS.length - 2 ? p.generateButtonLabel : p.nextButtonLabel;
+      if (stages && isRingStep) {
+        // Mapping walks the levels in order, then moves on to the next stage.
+        const nextKey = STEP_KEYS[neighborStep(index, 1)];
+        nextLabel = RING_ORDER.includes(nextKey)
+          ? `${(p.stages && p.stages.nextLevelLabel) || 'Next level'}: ${plannerState.ringLabelByKey[nextKey] || nextKey}`
+          : `${p.nextButtonLabel || 'Next'}: ${stageText(1).title}`;
+      }
+      document.getElementById('plannerNextBtn').textContent = nextLabel;
     }
 
     renderStepperState();
+    renderStagesState();
     updateGenerateState();
     scrollToStepStart();
     renderEcoMap();
@@ -1376,6 +1626,15 @@ function initPlanner() {
   });
 
   // Picking a common example adds it (unless it's already on the map), then resets.
+  layout.addEventListener('click', e => {
+    const chip = e.target.closest('.planner-example-chip');
+    if (!chip) return;
+    const { ring, valence, text } = chip.dataset;
+    const idx = plannerState.factors[ring][valence].findIndex(f => f.text.toLowerCase() === text.toLowerCase());
+    if (idx > -1) removeFactor(ring, valence, idx);
+    else addFactor(ring, valence, text);
+  });
+
   layout.querySelectorAll('.planner-example-select').forEach(sel => {
     sel.addEventListener('change', () => {
       const { ring, valence } = sel.dataset;
@@ -1406,10 +1665,15 @@ function initPlanner() {
       }
       // Full Map: clicking a circle (its band, label or a factor in it)
       // shows that level's factors underneath. The center bubble is the client's.
-      if (STEP_KEYS[plannerState.currentStep] !== 'fullMap') return;
+      // Four-stage design, while mapping: clicking a circle picks that level.
+      const key = STEP_KEYS[plannerState.currentStep];
+      const picksLevel = isStagesDesign() && RING_ORDER.includes(key);
+      if (key !== 'fullMap' && !picksLevel) return;
       const hit = e.target.closest('[data-ring], .planner-stb');
       const ring = hit ? (hit.dataset.ring || 'client') : null;
-      if (ring) pickFullMapRing(ring);
+      if (!ring) return;
+      if (picksLevel) { if (ring !== key) goToStep(STEP_KEYS.indexOf(ring)); }
+      else pickFullMapRing(ring);
     });
   }
 
@@ -1943,17 +2207,42 @@ function initPlanner() {
   document.getElementById('plannerRestartLink').addEventListener('click', resetPlanner);
 
   document.getElementById('plannerBackBtn').addEventListener('click', () => {
-    goToStep(Math.max(0, plannerState.currentStep - 1));
+    goToStep(neighborStep(plannerState.currentStep, -1));
   });
   document.getElementById('plannerNextBtn').addEventListener('click', () => {
-    goToStep(Math.min(STEP_KEYS.length - 1, plannerState.currentStep + 1));
+    goToStep(neighborStep(plannerState.currentStep, 1));
+  });
+  // Four-stage design: the road's stops, the level chips and the design picker.
+  document.getElementById('plannerStages').addEventListener('click', e => {
+    const stop = e.target.closest('.ps-stop');
+    if (!stop) return;
+    const i = parseInt(stop.dataset.stage, 10);
+    goToStep(STEP_KEYS.indexOf(i === 0 ? (plannerState.lastRing || RING_ORDER[0]) : STAGES[i].steps[0]));
+  });
+  document.getElementById('plannerLevelChips').addEventListener('click', e => {
+    const chip = e.target.closest('.planner-level-chip');
+    if (chip) goToStep(STEP_KEYS.indexOf(chip.dataset.ring));
+  });
+  document.getElementById('plannerDesignSelect').addEventListener('change', e => {
+    const wasOrientation = STEP_KEYS[plannerState.currentStep] === 'orientation';
+    applyPlannerDesign(e.target.value);
+    if (wasOrientation && isStagesDesign()) document.getElementById('plannerOrientDetails').open = true;
+    goToStep(plannerState.currentStep);
   });
   document.querySelectorAll('.planner-step-item').forEach(item => {
     item.addEventListener('click', () => goToStep(parseInt(item.dataset.stepIndex, 10)));
   });
   document.getElementById('plannerOrientationSection').addEventListener('click', e => {
     const btn = e.target.closest('[data-goto-step]');
-    if (btn) goToStep(parseInt(btn.dataset.gotoStep, 10));
+    if (!btn) return;
+    // Four-stage design: close Start Here and bring the stage road into view.
+    if (isStagesDesign()) {
+      document.getElementById('plannerOrientDetails').open = false;
+      goToStep(parseInt(btn.dataset.gotoStep, 10));
+      document.querySelector('.planner-stepper-row').scrollIntoView({ block: 'start', behavior: 'smooth' });
+      return;
+    }
+    goToStep(parseInt(btn.dataset.gotoStep, 10));
   });
 
   document.querySelectorAll('.planner-phase-comment-input').forEach(el => {
@@ -2031,6 +2320,11 @@ function initPlanner() {
 
   // Restore any previously entered factors (and the step/output the clinician
   // was on) before landing on the current step.
+  applyPlannerDesign(initialPlannerDesign());
+  // Four-stage design: Start Here opens by itself until something has been mapped.
+  const anyFactors = RING_ORDER.some(r => plannerState.factors[r].risk.length || plannerState.factors[r].protective.length);
+  document.getElementById('plannerOrientDetails').open = isStagesDesign() && (!anyFactors || STEP_KEYS[plannerState.currentStep] === 'orientation');
+
   plannerState.initialRender = true;
   goToStep(plannerState.currentStep); // already generates the plan if this lands on Review
   plannerState.initialRender = false;
@@ -2489,10 +2783,10 @@ function buildPrintDiagramHtml() {
   const p = plannerState.data.planner;
   const titlesHtml = `
     <div class="planner-ecomap-titles">
-      <span class="planner-ecomap-title planner-ecomap-title-risk">${escapeXml(p.ecoMapRiskLabel)}</span>
-      <span class="planner-ecomap-title planner-ecomap-title-protective">${escapeXml(p.ecoMapProtectiveLabel)}</span>
+      <span class="planner-ecomap-title planner-ecomap-title-risk">${escapeXml(p.ecoMapTopRiskLabel || 'Top Risk Factors')}</span>
     </div>`;
-  return `<div class="planner-ecomap-wrap print-diagram-wrap">${titlesHtml}${buildEcoMapSvg({ currentRing: null, locked: true, idPrefix: 'print' })}</div>`;
+  // Like the on-screen Treatment Plan: the top risk factors only.
+  return `<div class="planner-ecomap-wrap print-diagram-wrap">${titlesHtml}${buildEcoMapSvg({ currentRing: null, locked: true, idPrefix: 'print', onlyTopFactors: true })}</div>`;
 }
 
 // Date + time (with time zone) stamped at the top of every generated PDF,
