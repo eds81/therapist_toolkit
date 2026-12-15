@@ -302,6 +302,7 @@
       }
     },
     "topFactorsHint": "Drag, or click, the risk factors most tied to your client's suicidal thoughts and behaviors into the boxes below. These become your treatment targets. Then pick the top protective factors: strengths to amplify, and to add to the safety plan and the hope box.",
+    "topFactorsNote": "We suggest choosing **at least 3** risk factors to target in treatment. There may be more, and adding more is OK too.",
     "exampleSelectLabel": "Or pick a common example…",
     "stbLabel": "Suicidal thoughts and behaviors",
     "fullMap": {
@@ -337,9 +338,6 @@
       "howColLabel": "How you'll use it",
       "noActionText": "Nothing picked yet. Choose on Interventions."
     },
-    "ecoMapTopRiskLabel": "Top Risk Factors",
-    "ecoMapTopProtectiveLabel": "Top Protective Factors",
-    "ecoMapTopEmpty": "No top factors chosen yet. Choose them in Top factors to see them on the map.",
     "stages": {
       "designLabel": "Design",
       "simpleLabel": "Simple (from last week) with mods",

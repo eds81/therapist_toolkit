@@ -1304,17 +1304,12 @@ function initPlanner() {
     const stepKey = STEP_KEYS[plannerState.currentStep];
     const locked = stepKey === 'review' || stepKey === 'fullMap';
     const currentRing = RING_ORDER.includes(stepKey) ? stepKey : null;
-    const onReview = stepKey === 'review';
-    // Original design: a level step shows only that level's factors. Four-stage
-    // design: the whole map stays in view, with the level being mapped lit.
+    // The whole map stays in view, with the level being mapped lit. The
+    // Treatment Plan shows every factor mapped (the interventions follow below).
     container.innerHTML = buildEcoMapSvg({ currentRing, locked, idPrefix: 'live',
-      onlyCurrentRing: !!currentRing && !isStagesDesign(), onlyTopFactors: onReview });
-    // The Treatment Plan's map shows the top risk factors only.
-    document.getElementById('plannerEcoMapRiskTitle').textContent = onReview ? (p.ecoMapTopRiskLabel || 'Top Risk Factors') : p.ecoMapRiskLabel;
-    document.getElementById('plannerEcoMapProtectiveTitle').textContent = onReview ? (p.ecoMapTopProtectiveLabel || 'Top Protective Factors') : p.ecoMapProtectiveLabel;
-    if (onReview && !selectedTopContributors().length && !topProtectiveFactors().length) {
-      container.insertAdjacentHTML('beforeend', `<p class="planner-ecomap-empty">${escapeXml(p.ecoMapTopEmpty || 'No top factors chosen yet. Choose them in Top Factors to see them on the map.')}</p>`);
-    }
+      onlyCurrentRing: !!currentRing && !isStagesDesign() });
+    document.getElementById('plannerEcoMapRiskTitle').textContent = p.ecoMapRiskLabel;
+    document.getElementById('plannerEcoMapProtectiveTitle').textContent = p.ecoMapProtectiveLabel;
     applyReviewHighlight(reviewHighlightState.ring);
     applyPillHighlight(pillHighlightState.factorId);
     renderStagesState(); // keeps the level chips' factor counts current
@@ -1821,6 +1816,10 @@ function initPlanner() {
       }).join('') + `
         <button type="button" class="planner-add-slot-btn" data-add-slot="${valence}">${icon('i-plus', 'icon-xs')} Add another ${valence === 'risk' ? 'risk' : 'protective'} factor</button>`;
     });
+    // Top factors: how many to pick (shown in every design; CMS: topFactorsNote).
+    const note = document.getElementById('plannerTopFactorsNote');
+    note.innerHTML = p.topFactorsNote ? `${icon('ic-lightbulb', 'icon-sm')}<span>${boldMarks(escapeXml(p.topFactorsNote))}</span>` : '';
+    note.hidden = !p.topFactorsNote;
     // What to do with the top protective factors.
     document.getElementById('plannerTopProtectiveActions').innerHTML = protectiveActionsHtml();
   }
@@ -2967,11 +2966,11 @@ function buildPrintDiagramHtml() {
   const p = plannerState.data.planner;
   const titlesHtml = `
     <div class="planner-ecomap-titles">
-      <span class="planner-ecomap-title planner-ecomap-title-risk">${escapeXml(p.ecoMapTopRiskLabel || 'Top Risk Factors')}</span>
-      <span class="planner-ecomap-title planner-ecomap-title-protective">${escapeXml(p.ecoMapTopProtectiveLabel || 'Top Protective Factors')}</span>
+      <span class="planner-ecomap-title planner-ecomap-title-risk">${escapeXml(p.ecoMapRiskLabel)}</span>
+      <span class="planner-ecomap-title planner-ecomap-title-protective">${escapeXml(p.ecoMapProtectiveLabel)}</span>
     </div>`;
-  // Like the on-screen Treatment Plan: the top risk factors only.
-  return `<div class="planner-ecomap-wrap print-diagram-wrap">${titlesHtml}${buildEcoMapSvg({ currentRing: null, locked: true, idPrefix: 'print', onlyTopFactors: true })}</div>`;
+  // Like the on-screen Treatment Plan: every factor mapped.
+  return `<div class="planner-ecomap-wrap print-diagram-wrap">${titlesHtml}${buildEcoMapSvg({ currentRing: null, locked: true, idPrefix: 'print' })}</div>`;
 }
 
 // Date + time (with time zone) stamped at the top of every generated PDF,

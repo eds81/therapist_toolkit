@@ -4173,3 +4173,8 @@ body.simple-show-tips .is-side-design .planner-side { position: static; }
 /* The guide sentence: regular weight, with its key words in bold */
 .po-step-summary { font-weight: 500 !important; }
 .po-step-summary strong { font-weight: 900; color: var(--teal-dark); }
+/* Top factors: how many to pick */
+.planner-topfactors-note { display: flex; align-items: flex-start; gap: 8px; margin: 0 0 16px; font-size: 15px; color: var(--text-mid); line-height: 1.5; }
+.planner-topfactors-note svg { stroke: #B7950B; flex-shrink: 0; margin-top: 2px; }
+.planner-topfactors-note strong { color: var(--teal-dark); font-weight: 900; }
+.planner-topfactors-note[hidden] { display: none; }

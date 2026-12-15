@@ -365,9 +365,6 @@ collections:
               - {label: "Protective Column Label", name: "protectiveColumnLabel", widget: "string"}
               - {label: "Eco Map Risk Title (left side of the circle map)", name: "ecoMapRiskLabel", widget: "string"}
               - {label: "Eco Map Protective Title (right side of the circle map)", name: "ecoMapProtectiveLabel", widget: "string"}
-              - {label: "Eco Map Title on the Treatment Plan (its map shows only the top risk factors)", name: "ecoMapTopRiskLabel", widget: "string", required: false}
-              - {label: "Treatment Plan map: title over the top protective factors", name: "ecoMapTopProtectiveLabel", widget: "string", required: false}
-              - {label: "Treatment Plan map: message when no top factors are chosen", name: "ecoMapTopEmpty", widget: "string", required: false}
               - label: "Design options (the Design dropdown above the tool, and the four stages)"
                 name: "stages"
                 widget: "object"
@@ -493,6 +490,7 @@ collections:
                       - {label: "Heading", name: "heading", widget: "string"}
                       - {label: "Hint", name: "hint", widget: "string", required: false}
               - {label: "Top Factors step hint", name: "topFactorsHint", widget: "text"}
+              - {label: "Top factors: how many to pick (shown above the pickers in every design; put **double stars** around words to bold them)", name: "topFactorsNote", widget: "text", required: false}
               - {label: "Select Interventions step hint", name: "interventionsHint", widget: "text"}
               - label: "Protective factors reminder (under Select Interventions and on the Treatment Plan)"
                 name: "protectiveReminder"
