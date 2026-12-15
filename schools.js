@@ -170,10 +170,15 @@ function renderTips(sp) {
       <li class="schools-tip" id="tip-${i + 1}">
         <span class="schools-tip-num" aria-hidden="true">${i + 1}</span>
         <div class="schools-tip-body">
-          <span class="schools-tip-kicker">${tip.icon ? icon(tip.icon, 'icon-xs') : ''}Tip ${i + 1}</span>
-          <h3>${esc(tip.title)}</h3>
-          <p>${esc(tip.body)}</p>
-          ${link ? `<div class="schools-tip-link">${link}</div>` : ''}
+          <div class="schools-tip-top">
+            <div>
+              <span class="schools-tip-kicker">${tip.icon ? icon(tip.icon, 'icon-xs') : ''}Tip ${i + 1}</span>
+              <h3>${esc(tip.title)}</h3>
+              <p>${esc(tip.body)}</p>
+              ${link ? `<div class="schools-tip-link">${link}</div>` : ''}
+            </div>
+            ${typeof SCHOOL_SCENES !== 'undefined' && SCHOOL_SCENES[i] ? `<div class="schools-tip-illus">${SCHOOL_SCENES[i]}</div>` : ''}
+          </div>
           ${extra}
         </div>
       </li>`;

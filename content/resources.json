@@ -1,11 +1,11 @@
 {
   "intro": {
     "heading": "Treatment Library",
-    "sub": "Search for treatment resources including evidence-based practices, worksheets, handouts and assessment tools, to use in your therapy practice. Everything here is selected to help reduce youth suicidal thoughts and behaviors.",
-    "pdfNotice": "PDF files for each resource are being finalized and will appear here as they're added. Items below show what each resource is and why it's included, even before its file is uploaded.",
+    "sub": "Evidence-based practices, worksheets, handouts and assessment tools, chosen to help reduce youth suicidal thoughts and behaviors.",
+    "pdfNotice": "PDFs are being added. Each item already explains what it is and why it's here.",
     "curation": {
       "heading": "How this list was curated",
-      "text": "Strategies in this treatment library were drawn from two primary sources: a review paper that extracted core common elements from evidence-based treatments targeting youth suicidality and the Evidence-based Concordant Care Assessment (ECCA) tool, which overviews content and technique strategies utilized in youth mental health treatment.",
+      "text": "Drawn from a review of core elements in evidence-based treatments for youth suicidality, and the Evidence-based Concordant Care Assessment (ECCA) tool.",
       "status": "draft"
     }
   },
@@ -50,19 +50,19 @@
   "tabs": {
     "practices": {
       "label": "Practices",
-      "intro": "Evidence-based practices and strategies to use in session, each with handouts and research where available. These are the same practices offered in the Treatment Planning Tool’s Select Interventions step.",
+      "intro": "Practices to use in session, with handouts and research where available. The same practices appear in the Treatment Planning Tool.",
       "countSingular": "practice",
       "countPlural": "practices"
     },
     "tools": {
       "label": "Handouts & Tools",
-      "intro": "Assessments, worksheets, handouts and tip sheets to use with clients and families, and in your own practice. For referrals, see Community Resources.",
+      "intro": "Assessments, worksheets and handouts for clients, families and you. For referrals, see Community Resources.",
       "countSingular": "resource",
       "countPlural": "resources"
     },
     "comingSoonHeading": "Write-ups coming soon",
-    "comingSoonNote": "These practices are already offered in the Treatment Planning Tool. Their full write-ups are being added; open one to see any links collected so far.",
-    "emptyText": "Nothing matches those filters. Try removing one, or clear them all.",
+    "comingSoonNote": "Already offered in the Treatment Planning Tool. Full write-ups are on the way.",
+    "emptyText": "Nothing matches. Try clearing a filter.",
     "hiddenAudiences": [
       "Schools"
     ],

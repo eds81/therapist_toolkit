@@ -157,6 +157,7 @@ function initSafetyPlan() {
   // ── From the Treatment Planning Tool ──
   // Every protective factor mapped in the planner (read from this browser's
   // saved planner progress), each with a button to add it to the current step.
+  // The planner's top protective factors come first.
   const PLANNER_STORAGE_KEY = 'therapistToolkitPlannerState';
   function plannerSafetyFactors() {
     const planner = spState.data.planner || {};
@@ -166,9 +167,13 @@ function initSafetyPlan() {
     const list = [];
     (planner.rings || []).forEach(r => {
       const factors = (saved.factors[r.key] && saved.factors[r.key].protective) || [];
-      factors.forEach(f => { if (f && f.text) list.push({ text: f.text, ringLabel: r.label }); });
+      const marked = id => ((saved.protectiveActionsByFactor || {})[id] || []).includes('safetyPlan');
+      factors.forEach(f => { if (f && f.text) list.push({ id: f.id, text: f.text, ringLabel: r.label, marked: marked(f.id) }); });
     });
-    return list;
+    const top = ((saved.topContributors && saved.topContributors.protective) || []).filter(id => id !== null);
+    // marked "Add to the safety plan" in the planner first, then the other top ones
+    const rank = f => { const i = top.indexOf(f.id); return (f.marked ? 0 : 1000) + (i === -1 ? 500 : i); };
+    return list.map((f, i) => ({ f, i })).sort((a, b) => (rank(a.f) - rank(b.f)) || (a.i - b.i)).map(x => x.f);
   }
 
   function renderFromPlanner() {
@@ -189,7 +194,7 @@ function initSafetyPlan() {
       <ul class="sp-from-planner-list">${factors.map(f => {
         const added = spState.items[key].some(t => t.toLowerCase() === f.text.toLowerCase());
         return `<li>
-          <span class="sp-from-planner-text">${escapeText(f.text)}<em>${escapeText(f.ringLabel)}</em></span>
+          <span class="sp-from-planner-text">${escapeText(f.text)}<em>${escapeText(f.ringLabel)}</em>${f.marked ? `<span class="sp-from-planner-marked">${icon('ic-star', 'icon-xs')}${escapeText(cfg.markedLabel || 'Marked for the safety plan')}</span>` : ''}</span>
           <button type="button" class="sp-from-planner-btn" data-factor-text="${escapeText(f.text)}"${added ? ' disabled' : ''}>
             ${added ? `${icon('ic-check-circle', 'icon-xs')}${escapeText(cfg.addedLabel || 'Added')}` : `${icon('i-plus', 'icon-xs')}${escapeText((cfg.addLabel || 'Add to') + ' ' + stepLabel)}`}
           </button>

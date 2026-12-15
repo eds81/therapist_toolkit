@@ -2,15 +2,15 @@
   "safetyPlanPage": {
     "sectionLabel": "Interactive Tool",
     "heading": "Make A Safety Plan",
-    "intro": "Build a personalized safety plan step by step, together with the client, to help them stay safe when suicidal thoughts and behaviors come up. Each step focuses on one part of the plan — add as many items as apply, then review the whole plan before printing a copy for the client to keep.",
-    "crisisBanner": "If you or someone you know is in immediate danger, call 911. You can also call or text the 988 Suicide & Crisis Lifeline, available 24/7.",
-    "disclaimer": "This tool is a starting point for completing the Stanley-Brown Safety Planning Intervention together with a client. It saves only in this browser — nothing is sent anywhere.",
+    "intro": "Build a safety plan with your client, one step at a time, then print a copy for them to keep.",
+    "crisisBanner": "In immediate danger? Call 911, or call or text 988 (Suicide & Crisis Lifeline, 24/7).",
+    "disclaimer": "Based on the Stanley-Brown Safety Planning Intervention. Saved only in this browser.",
     "steps": [
       {
         "key": "warningSigns",
         "stepLabel": "Warning Signs",
         "heading": "My Warning Signs",
-        "intro": "A warning sign is something the client thinks, feels, or does as suicidal thoughts are starting to develop.",
+        "intro": "Thoughts, feelings, or actions that show suicidal thoughts may be starting.",
         "placeholder": "e.g. trouble sleeping, pulling away from friends",
         "addButtonLabel": "Add warning sign"
       },
@@ -18,7 +18,7 @@
         "key": "internalCoping",
         "stepLabel": "Coping Strategies",
         "heading": "My Coping Strategies",
-        "intro": "Coping strategies are things the client can do on their own to feel a little better in the moment, without needing to contact anyone else.",
+        "intro": "Things the client can do alone to feel a little better in the moment.",
         "placeholder": "e.g. listen to music, go for a walk, draw",
         "addButtonLabel": "Add coping strategy"
       },
@@ -26,7 +26,7 @@
         "key": "distraction",
         "stepLabel": "Distractions",
         "heading": "My Distractions",
-        "intro": "Distractions are people or places that may offer comfort or help the client take a break from the situation, so they can start feeling or thinking differently.",
+        "intro": "People or places that offer comfort or a break from the situation.",
         "placeholder": "e.g. a friend's house, the school gym",
         "addButtonLabel": "Add distraction"
       },
@@ -34,7 +34,7 @@
         "key": "askForHelp",
         "stepLabel": "Supports",
         "heading": "My Supports",
-        "intro": "Supports are people the client feels comfortable talking to about what they're going through, and who can help. When possible, it helps to talk with them about being a support before a crisis happens.",
+        "intro": "People the client can talk to and ask for help. If possible, ask them before a crisis.",
         "placeholder": "e.g. a parent, sibling, coach, or friend",
         "addButtonLabel": "Add support"
       },
@@ -42,7 +42,7 @@
         "key": "professionals",
         "stepLabel": "Professional Supports",
         "heading": "My Professional Supports",
-        "intro": "Professional contacts are people who can provide professional care and support, including therapists, doctors, and crisis lines.",
+        "intro": "Therapists, doctors, and crisis lines the client can contact.",
         "placeholder": "e.g. therapist name and phone number",
         "addButtonLabel": "Add professional support"
       },
@@ -50,26 +50,27 @@
         "key": "environment",
         "stepLabel": "Safer Environment",
         "heading": "My Safer Environment",
-        "intro": "Having items nearby that could be used for self-harm can be dangerous during a crisis. What items might need to be stored safely, given to someone else, or removed — and how?",
+        "intro": "Items that could be used for self-harm. How will each be stored safely, given to someone, or removed?",
         "placeholder": "e.g. ask a parent to store medications",
         "addButtonLabel": "Add safety step"
       }
     ],
-    "stepHint": "Add as many or as few as apply — you can leave it blank and move on if it isn't relevant yet.",
+    "stepHint": "Add as many as apply, or skip for now.",
     "backButtonLabel": "Back",
     "nextButtonLabel": "Next",
     "reviewButtonLabel": "Review Plan",
     "reviewHeading": "Review the Safety Plan",
-    "reviewIntro": "Here's the full plan from what was entered. Add, remove, or adjust anything before printing.",
+    "reviewIntro": "Check the plan and adjust anything, then print.",
     "downloadButtonLabel": "Download / Print Plan",
-    "downloadHint": "Opens your browser's print dialog — choose “Save as PDF” as the destination to download it.",
+    "downloadHint": "In the print window, choose “Save as PDF” to download.",
     "resetButtonLabel": "Start Over",
-    "emptyStateText": "Nothing entered yet — fill in at least one step to download or print the plan.",
+    "emptyStateText": "Fill in at least one step to print the plan.",
     "fromPlanner": {
       "heading": "From your Treatment Planning Tool",
-      "intro": "Protective factors you mapped in the Treatment Planning Tool. Add any that fit to this step.",
+      "intro": "Protective factors from your planner. Add any that fit.",
       "addLabel": "Add to",
-      "addedLabel": "Added"
+      "addedLabel": "Added",
+      "markedLabel": "Marked for the safety plan"
     }
   }
 }

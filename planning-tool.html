@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=107" />
+  <link rel="stylesheet" href="styles.css?v=138" />
 </head>
 <body>
 <script src="icons.js?v=5"></script>
@@ -152,7 +152,10 @@
     </div>
     <!-- Side-by-side design: the stage's guide on the left (plannerSide), the activity on the right -->
     <div class="planner-body" id="plannerBody">
-    <aside class="planner-side" id="plannerSide" hidden></aside>
+    <aside class="planner-side" id="plannerSide" hidden>
+      <!-- Side-By-Side/Simple + How this works: one heading over the whole panel -->
+      <h3 class="planner-side-heading" id="plannerSideHeading" hidden></h3>
+    </aside>
     <div class="planner-activity" id="plannerActivity">
     <!-- Guided design: this stage's part of the orientation, right above what it describes -->
     <details class="planner-guide" id="plannerGuide" open hidden>
@@ -207,18 +210,31 @@
     <div class="planner-fullmap-panel" id="plannerFullMapPanel" hidden></div>
 
     <!-- STEP 8: TOP FACTORS — drag/click the top risk factors (the treatment targets) -->
-    <div class="planner-topfactors planner-topfactors-risk-only" id="plannerTopFactorsSection" hidden>
-      <div class="planner-topfactors-pool">
+    <div class="planner-topfactors" id="plannerTopFactorsSection" hidden>
+      <!-- Top risk factors: the treatment targets -->
+      <div class="planner-topgroup planner-topgroup-risk">
         <div class="planner-pool-col">
           <h4 class="planner-pool-heading planner-col-heading-risk" id="plannerRiskPoolHeading">All Risk Factors</h4>
           <div class="planner-pool" id="plannerRiskPool"></div>
         </div>
-      </div>
-      <div class="planner-topfactors-slots">
         <div class="planner-slots-col">
           <h4 class="planner-pool-heading planner-col-heading-risk" id="plannerRiskSlotsHeading">Top Risk Factors</h4>
           <div class="planner-slots" id="plannerRiskSlots" data-valence="risk"></div>
         </div>
+      </div>
+      <!-- Top protective factors: strengths to amplify, add to the safety plan and the hope box -->
+      <div class="planner-topgroup-protective-wrap">
+        <div class="planner-topgroup planner-topgroup-protective">
+          <div class="planner-pool-col">
+            <h4 class="planner-pool-heading planner-col-heading-protective" id="plannerProtectivePoolHeading">All Protective Factors</h4>
+            <div class="planner-pool" id="plannerProtectivePool"></div>
+          </div>
+          <div class="planner-slots-col">
+            <h4 class="planner-pool-heading planner-col-heading-protective" id="plannerProtectiveSlotsHeading">Top Protective Factors</h4>
+            <div class="planner-slots" id="plannerProtectiveSlots" data-valence="protective"></div>
+          </div>
+        </div>
+        <div class="planner-protective-actions" id="plannerTopProtectiveActions"></div>
       </div>
     </div>
 
@@ -228,7 +244,8 @@
       <!-- Opens in a new tab so the plan in progress isn't lost -->
       <p class="planner-library-link" id="plannerLibraryLink"></p>
       <div id="interventionFactorsList" class="intervention-factors-list"></div>
-      <div class="planner-protective-reminder" id="plannerProtectiveReminder"></div>
+      <!-- Each top protective factor: amplify / add to the safety plan / add to the hope box -->
+      <div class="planner-protective-plan" id="plannerProtectiveReminder"></div>
     </div>
 
     <div class="planner-step-nav" id="plannerStepNav">
@@ -254,7 +271,11 @@
       <div class="planner-output-block">
         <div class="planner-actions" id="plannerActions" hidden>
           <button class="btn btn-primary planner-download-btn" id="plannerDownloadBtn" hidden></button>
-          <a class="btn btn-outline planner-email-btn" id="plannerEmailBtn" href="#" hidden></a>
+          <span class="planner-email-wrap">
+            <a class="btn btn-outline planner-email-btn" id="plannerEmailBtn" href="#" aria-describedby="plannerEmailWhy" hidden></a>
+            <!-- Shown on hover or keyboard focus: why sharing a copy with the Rise team helps -->
+            <span class="planner-email-why" id="plannerEmailWhy" role="tooltip"></span>
+          </span>
         </div>
         <p class="planner-download-hint" id="plannerDownloadHint" hidden></p>
         <p class="planner-email-hint" id="plannerEmailHint" hidden></p>
@@ -278,7 +299,7 @@
 
 <script src="content-loader.js?v=4"></script>
 <script src="characters.js?v=2"></script>
-<script src="planner.js?v=97"></script>
+<script src="planner.js?v=109"></script>
 <script src="goal-banner.js?v=3"></script>
 <script src="nav-labels.js?v=1"></script>
 </body>

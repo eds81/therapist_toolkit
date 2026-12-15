@@ -118,7 +118,9 @@
     "emailPlan": {
       "buttonLabel": "Email My Plan to the Rise Team",
       "address": "referral@riseagainstsuicide.org",
-      "hint": "Opt-in — opens your email client with a plain-text summary of what you entered (factors and interventions), not the formatted PDF. Please remove or de-identify any client details before sending. Sharing this helps the Rise and toolkit development team improve the service."
+      "hint": "Opt-in — opens your email client with a plain-text summary of what you entered (factors and interventions), not the formatted PDF. Please remove or de-identify any client details before sending. Sharing this helps the Rise and toolkit development team improve the service.",
+      "whyHeading": "Why send it to the Rise team?",
+      "whyText": "We'd love to see how you're using the toolkit! Your plan shows us what's working and what to build next, so we can keep making it better for you and your colleagues. It's optional, and you can edit the email before you send it: just take out names or anything that could identify your client."
     },
     "reviewButtonLabel": "Review Plan",
     "reviewHeading": "Review Your Client Ecological Formulation",
@@ -127,6 +129,7 @@
     "phase3Checklist": {
       "heading": "Phase 3 Checklist",
       "intro": "Activities to complete before your final session with the client.",
+      "progressLabel": "{done} of {total} done",
       "items": [
         {
           "text": "Assess and consolidate skills, and promote self-efficacy",
@@ -199,7 +202,7 @@
           "icon": "ic-layers",
           "title": "Map the factors",
           "shortTitle": "Map the factors",
-          "summary": "Add your client's risk and protective factors at five levels.",
+          "summary": "Add your client's **risk and protective factors** at **five levels**.",
           "bullets": [
             "Go in any order, and skip any level that doesn’t apply.",
             "Then see your full map, with all five levels together."
@@ -210,10 +213,11 @@
           "icon": "ic-star",
           "title": "Choose the top factors",
           "shortTitle": "Top factors",
-          "summary": "Pick the risk factors most tied to your client's suicidal thoughts and behaviors.",
+          "summary": "Pick the **risk factors** most tied to your client's suicidal thoughts and behaviors, and the **strengths** that protect them most.",
           "bullets": [
             "Drag or click them into the Top Risk Factors boxes.",
-            "These become your treatment targets."
+            "These become your treatment targets.",
+            "Then pick the top protective factors: strengths to amplify, and to add to the safety plan and the hope box."
           ],
           "showLevels": false
         },
@@ -221,10 +225,10 @@
           "icon": "ic-tool",
           "title": "Select interventions",
           "shortTitle": "Interventions",
-          "summary": "Choose at least one intervention for each top risk factor.",
+          "summary": "Choose **at least one intervention** for each **top risk factor**.",
           "bullets": [
             "Pick practices from the Treatment Library, or write in your own.",
-            "Your protective factors are gathered underneath as a reminder: amplify these strengths throughout treatment, and pull them into the safety plan or a hope kit."
+            "Your top protective factors are shown underneath as a reminder: amplify these strengths throughout treatment, and add them to the safety plan and the hope box."
           ],
           "showLevels": false
         },
@@ -232,9 +236,9 @@
           "icon": "ic-clipboard",
           "title": "Review your plan",
           "shortTitle": "Review",
-          "summary": "Make sure your plan is complete and ready to use.",
+          "summary": "Make sure your plan is **complete** and **ready to use**.",
           "bullets": [
-            "Review your full plan: your map, your top risk factors and their interventions, your protective factors, and the Phase 3 items. Reorder the factors if your priorities change.",
+            "Review your full plan: your map, your top risk factors and their interventions, your top protective factors, and the Phase 3 items. Reorder the factors if your priorities change.",
             "Add notes, then download a PDF or email a de-identified summary."
           ],
           "showLevels": false
@@ -297,7 +301,7 @@
         "hint": "What raises your client's suicide risk and needs attention."
       }
     },
-    "topFactorsHint": "Drag, or click, the risk factors most tied to your client's suicidal thoughts and behaviors into the boxes below. These become your treatment targets. At least 3 is a good start; add more with the + button.",
+    "topFactorsHint": "Drag, or click, the risk factors most tied to your client's suicidal thoughts and behaviors into the boxes below. These become your treatment targets. Then pick the top protective factors: strengths to amplify, and to add to the safety plan and the hope box.",
     "exampleSelectLabel": "Or pick a common example…",
     "stbLabel": "Suicidal thoughts and behaviors",
     "fullMap": {
@@ -312,22 +316,37 @@
     },
     "interventionsHint": "Type to choose a strategy or practice for each top risk factor below, or write in your own. Add as many as you need per factor.",
     "protectiveReminder": {
-      "heading": "Your protective factors",
-      "text": "You mapped these as protective factors. Remember to amplify these strengths throughout your entire treatment. You can also pull these protective factors into your safety plan or into a hope kit!",
-      "emptyText": "No protective factors mapped yet. Add some on the level steps to see them here.",
-      "safetyPlanLinkText": "Make A Safety Plan",
-      "hopeKitLinkText": "Hope Box in the Treatment Library",
-      "hopeKitPractice": "Hope Box"
+      "heading": "Top protective factors",
+      "allHeading": "Your protective factors",
+      "introText": "These are the strengths that protect your client most.",
+      "allIntroText": "These are the protective factors you mapped.",
+      "text": "Ways to use them:",
+      "amplifyText": "Amplify these strengths",
+      "amplifyHint": "Build on them in every session.",
+      "safetyPlanLinkText": "Add them to the safety plan",
+      "hopeKitLinkText": "Add them to the hope box",
+      "hopeKitPractice": "Hope Box",
+      "emptyText": "No protective factors mapped yet. Add some while mapping the factors to see them here.",
+      "pickFirstText": "Pick your top protective factors on the Top factors step, then choose how to use each one here.",
+      "openSafetyPlanText": "Open Make A Safety Plan",
+      "openHopeBoxText": "Hope Box in the Treatment Library",
+      "amplifyShort": "Amplify",
+      "safetyPlanShort": "Safety plan",
+      "hopeBoxShort": "Hope box",
+      "factorColLabel": "Protective factor",
+      "howColLabel": "How you'll use it",
+      "noActionText": "Nothing picked yet. Choose on Interventions."
     },
     "ecoMapTopRiskLabel": "Top Risk Factors",
-    "ecoMapTopEmpty": "No top factors chosen yet. Choose them in Top Factors to see them on the map.",
+    "ecoMapTopProtectiveLabel": "Top Protective Factors",
+    "ecoMapTopEmpty": "No top factors chosen yet. Choose them in Top factors to see them on the map.",
     "stages": {
       "designLabel": "Design",
-      "minimalLabel": "Minimal: essentials only",
-      "guidedMinimalLabel": "Guided minimal: the tour in each stage, essentials only",
-      "sideMinimalLabel": "Side by side minimal: guide on the left, essentials only",
-      "calmLabel": "Calm: guided minimal, easier on the eyes",
-      "simpleLabel": "Simple: fewest words, tap to build",
+      "simpleLabel": "Simple (from last week) with mods",
+      "simpleCalmLabel": "Calm/Simple Combo",
+      "sideSimpleLabel": "Side-By-Side/Simple",
+      "sideHostedLabel": "Side-By-Side/Simple + How this works",
+      "sideHeading": "How this works",
       "tipsLabel": "Tips",
       "hideTipsLabel": "Hide tips",
       "tapToAddLabel": "Tap to add",
@@ -345,7 +364,7 @@
         },
         {
           "title": "Top factors",
-          "description": "Pick the risk factors most tied to suicidal thoughts and behaviors."
+          "description": "Pick the top risk factors and the top protective factors."
         },
         {
           "title": "Interventions",

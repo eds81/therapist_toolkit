@@ -3389,8 +3389,6 @@ a.sc-item-link:focus-visible { outline: 3px solid var(--yellow); outline-offset:
 .is-minimal-design .planner-row > label,
 .is-minimal-design .planner-empty-state,
 .is-minimal-design #plannerLibraryLink,
-.is-minimal-design #plannerProtectiveReminder,
-.is-minimal-design #plannerOutputTopPlan,
 .is-minimal-design #plannerPhase3Extension,
 .is-minimal-design #plannerOutputMore,
 .is-minimal-design #plannerDownloadHint,
@@ -3533,7 +3531,7 @@ a.sc-item-link:focus-visible { outline: 3px solid var(--yellow); outline-offset:
 /* ── Calm: guided minimal with a softer look ──
    Lighter page, fewer heavy borders and solid fills, sentence-case labels,
    softer reds and greens, more breathing room. */
-body.is-calm-design { --calm-bg: #FAF8F4; --calm-line: #ECE6DA; --calm-ink: #34474B; background: var(--calm-bg); }
+body.is-calm-design { --calm-bg: #FAF8F4; /* Calm's own light, warm background (its original scheme) */ --calm-line: #ECE6DA; --calm-ink: #34474B; background: var(--calm-bg); }
 .is-calm-design .planner-header, .is-calm-design .planner { background: var(--calm-bg); }
 .is-calm-design .planner-header h1 { font-weight: 800; color: var(--teal-dark); }
 .is-calm-design .planner-subheading { font-weight: 600; color: var(--text-light); }
@@ -3686,3 +3684,492 @@ a.journey-plan-star:hover { background: #FBE9B0; }
 a.journey-plan-star:hover span { text-decoration: underline; }
 a.journey-plan-star .icon { margin-left: auto; flex-shrink: 0; fill: none; stroke: #6E5A12; width: 14px; height: 14px; }
 a.journey-plan-star:focus-visible { outline: 3px solid var(--yellow); outline-offset: 2px; }
+
+/* Site-wide: every page section sits on the beige background (no white
+   bands); cards, inputs and panels stay white so they stand out on it. */
+.about, .toolkit, .selfcare-page, .referral-page, .faq, .team, .reslib-hero,
+.tour, .home-why, .planner-roadmap { background: var(--cream); }
+
+/* Side by side, simple arrangement: the Simple guide stacked to fit the left column */
+.is-simple-design .is-guided-design.is-side-design .po-stepslide-grid { grid-template-columns: 1fr; }
+.is-simple-design .is-guided-design.is-side-design .po-illus-wrap { padding: 12px 10px 8px; }
+.is-simple-design .is-guided-design.is-side-design .po-illus-wrap svg { max-width: 190px !important; }
+.is-simple-design .is-guided-design.is-side-design .po-stepslide-grid > div:not(.po-illus-wrap) { padding: 14px 16px 16px; }
+.is-simple-design .is-guided-design.is-side-design .po-step-summary { font-size: 17px; }
+.is-simple-design .is-guided-design.is-side-design .planner-side .po-timeline { grid-template-columns: 1fr; gap: 6px; }
+.is-simple-design .is-guided-design.is-side-design .planner-side .po-tl-cards { grid-template-columns: 1fr; }
+.is-simple-design .is-guided-design.is-side-design .planner-side .po-tl-card.is-build,
+.is-simple-design .is-guided-design.is-side-design .planner-side .po-tl-card.is-follow { border-radius: 14px; padding: 7px 14px; }
+
+/* Top factors: risk and protective pickers, each pool | slots */
+.planner-topgroup { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.planner-topgroup-protective-wrap { margin-top: 28px; padding-top: 22px; border-top: 1px dashed var(--cream-dark); }
+.planner-topgroup-intro { font-size: 16px; font-weight: 800; color: var(--green-dark); margin: 0 0 12px; }
+.planner-protective-actions { margin-top: 18px; }
+/* the three things to do with the top protective factors */
+.protective-actions { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 12px; }
+.protective-action {
+  display: flex; align-items: center; gap: 10px; background: var(--white); border: 1.5px solid #BFDDB9; border-radius: 12px;
+  padding: 10px 12px; text-decoration: none; color: var(--text); line-height: 1.3;
+}
+.protective-action strong { display: block; font-size: 14px; font-weight: 800; color: #3F6E39; }
+.protective-action small { display: block; font-size: 12.5px; color: var(--text-mid); margin-top: 1px; }
+.protective-action-icon { width: 34px; height: 34px; border-radius: 50%; background: var(--green-light); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.protective-action-icon svg { stroke: var(--green-dark); }
+a.protective-action > .icon { margin-left: auto; flex-shrink: 0; stroke: var(--green-dark); fill: none; }
+a.protective-action:hover { background: var(--green-light); border-color: var(--green); }
+a.protective-action:hover strong { text-decoration: underline; }
+a.protective-action:focus-visible { outline: 3px solid var(--yellow); outline-offset: 2px; }
+.planner-protective-reminder .protective-reminder-links { display: none; }
+@media (max-width: 760px) {
+  .planner-topgroup { grid-template-columns: 1fr; }
+  .protective-actions { grid-template-columns: 1fr; }
+}
+.is-simple-design .is-guided-design .planner-topgroup-intro { font-size: 17px; }
+
+/* Top protective factors box (Interventions + Treatment Plan): strengths as
+   tiles → what to do with them */
+.planner-protective-reminder { border: 1px solid #BEE0B7; border-left-width: 1px; border-radius: var(--radius); padding: 18px 20px 20px; }
+.pr-head { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+.pr-head-icon { width: 34px; height: 34px; border-radius: 50%; background: var(--white); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.pr-head-icon svg { stroke: var(--green-dark); }
+.pr-head h4 { margin: 0; font-size: 19px; font-weight: 900; color: #2F5A27; }
+.pr-body { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(230px, 290px); gap: 14px; align-items: center; }
+.pr-tiles { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 10px; }
+.pr-tile {
+  display: flex; align-items: center; gap: 10px; background: var(--white); border-radius: 12px;
+  padding: 10px 12px; box-shadow: 0 1px 3px rgba(47,90,39,.12); border-top: 3px solid var(--green);
+}
+.pr-tile-icon { width: 34px; height: 34px; border-radius: 10px; background: var(--green-light); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.pr-tile-icon svg { stroke: var(--green-dark); }
+.pr-tile-text { display: flex; flex-direction: column; min-width: 0; }
+.pr-tile-text strong { font-size: 14.5px; font-weight: 800; color: var(--text); line-height: 1.25; }
+.pr-tile-text small { font-size: 11.5px; font-weight: 700; color: var(--green-dark); margin-top: 2px; }
+.pr-arrow { width: 36px; height: 36px; border-radius: 50%; background: var(--green-dark); display: flex; align-items: center; justify-content: center; }
+.pr-arrow svg { stroke: var(--white); fill: none; }
+.pr-uses-label { font-size: 13px; font-weight: 800; color: #2F5A27; margin: 0 0 8px; }
+.pr-uses .protective-actions { grid-template-columns: 1fr; margin-top: 0; gap: 8px; }
+.pr-uses .protective-action { padding: 8px 12px; }
+.planner-protective-reminder .protective-reminder-empty { margin: 0; }
+@media (max-width: 900px) {
+  .pr-body { grid-template-columns: 1fr; }
+  .pr-arrow { justify-self: center; transform: rotate(90deg); }
+}
+.pr-head { align-items: flex-start; }
+.pr-head h4 { margin-top: 4px; }
+.pr-intro { margin: 4px 0 0; font-size: 15px; font-weight: 600; color: #2F5A27; line-height: 1.5; max-width: 760px; }
+
+/* ── White cards on the beige background (Self-Care, Consultation, Roadmap).
+   These were beige cards on white sections; on the beige page they'd vanish. ── */
+/* Therapist Self-Care */
+.tab-btn { background: var(--white); }
+.tab-concern { background: var(--white); border-left: 3px solid var(--teal); box-shadow: var(--shadow-sm); }
+.sc-item { background: var(--white); box-shadow: var(--shadow-sm); }
+.mindful-card { background: var(--white); box-shadow: var(--shadow-sm); }
+/* Consultation */
+.consult-card { background: var(--white); border-color: var(--cream-dark); box-shadow: var(--shadow-sm); }
+.consult-card.is-active { border-color: var(--teal); box-shadow: var(--shadow-md); }
+/* Treatment Roadmap: the three phase tiles */
+.planner-roadmap .journey-phase, .roadmap-stops .journey-phase { background: var(--white); }
+
+/* Interventions: each top protective factor with three click-on/off actions */
+.planner-protective-plan { margin-top: 28px; padding-top: 22px; border-top: 1px dashed var(--cream-dark); }
+.planner-protective-plan .intervention-group-head { margin-top: 0; }
+.planner-protective-plan .intervention-group-heading { color: #2F5A27; }
+.planner-protective-plan .intervention-group-heading svg { stroke: var(--green-dark); }
+.pa-rows { display: flex; flex-direction: column; gap: 10px; margin-top: 10px; }
+.pa-row.intervention-factor-row { background: var(--white); border: 1px solid #CFE6CB; border-left: 4px solid var(--green); box-shadow: var(--shadow-sm); margin: 0; padding: 14px 16px; }
+.pa-row + .pa-row { border-top: 1px solid #CFE6CB; margin-top: 0; padding-top: 14px; }
+.pa-btns { grid-column: 2; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; min-width: 0; }
+.pa-btn {
+  display: flex; align-items: center; gap: 8px; text-align: left; font-family: var(--font); cursor: pointer;
+  background: var(--white); border: 1.5px solid #CFE6CB; border-radius: 12px; padding: 8px 10px; line-height: 1.25;
+  transition: background .15s, border-color .15s, box-shadow .15s;
+}
+.pa-btn-icon { width: 30px; height: 30px; border-radius: 50%; background: var(--green-light); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.pa-btn-icon svg { stroke: var(--green-dark); }
+.pa-btn-text strong { display: block; font-size: 13px; font-weight: 800; color: #3F6E39; }
+.pa-btn-text small { display: block; font-size: 11.5px; color: var(--text-mid); margin-top: 1px; }
+.pa-btn:hover { border-color: var(--green); }
+.pa-btn:focus-visible { outline: 3px solid var(--yellow); outline-offset: 2px; }
+.pa-btn.is-on { background: var(--green-light); border-color: var(--green-dark); box-shadow: inset 0 0 0 1px var(--green-dark); }
+.pa-btn.is-on .pa-btn-icon { background: var(--green-dark); }
+.pa-btn.is-on .pa-btn-icon svg { stroke: var(--white); }
+.pa-links { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 12px; }
+.pa-links a { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 800; color: var(--green-dark); }
+.pa-links a svg { stroke: currentColor; fill: none; }
+/* chosen actions under each strength on the Treatment Plan */
+.pr-tile-actions { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+.pr-tile-action { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 800; color: #2F5A27; background: var(--green-light); border-radius: 100px; padding: 2px 8px; }
+.pr-tile-action svg { width: 11px; height: 11px; stroke: currentColor; }
+/* Make A Safety Plan: a factor marked for the safety plan in the planner */
+.sp-from-planner-marked { display: inline-flex; align-items: center; gap: 4px; margin-left: 8px; font-size: 11px; font-weight: 800; font-style: normal; color: #6E5A12; background: #FDF3D3; border-radius: 100px; padding: 1px 8px; }
+.sp-from-planner-marked svg { width: 11px; height: 11px; stroke: currentColor; }
+@media (max-width: 900px) { .pa-btns { grid-column: 1; grid-template-columns: 1fr; } }
+
+/* One green line: amplify, add to the safety plan (link), add to the hope box (link) */
+.protective-oneliner { display: flex; align-items: flex-start; gap: 8px; margin: 14px 0 0; font-size: 15px; font-weight: 700; color: var(--green-dark); line-height: 1.5; }
+.protective-oneliner > svg { stroke: var(--green-dark); flex-shrink: 0; margin-top: 2px; }
+.protective-oneliner a { color: var(--green-dark); text-decoration: underline; text-underline-offset: 3px; }
+.protective-oneliner a:hover { color: #2F5A27; text-decoration-thickness: 2px; }
+.protective-oneliner a:focus-visible { outline: 3px solid var(--yellow); outline-offset: 2px; border-radius: 3px; }
+.planner-protective-actions { margin-top: 6px; }
+.pa-row .intervention-factor-header { flex-wrap: wrap; }
+
+/* Make A Safety Plan: the step buttons are white (not beige), like the
+   planner's stage tabs; teal marks the current and filled-in steps */
+.sp-track-item { background: var(--white); border-color: var(--cream-dark); }
+.sp-track-item:hover { border-color: var(--teal); background: var(--white); }
+.sp-track-icon { background: var(--teal-light); border-color: var(--teal-light); }
+.sp-track-icon svg { stroke: var(--teal-dark); }
+.sp-track-item.is-filled { border-color: #B9E2E9; }
+.sp-track-item.is-current { border-color: var(--teal); box-shadow: var(--shadow-sm); }
+
+/* Home "Eight tools, one goal": each tool's preview on a soft tint from the
+   site palette (not beige on beige); white cards on a light border */
+.tour-card { border-color: #E6DFD0; box-shadow: var(--shadow-sm); }
+.tour-preview { border-bottom: 0; }
+.tour-card-roadmap .tour-preview { background: #FCEADB; }
+.tour-card-safety .tour-preview { background: #DDF0F3; }
+.tour-card-planner .tour-preview { background: #E2F0DE; }
+.tour-card-library .tour-preview { background: #ECE8F6; }
+.tour-card-community .tour-preview { background: #FBF1D3; }
+.tour-card-schools .tour-preview { background: #DDF0F3; }
+.tour-card-selfcare .tour-preview { background: #FBE6E2; }
+.tour-card-consultation .tour-preview { background: #E2F0DE; }
+
+/* Treatment Library: each card shows three lines of its description; the
+   card opens the full write-up */
+.reslib-card-body > p { display: -webkit-box; -webkit-line-clamp: 3; line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+
+/* ── About: "Questions about the toolkit", short and animated ── */
+.icon-md { width: 26px; height: 26px; stroke: currentColor; fill: none; }
+.faq-anim { padding-top: 4px; }
+.fa-lead { font-size: 16px; font-weight: 700; color: var(--text); line-height: 1.5; margin: 0 0 14px; }
+/* things pop in, one after another, each time a question opens */
+@keyframes faPop { from { opacity: 0; transform: translateY(10px) scale(.96); } to { opacity: 1; transform: none; } }
+.faq-item[open] .fa-points li, .faq-item[open] .fa-stage, .faq-item[open] .fa-pair,
+.faq-item[open] .fa-tile, .faq-item[open] .fa-notes li { animation: faPop .45s cubic-bezier(.2,.8,.3,1.2) both; animation-delay: calc(var(--i, 0) * .12s + .1s); }
+
+/* 1. Goal: the target */
+.fa-goal { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 22px; align-items: center; }
+.fa-target { width: 120px; height: 120px; overflow: visible; }
+.fa-ring { fill: none; stroke-width: 9; }
+.fa-ring-1 { stroke: var(--teal-light); } .fa-ring-2 { stroke: #B9E2E9; } .fa-ring-3 { stroke: #7CC7D3; }
+.fa-bull { fill: var(--teal); }
+.fa-arrow line { stroke: var(--text); stroke-width: 3; stroke-linecap: round; }
+.fa-arrow path { fill: var(--orange); stroke: var(--orange); stroke-width: 2; stroke-linejoin: round; }
+@keyframes faArrow { 0%, 12% { transform: translate(60px, -60px); opacity: 0; } 30% { transform: translate(0, 0); opacity: 1; } 34% { transform: translate(-2px, 2px); } 38%, 88% { transform: translate(0, 0); opacity: 1; } 100% { transform: translate(0, 0); opacity: 0; } }
+@keyframes faBull { 0%, 28% { transform: scale(1); } 34% { transform: scale(1.5); } 44%, 100% { transform: scale(1); } }
+.faq-item[open] .fa-arrow { animation: faArrow 3.6s ease-in infinite; }
+.faq-item[open] .fa-bull { transform-box: fill-box; transform-origin: center; animation: faBull 3.6s ease-out infinite; }
+.fa-points { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.fa-points li { display: inline-flex; align-items: center; gap: 7px; background: var(--teal-light); color: var(--teal-dark); border-radius: 100px; padding: 6px 13px 6px 9px; font-size: 14px; font-weight: 800; }
+.fa-points svg { stroke: var(--teal-dark); }
+
+/* 2. How: the four stages with a travelling dot */
+.fa-stages { position: relative; display: grid; grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr)); margin: 4px 0 22px; }
+.fa-stages-line { position: absolute; left: 12.5%; right: 12.5%; top: 21px; height: 4px; border-radius: 2px; background: var(--cream-dark); }
+.fa-stages-dot { position: absolute; top: -5px; left: 0; width: 14px; height: 14px; margin-left: -7px; border-radius: 50%; background: var(--yellow); box-shadow: 0 0 0 4px rgba(245,200,66,.3); }
+@keyframes faTravel { 0% { left: 0; } 90%, 100% { left: 100%; } }
+.faq-item[open] .fa-stages-dot { animation: faTravel 4s ease-in-out infinite; }
+.fa-stage { position: relative; display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 14px; font-weight: 800; color: var(--teal-dark); }
+.fa-stage b { width: 46px; height: 46px; border-radius: 50%; background: var(--white); border: 3px solid var(--teal); display: flex; align-items: center; justify-content: center; }
+.fa-stage b svg { stroke: var(--teal); }
+.fa-pairs { display: flex; flex-direction: column; gap: 10px; }
+.fa-pair { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1.3fr); gap: 12px; align-items: center; }
+.fa-bubble { position: relative; margin: 0; background: var(--cream); border-radius: 16px 16px 16px 4px; padding: 10px 14px; font-size: 14px; font-style: italic; font-weight: 700; color: var(--text-mid); }
+.fa-pair-arrow svg { stroke: var(--teal); }
+@keyframes faNudge { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(4px); } }
+.faq-item[open] .fa-pair-arrow { display: inline-flex; animation: faNudge 1.6s ease-in-out infinite; }
+.fa-fix { display: flex; align-items: center; gap: 10px; background: var(--white); border: 1.5px solid #B9E2E9; border-radius: 12px; padding: 9px 12px; font-size: 14px; font-weight: 700; color: var(--text) !important; text-decoration: none; line-height: 1.35; transition: border-color .15s, transform .15s; }
+.fa-fix:hover { border-color: var(--teal); transform: translateY(-2px); }
+.fa-fix-icon { width: 32px; height: 32px; border-radius: 10px; background: var(--teal-light); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.fa-fix-icon svg { stroke: var(--teal-dark); }
+
+/* 3 + 4. Tool tiles with bobbing icons (tints match the home page tiles) */
+.fa-tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.fa-tile { display: flex; flex-direction: column; gap: 6px; border-radius: 14px; padding: 16px 14px; text-decoration: none; color: var(--text) !important; font-weight: 400 !important; transition: transform .2s, box-shadow .2s; }
+.fa-tile:hover { transform: translateY(-3px); box-shadow: var(--shadow-sm); }
+.fa-tile strong { font-size: 15px; font-weight: 900; color: var(--teal-dark); }
+.fa-tile > span:last-child { font-size: 13.5px; color: var(--text-mid); line-height: 1.45; }
+.fa-tile-icon { width: 46px; height: 46px; border-radius: 14px; background: var(--white); display: flex; align-items: center; justify-content: center; margin-bottom: 4px; }
+.fa-tile-icon svg { stroke: var(--teal-dark); }
+@keyframes faBob { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-4px) rotate(-4deg); } }
+.faq-item[open] .fa-tile-icon { animation: faBob 2.6s ease-in-out infinite; animation-delay: calc(var(--i, 0) * .3s); }
+.fa-tile-roadmap { background: #FCEADB; } .fa-tile-planner { background: #E2F0DE; } .fa-tile-library { background: #ECE8F6; }
+.fa-tile-schools { background: #DDF0F3; } .fa-tile-selfcare { background: #FBE6E2; }
+/* sticky-note tips */
+.fa-notes { list-style: none; margin: 18px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.fa-notes li { padding: 14px 14px 16px; font-size: 14px; font-weight: 700; color: var(--text); line-height: 1.4; box-shadow: 0 3px 8px rgba(0,0,0,.1); border-radius: 3px; }
+.fa-notes li:nth-child(4n+1) { background: #FBEBA9; transform: rotate(-2deg); }
+.fa-notes li:nth-child(4n+2) { background: #D7EEF2; transform: rotate(1.5deg); }
+.fa-notes li:nth-child(4n+3) { background: #DCEFD7; transform: rotate(-1deg); }
+.fa-notes li:nth-child(4n+4) { background: #FBDDD6; transform: rotate(2deg); }
+@keyframes faFloat { 0%, 100% { translate: 0 0; } 50% { translate: 0 -4px; } }
+.faq-item[open] .fa-notes li { animation: faPop .45s cubic-bezier(.2,.8,.3,1.2) both, faFloat 3.2s ease-in-out infinite; animation-delay: calc(var(--i, 0) * .12s + .1s), calc(var(--i, 0) * .5s + .6s); }
+.fa-notes a { color: var(--teal-dark) !important; }
+/* closing: the therapist waves */
+.fa-closing { display: flex; align-items: center; gap: 12px; margin-top: 20px; background: var(--teal-light); border-radius: 16px; padding: 6px 18px 6px 8px; }
+.fa-waver { width: 56px; height: 112px; flex-shrink: 0; }
+.fa-closing p { margin: 0; font-size: 15px; font-weight: 700; color: var(--teal-dark); }
+/* Read more: the full client copy */
+.faq-more { margin-top: 18px; border-top: 1px solid var(--cream-dark); padding-top: 10px; }
+.faq-more > summary { cursor: pointer; font-size: 13px; font-weight: 800; color: var(--teal); list-style: none; }
+.faq-more > summary::-webkit-details-marker { display: none; }
+.faq-more > summary::before { content: '+ '; }
+.faq-more[open] > summary::before { content: '– '; }
+.faq-item .faq-more > summary::after { content: none; }
+.faq-more-body { padding-top: 10px; }
+.faq-more-body > p { font-size: 14.5px; color: var(--text-mid); line-height: 1.65; margin-bottom: 10px; }
+@media (max-width: 900px) {
+  .fa-tiles, .fa-notes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .fa-pair { grid-template-columns: 1fr; gap: 6px; }
+  .fa-pair-arrow { transform: rotate(90deg); justify-self: start; margin-left: 12px; }
+  .faq-item[open] .fa-pair-arrow { animation: none; }
+}
+@media (max-width: 560px) {
+  .fa-goal { grid-template-columns: 1fr; justify-items: start; }
+  .fa-target { width: 90px; height: 90px; }
+  .fa-stage { font-size: 12px; }
+  .fa-stage b { width: 38px; height: 38px; }
+  .fa-stages-line { top: 17px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .faq-item[open] .fa-anim *, .faq-item[open] .fa-arrow, .faq-item[open] .fa-bull { animation: none !important; }
+}
+.faq-item .faq-more > summary { display: block; padding: 0; background: none; border: 0; font-size: 13px; }
+.faq-item .faq-more > summary:hover { background: none; text-decoration: underline; }
+
+/* Treatment Plan: top protective factors as a table under Interventions */
+.pt-group { margin-top: 26px; }
+.pt-group .intervention-group-heading { color: #2F5A27; }
+.pt-group .intervention-group-heading svg { stroke: var(--green-dark); }
+.pt-table .pt-icon-cell { width: 44px; text-align: center; }
+.pt-table .pt-icon-cell svg { stroke: var(--green-dark); }
+.pt-table tbody tr { border-left: 4px solid var(--green); }
+.pt-chips li { display: inline-flex; align-items: center; gap: 5px; background: var(--green-light) !important; color: #2F5A27 !important; border-color: #BFDDB9 !important; }
+.pt-chips li svg { stroke: currentColor; width: 13px; height: 13px; }
+.pt-group .protective-oneliner { margin-top: 12px; }
+
+/* Email My Plan: a friendly note on hover / keyboard focus */
+.planner-email-wrap { position: relative; display: inline-flex; }
+.planner-email-why {
+  position: absolute; left: 50%; bottom: calc(100% + 12px); z-index: 20; width: 320px; max-width: 86vw;
+  transform: translate(-50%, 6px); opacity: 0; pointer-events: none;
+  background: var(--white); border: 1.5px solid #B9E2E9; border-radius: 14px; box-shadow: var(--shadow-md);
+  padding: 12px 14px; text-align: left; transition: opacity .18s ease, transform .18s ease;
+}
+.planner-email-why::after {
+  content: ''; position: absolute; left: 50%; bottom: -8px; width: 14px; height: 14px; margin-left: -7px;
+  background: var(--white); border-right: 1.5px solid #B9E2E9; border-bottom: 1.5px solid #B9E2E9; transform: rotate(45deg);
+}
+.planner-email-why strong { display: flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 900; color: var(--teal-dark); margin-bottom: 4px; }
+.planner-email-why strong svg { stroke: var(--teal); }
+.planner-email-why span { display: block; font-size: 13px; color: var(--text-mid); line-height: 1.5; }
+.planner-email-btn:hover + .planner-email-why, .planner-email-btn:focus-visible + .planner-email-why { opacity: 1; transform: translate(-50%, 0); }
+@media (max-width: 600px) { .planner-email-why { left: 0; transform: translate(0, 6px); } .planner-email-btn:hover + .planner-email-why, .planner-email-btn:focus-visible + .planner-email-why { transform: none; } .planner-email-why::after { left: 40px; } }
+@media print { .planner-email-why { display: none !important; } }
+@media (max-width: 640px) { .pt-table .pt-icon-cell { display: none; } }
+
+/* Phase 3: a real checklist (tick each item off) */
+.planner-checklist-row { cursor: pointer; align-items: flex-start; }
+.planner-check-input { position: absolute; opacity: 0; width: 1px; height: 1px; pointer-events: none; }
+.planner-check-box {
+  width: 28px; height: 28px; border-radius: 8px; border: 2.5px solid #B9C6C8; background: var(--white); flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center; margin-top: -2px; transition: background .15s, border-color .15s, transform .15s;
+}
+.planner-check-box svg { stroke: var(--white); width: 18px; height: 18px; opacity: 0; transform: scale(.6); transition: opacity .15s, transform .2s cubic-bezier(.2,.8,.3,1.4); }
+.planner-checklist-row:hover .planner-check-box { border-color: var(--teal); }
+.planner-check-input:focus-visible + .planner-check-box { outline: 3px solid var(--yellow); outline-offset: 2px; }
+.planner-check-input:checked + .planner-check-box { background: var(--green-dark); border-color: var(--green-dark); }
+.planner-check-input:checked + .planner-check-box svg { opacity: 1; transform: none; }
+.planner-checklist-item.is-done { background: #F3F9F1; border-color: #CFE6CB; }
+.planner-checklist-item.is-done .planner-checklist-text strong { color: var(--text-mid); text-decoration: line-through; text-decoration-color: rgba(94,154,86,.6); text-decoration-thickness: 2px; }
+.planner-checklist-item.is-done .planner-checklist-icon { background: var(--green-light); }
+.planner-checklist-item.is-done .planner-checklist-icon svg { stroke: var(--green-dark); }
+.planner-checklist-progress { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 800; color: var(--text-mid); }
+.planner-checklist-bar { width: 90px; height: 8px; border-radius: 4px; background: var(--cream-dark); overflow: hidden; }
+.planner-checklist-bar span { display: block; height: 100%; background: var(--green-dark); border-radius: 4px; transition: width .3s ease; }
+.planner-checklist-progress.is-complete { color: var(--green-dark); }
+@media print { .print-check-box { font-size: 14px; } .print-check-progress { font-weight: 400; font-size: 12px; } }
+
+/* About → What Does This Toolkit Include?: the home page's tool cards; they
+   pop in one after another when the question opens */
+.faq-tour-grid { margin-top: 4px; }
+.faq-item[open] .faq-tour-grid .tour-card { animation: faPop .45s cubic-bezier(.2,.8,.3,1.2) backwards; animation-delay: calc(var(--i, 0) * .07s + .05s); }
+.faq-item-body .faq-tour-grid a.tour-card { color: inherit; font-weight: 400; }
+@media (prefers-reduced-motion: reduce) { .faq-item[open] .faq-tour-grid .tour-card { animation: none; } }
+.planner-all-list { list-style: disc; padding-left: 20px; }
+/* About: smaller tool cards (preview + name), four across; How Do I Use It: the
+   same cards, with each idea sliding up on hover */
+.faq-tour-grid, .faq-use-grid { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; gap: 12px !important; }
+.faq-tour-grid { margin-bottom: 4px; }
+.faq-use-grid { margin-top: 4px; }
+.faq-item-body .faq-use-grid a.tour-card { color: inherit; font-weight: 400; }
+.faq-item[open] .faq-use-grid .tour-card { animation: faPop .45s cubic-bezier(.2,.8,.3,1.2) backwards; animation-delay: calc(var(--i, 0) * .1s + .05s); }
+.tour-card-compact .tour-preview, .faq-use-grid .tour-preview { height: 104px; padding: 8px; }
+.tour-card-compact .tour-preview > *, .faq-use-grid .tour-preview > * { transform: scale(.66); transform-origin: center; flex-shrink: 0; }
+.tour-card-compact .tour-body, .faq-use-grid .tour-body { padding: 10px 12px 12px; gap: 8px; }
+.tour-card-compact .tour-title, .faq-use-grid .tour-title { font-size: 14px; line-height: 1.25; gap: 6px; }
+.tour-card-compact .tour-title svg, .faq-use-grid .tour-title svg { width: 16px; height: 16px; }
+.tour-card-compact .tour-open, .faq-use-grid .tour-open { width: 28px; height: 28px; }
+.tour-card-compact .tour-open svg, .faq-use-grid .tour-open svg { width: 15px; height: 15px; }
+@media (hover: hover) { .faq-use-grid .tour-reveal { height: 104px; padding: 10px 12px; } .faq-use-grid .tour-tagline { font-size: 13.5px; font-weight: 700; color: var(--teal-dark); } }
+@media (max-width: 900px) { .faq-tour-grid, .faq-use-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; } }
+
+/* ── Therapist Self-Care: gentle animations ── */
+@keyframes scPop { from { opacity: 0; transform: translateY(12px) scale(.97); } to { opacity: 1; transform: none; } }
+@keyframes scBob { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-4px) rotate(-5deg); } }
+@keyframes scBreathe { 0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(0,145,168,.25); } 50% { transform: scale(1.12); box-shadow: 0 0 0 10px rgba(0,145,168,0); } }
+@keyframes scDrop { from { opacity: 0; translate: 0 -18px; } to { opacity: 1; translate: 0 0; } }
+@keyframes scSway { 0%, 100% { rotate: -1.5deg; } 50% { rotate: 1.5deg; } }
+/* cards pop in, one after another, each time a tab opens */
+.tab-panel.tab-entering .sc-item, .tab-panel.tab-entering .why-card, .tab-panel.tab-entering .mindful-card { animation: scPop .5s cubic-bezier(.2,.8,.3,1.2) backwards; }
+.tab-panel.tab-entering :is(.sc-item, .why-card, .mindful-card):nth-child(2) { animation-delay: .1s; }
+.tab-panel.tab-entering :is(.sc-item, .why-card, .mindful-card):nth-child(3) { animation-delay: .2s; }
+.tab-panel.tab-entering :is(.sc-item, .why-card, .mindful-card):nth-child(4) { animation-delay: .3s; }
+/* feature icons bob; they wiggle on hover */
+.sc-icon-wrap { animation: scBob 3s ease-in-out infinite; }
+.sc-item:nth-child(2) .sc-icon-wrap { animation-delay: .4s; } .sc-item:nth-child(3) .sc-icon-wrap { animation-delay: .8s; } .sc-item:nth-child(4) .sc-icon-wrap { animation-delay: 1.2s; }
+.why-icon { animation: scBob 3.4s ease-in-out infinite; }
+/* mindfulness icons breathe in and out (about 4 seconds each way) */
+/* Wall of Wins: notes drop onto the board and sway on their pins */
+.wow-card { animation: scDrop .5s cubic-bezier(.2,.8,.3,1.2) both, scSway 5s ease-in-out .6s infinite; transform-origin: 50% 0; }
+.wow-card:nth-child(2) { animation-delay: .12s, 1.4s; } .wow-card:nth-child(3) { animation-delay: .24s, .9s; } .wow-card:nth-child(4) { animation-delay: .36s, 2s; }
+@media (prefers-reduced-motion: reduce) {
+  .sc-icon-wrap, .why-icon, .mindful-icon, .wow-card, .tab-panel.tab-entering :is(.sc-item, .why-card, .mindful-card) { animation: none !important; }
+}
+
+/* ── Navigating Schools: white cards on beige, and gentle animations ── */
+.schools-role { background: var(--white); box-shadow: var(--shadow-sm); }
+.schools-roles-picker { background: var(--white); border: 1px solid var(--cream-dark); }
+/* tips slide up as they scroll into view (browsers without scroll-linked
+   animation simply show them) */
+@keyframes schIn { from { opacity: 0; transform: translateY(28px) scale(.98); } to { opacity: 1; transform: none; } }
+@keyframes schNumPop { 0% { transform: scale(.4); } 60% { transform: scale(1.18); } 100% { transform: scale(1); } }
+@supports (animation-timeline: view()) {
+  .schools-tip { animation: schIn linear both; animation-timeline: view(); animation-range: entry 0% entry 55%; }
+  .schools-tip-num { animation: schNumPop linear both; animation-timeline: view(); animation-range: entry 10% entry 70%; }
+}
+/* tip icons bob */
+@keyframes schBob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-2px); } }
+.schools-tip-kicker svg { animation: schBob 2.6s ease-in-out infinite; }
+/* interview guide: an answered question's number becomes a green check */
+@keyframes schCheck { 0% { transform: scale(.3) rotate(-20deg); } 70% { transform: scale(1.2) rotate(6deg); } 100% { transform: none; } }
+.schools-q-num { position: relative; transition: background .2s, color .2s; }
+.schools-q.is-answered .schools-q-num { background: var(--green-dark); color: transparent; animation: schCheck .4s cubic-bezier(.2,.8,.3,1.4); }
+.schools-q.is-answered .schools-q-num::after {
+  content: ''; position: absolute; left: 50%; top: 45%; width: 5px; height: 9px; margin: -5px 0 0 -3px;
+  border: solid var(--white); border-width: 0 2.5px 2.5px 0; transform: rotate(45deg);
+}
+.schools-q.is-answered { border-color: #CFE6CB; }
+/* who does what: the matching role bounces */
+@keyframes schBounce { 0% { transform: translateY(0); } 35% { transform: translateY(-8px); } 65% { transform: translateY(-1px); } 100% { transform: translateY(-2px); } }
+.schools-role.is-match { animation: schBounce .45s ease-out; }
+@media (prefers-reduced-motion: reduce) {
+  .schools-tip, .schools-tip-num, .schools-tip-kicker svg, .schools-q.is-answered .schools-q-num, .schools-role.is-match { animation: none !important; }
+}
+
+/* ── Animated scenes (scenes.js) on Navigating Schools and Self-Care ── */
+.scene-svg { display: block; width: 100%; height: auto; }
+/* Schools: each tip's scene beside its title and text */
+.schools-tip-top { display: grid; grid-template-columns: minmax(0, 1fr) 220px; gap: 24px; align-items: center; }
+.schools-tip-illus { background: none; border: 0; border-radius: 0; padding: 0; align-self: start; }
+/* Self-Care: a scene beside the intro, and atop the Wall of Wins */
+.sc-wow-head { display: grid; grid-template-columns: minmax(0, 1fr) 240px; gap: 20px; align-items: center; margin-bottom: 8px; }
+.sc-wow-illus { border-radius: 14px; }
+@media (max-width: 760px) {
+  .schools-tip-top, .sc-wow-head { grid-template-columns: 1fr; gap: 12px; }
+  .schools-tip-illus { max-width: 240px; order: -1; }
+  .sc-wow-illus { max-width: 220px; }
+}
+@media print { .schools-tip-illus, .sc-wow-illus, .sc-preview { display: none !important; } }
+
+/* Self-Care Overview tiles: an animated scene on a soft tint, then the name */
+.sc-item { padding: 0 !important; overflow: hidden; display: flex; flex-direction: column; }
+.sc-preview { padding: 8px 10px 0; }
+.sc-item-1 .sc-preview { background: #FBF1D3; } .sc-item-2 .sc-preview { background: #DDF0F3; }
+.sc-item-3 .sc-preview { background: #E2F0DE; } .sc-item-4 .sc-preview { background: #ECE8F6; }
+.sc-preview .scene-svg { max-height: 120px; margin: 0 auto; }
+.sc-item-body { padding: 14px 18px 18px; }
+.sc-item-body h4 { display: flex; align-items: center; gap: 8px; }
+.sc-item-body .sc-icon-wrap { width: 30px; height: 30px; border-radius: 9px; margin: 0; flex-shrink: 0; animation: none; }
+.sc-item-body .sc-icon-wrap svg { width: 17px; height: 17px; }
+
+/* Session Mindfulness, tidied: tag-style subtitle; the practice as a
+   breathing circle beside numbered steps */
+.mindful-card-head { align-items: center; }
+.mindful-subtitle { display: inline-block; margin-top: 3px; background: var(--teal-light); color: var(--teal-dark); border-radius: 100px; padding: 2px 9px; font-size: 10.5px; }
+.mindful-post .mindful-subtitle { background: #FEF0E6; color: #B5561A; }
+.mindful-intro { font-size: 14px; margin-bottom: 14px; }
+.mindful-practice { margin-top: 4px; }
+.mindful-practice-grid { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 16px; align-items: center; margin-bottom: 14px; }
+.mindful-breath { margin-bottom: 0; }
+.mindful-breath-circle { width: 112px; height: 112px; box-shadow: 0 0 0 8px rgba(0,145,168,.08); }
+.mindful-post .mindful-breath-circle { box-shadow: 0 0 0 8px rgba(232,118,42,.08); }
+.mindful-breath-label { font-size: 13px; }
+.mindful-prompts { list-style: none; margin: 0; padding: 0; gap: 6px; }
+.mindful-prompts li { display: flex; gap: 10px; align-items: flex-start; background: var(--cream); padding: 8px 12px; font-size: 13.5px; color: var(--text); }
+.mindful-step { width: 22px; height: 22px; border-radius: 50%; background: var(--teal); color: var(--white); font-size: 11px; font-weight: 900; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px; }
+.mindful-post .mindful-step { background: var(--orange); }
+.mindful-practice:not([hidden]) { animation: scPop .35s ease-out; }
+@media (max-width: 560px) { .mindful-practice-grid { grid-template-columns: 1fr; justify-items: center; } .mindful-prompts { width: 100%; } }
+
+/* Side-By-Side/Simple: the stage tabs sit over the activity column only; the
+   guide column starts level with them and has its own heading */
+.is-side-design .planner-side { top: calc(var(--nav-h) + 16px); max-height: calc(100vh - var(--nav-h) - 32px); }
+.is-side-design .planner-activity > .planner-stepper-row { margin-top: 0; padding-top: 0; }
+.is-simple-design .is-guided-design.is-side-design .planner-guide > summary {
+  display: flex; align-items: center; gap: 8px; padding: 12px 16px 10px; padding-right: 96px;
+  font-size: 13px; font-weight: 900; color: var(--teal-dark); border-bottom: 1px solid var(--cream-dark); border-radius: 0; background: none;
+}
+.is-simple-design .is-guided-design.is-side-design .planner-guide > summary .planner-guide-icon { width: 24px; height: 24px; }
+.is-simple-design .is-guided-design.is-side-design .planner-tips-btn { top: 9px; }
+@media (max-width: 960px) {
+  .is-side-design .planner-activity > .planner-stepper-row { margin-bottom: 14px; }
+}
+
+/* Side-By-Side/Simple + How this works: the left column is one lightly shaded
+   panel with a single heading, holding the stage guide and the timeline */
+.is-hosted-design .planner-side {
+  background: #FAF7F1; border-radius: 20px; padding: 16px 14px 16px; gap: 12px; box-shadow: 0 1px 3px rgba(0,0,0,.05);
+}
+.planner-side-heading { display: flex; align-items: center; gap: 8px; margin: 0 4px 2px; font-size: 17px; font-weight: 900; color: var(--teal-dark); }
+.planner-side-heading svg { stroke: var(--teal); }
+.planner-side-heading[hidden] { display: none; }
+/* the guide card inside the panel: just the stage name on top */
+.is-simple-design .is-guided-design.is-hosted-design .planner-guide { border: 0 !important; box-shadow: 0 1px 4px rgba(0,0,0,.06); }
+.is-simple-design .is-guided-design.is-hosted-design .planner-guide > summary { font-size: 14px; color: var(--text); padding: 11px 14px 9px; padding-right: 92px; }
+.is-simple-design .is-guided-design.is-hosted-design .planner-guide > summary .planner-guide-icon { display: none; }
+/* the timeline sits on the panel, not a box of its own */
+.is-hosted-design .planner-side .planner-guide-timeline { margin: 0 2px; }
+@media (max-width: 960px) {
+  .is-hosted-design .planner-side { margin-bottom: 4px; }
+}
+
+/* Side-by-side designs: the guide column never cuts off or scrolls inside
+   itself. It stays in view only while it fits; with Tips open (or on a short
+   screen) it scrolls with the page so all of it can be read. */
+.is-side-design .planner-side { max-height: none !important; overflow: visible !important; }
+body.simple-show-tips .is-side-design .planner-side { position: static; }
+@media (max-height: 760px) { .is-side-design .planner-side { position: static; } }
+/* How this works: the whole panel is one shade, the guide sits on it (no white card) */
+.is-simple-design .is-guided-design.is-hosted-design .planner-guide { background: transparent !important; box-shadow: none !important; border-radius: 0; overflow: visible; }
+.is-simple-design .is-guided-design.is-hosted-design .planner-guide > summary { padding: 4px 4px 8px; padding-right: 92px; border-bottom: 1px solid #ECE5D7; }
+.is-simple-design .is-guided-design.is-hosted-design .planner-tips-btn { top: 0; right: 0; }
+.is-simple-design .is-guided-design.is-hosted-design .po-illus-wrap { background: transparent; border-radius: 14px; }
+.is-simple-design .is-guided-design.is-hosted-design .po-stepslide-grid > div:not(.po-illus-wrap) { padding: 8px 4px 4px; }
+.is-hosted-design .planner-side .po-tl-card.is-build { background: #F6E7DA; }
+.is-hosted-design .planner-side .po-tl-card.is-follow { background: #E4F0F1; }
+.is-hosted-design .planner-guide-slot, .is-hosted-design .planner-guide-slot .planner-orient,
+.is-hosted-design .planner-guide-slot .po-tour, .is-hosted-design .planner-guide-slot .po-slide,
+.is-hosted-design .planner-guide-slot .po-stepslide, .is-hosted-design .planner-guide-slot .po-stepslide-grid { background: transparent !important; box-shadow: none !important; }
+/* How this works: shown at reduced opacity so the activity leads; full
+   strength on hover or keyboard focus, so it's easy to read when you look */
+.is-hosted-design .planner-side { opacity: .7; transition: opacity .2s ease; }
+.is-hosted-design .planner-side:hover, .is-hosted-design .planner-side:focus-within { opacity: 1; }
+@media (hover: none) { .is-hosted-design .planner-side { opacity: .85; } }
+/* The guide sentence: regular weight, with its key words in bold */
+.po-step-summary { font-weight: 500 !important; }
+.po-step-summary strong { font-weight: 900; color: var(--teal-dark); }

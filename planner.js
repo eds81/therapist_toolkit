@@ -51,24 +51,29 @@ const RING_ORDER = ['community', 'school', 'family', 'peer', 'client'];
 // reminder to amplify them throughout treatment (CU Boulder pilot).
 const VALENCE_ORDER = ['risk', 'protective'];
 const MAP_LEFT_VALENCE = 'risk';
-const TOP_VALENCES = ['risk']; // which kinds of factor are picked as top factors and get interventions
+const TOP_VALENCES = ['risk']; // which kinds of top factor get interventions
+// Both kinds are picked as top factors: risk (treatment targets) and
+// protective (strengths to amplify, add to the safety plan and hope box).
+const TOP_PICK_VALENCES = ['risk', 'protective'];
 // A "Start here" orientation comes first, then one step per ring, then the
 // full map of every ring together. Two curation steps sit between the map
 // and the final plan: pick the top risk factors, then choose interventions.
 const STEP_KEYS = ['orientation', ...RING_ORDER, 'fullMap', 'topFactors', 'resourcePlan', 'review'];
 const NON_RING_STEP_KEYS = ['orientation', 'fullMap', 'topFactors', 'resourcePlan', 'review'];
 // ── The design options (Design dropdown). All share one plan (same saved
-// state) and walk four stages: Map the factors → Top factors → Interventions
-// → Your treatment plan, showing only what's needed to build the plan.
-// 'minimal': stage road, with Start Here ("How this tool works") at the top.
-// 'guidedMinimal': stage tabs; each stage opens with its own part of Start Here.
-// 'sideMinimal': like guidedMinimal, with that guide in a column on the left.
-// 'calm': guidedMinimal with a softer, easier-on-the-eyes look.
-// 'simple' (default): one picture and one sentence per stage (tips behind a
-// button), tap-to-add example chips, short titles.
-// (The original ten-step design and the non-minimal versions were retired in
-// Dec 2026; their step-bar code remains underneath as the shared engine.)
-const PLANNER_DESIGNS = ['minimal', 'guidedMinimal', 'sideMinimal', 'calm', 'simple'];
+// state), walk four stages (Map the factors → Top factors → Interventions →
+// Your treatment plan) and use the Simple arrangement: one picture and one
+// sentence per stage (tips behind a button), tap-to-add example chips, short
+// titles.
+// 'simple' (default): the stage's guide above the activity.
+// 'simpleCalm': the Simple arrangement with Calm's look (its light, warm
+// background, soft tabs, thin borders and softer colors).
+// 'sideSimple': the Simple arrangement, with the guide in a column on the left.
+// (Earlier designs were retired in Dec 2026; the original step-bar code
+// remains underneath as the shared engine.)
+// 'sideHosted': Side-By-Side/Simple with the left column as one lightly
+// shaded "How this works" panel holding the stage guide and the timeline.
+const PLANNER_DESIGNS = ['simple', 'simpleCalm', 'sideSimple', 'sideHosted'];
 const DEFAULT_PLANNER_DESIGN = 'simple';
 const PLANNER_DESIGN_KEY = 'therapistToolkitPlannerDesign';
 const STAGES = [
@@ -79,7 +84,7 @@ const STAGES = [
 ];
 const STAGE_DEFAULTS = [
   { title: 'Map the factors', description: 'Add risk and protective factors at each of the five levels.' },
-  { title: 'Top factors', description: 'Pick the risk factors most tied to suicidal thoughts and behaviors.' },
+  { title: 'Top factors', description: 'Pick the top risk factors and the top protective factors.' },
   { title: 'Interventions', description: 'Choose interventions for each top risk factor.' },
   { title: 'Your treatment plan', description: 'Review it, add notes, then print or email it.' }
 ];
@@ -87,9 +92,10 @@ const STAGE_DEFAULTS = [
 const STAGES_FLOW = [...RING_ORDER, 'topFactors', 'resourcePlan', 'review'];
 // Every current design moves through the four stages and is minimal.
 function isStagesDesign() { return PLANNER_DESIGNS.includes(plannerState.design); }
-function isGuidedDesign() { return ['guidedMinimal', 'sideMinimal', 'calm', 'simple'].includes(plannerState.design); }
-function isSimpleDesign() { return plannerState.design === 'simple'; }
-function isSideDesign() { return plannerState.design === 'sideMinimal'; }
+function isGuidedDesign() { return PLANNER_DESIGNS.includes(plannerState.design); }
+function isSimpleDesign() { return PLANNER_DESIGNS.includes(plannerState.design); }
+function isSideDesign() { return plannerState.design === 'sideSimple' || plannerState.design === 'sideHosted'; }
+function isHostedDesign() { return plannerState.design === 'sideHosted'; }
 function isMinimalDesign() { return PLANNER_DESIGNS.includes(plannerState.design); }
 function stageIndexForStep(key) { return STAGES.findIndex(st => st.steps.includes(key)); }
 function stageText(i) {
@@ -304,7 +310,7 @@ function mapWrapAtWidth(text, w) {
 
 // topIds (the Treatment Plan's map): color rings by the top factors shown only.
 function mapRingVisual(ring, topIds) {
-  const keep = valence => f => !topIds || (TOP_VALENCES.includes(valence) && topIds.has(f.id));
+  const keep = () => f => !topIds || topIds.has(f.id);
   const riskFactors = plannerState.factors[ring].risk.filter(keep('risk'));
   const protFactors = plannerState.factors[ring].protective.filter(keep('protective'));
   const hasRisk = riskFactors.length > 0, hasProt = protFactors.length > 0;
@@ -329,7 +335,7 @@ function buildEcoMapSvg(opts) {
   // The Treatment Plan (and its PDF) shows only the top risk factors chosen
   // in Top Factors, not everything that was mapped.
   const onlyTopFactors = !!opts.onlyTopFactors;
-  const topIds = onlyTopFactors ? new Set(TOP_VALENCES.flatMap(v => plannerState.topContributors[v].filter(id => id !== null))) : null;
+  const topIds = onlyTopFactors ? new Set(TOP_PICK_VALENCES.flatMap(v => plannerState.topContributors[v].filter(id => id !== null))) : null;
   const p = plannerState.data.planner;
 
   // One pill per ring per side — never more than 5 pills on either side. A
@@ -340,7 +346,7 @@ function buildEcoMapSvg(opts) {
     const pills = [];
     rings.forEach(ring => {
       const rows = plannerState.factors[ring][valence].map((f, idx) => ({ idx, id: f.id, text: f.text }))
-        .filter(r => !topIds || (TOP_VALENCES.includes(valence) && topIds.has(r.id)));
+        .filter(r => !topIds || topIds.has(r.id));
       if (rows.length) pills.push({ ring, id: `${valence}-${ring}`, rows }); // group id drives hover/highlight
     });
     return pills;
@@ -539,9 +545,10 @@ const plannerState = {
   nextFactorId: 1, // stable per-factor id so the top-3 picker can track a factor across re-renders
   topContributors: { risk: [null, null, null], protective: [null, null, null] },
   interventionsByFactor: {}, // factor id -> array of intervention strings; each top factor gets its own list
+  protectiveActionsByFactor: {}, // top protective factor id -> chosen actions ('amplify', 'safetyPlan', 'hopeBox')
   phaseComments: ['', '', ''], // freeform notes per Phase 1/2/3, shown on Review and in the printed plan
   planOrder: [], // top-factor ids in the order the clinician arranged them on the Treatment Plan
-  phase3Checks: [], // (no longer used — the Phase 3 items are listed, not checked off)
+  phase3Checks: [], // Phase 3 checklist: true for each item checked off (by item position)
   fullMapRing: null, // the level picked on the Full Map step
   ringLabelByKey: {}
 };
@@ -562,6 +569,7 @@ function persistPlannerState() {
       nextFactorId: plannerState.nextFactorId,
       topContributors: plannerState.topContributors,
       interventionsByFactor: plannerState.interventionsByFactor,
+      protectiveActionsByFactor: plannerState.protectiveActionsByFactor,
       phaseComments: plannerState.phaseComments,
       planOrder: plannerState.planOrder,
       phase3Checks: plannerState.phase3Checks
@@ -616,6 +624,9 @@ function loadPersistedPlannerState() {
     }
     if (saved.interventionsByFactor && typeof saved.interventionsByFactor === 'object') {
       plannerState.interventionsByFactor = saved.interventionsByFactor;
+    }
+    if (saved.protectiveActionsByFactor && typeof saved.protectiveActionsByFactor === 'object') {
+      plannerState.protectiveActionsByFactor = saved.protectiveActionsByFactor;
     }
     if (Array.isArray(saved.phaseComments)) {
       plannerState.phaseComments = [0, 1, 2].map(i => saved.phaseComments[i] || '');
@@ -729,6 +740,11 @@ function renderPlanner(data) {
   document.getElementById('plannerPhase1CommentInput').placeholder = p.phaseCommentPlaceholder;
   document.getElementById('plannerEmailBtn').textContent = p.emailPlan.buttonLabel;
   document.getElementById('plannerEmailHint').textContent = p.emailPlan.hint;
+  // Hover / focus note on the email button: why share a copy with the Rise team.
+  const ep = p.emailPlan;
+  document.getElementById('plannerEmailWhy').innerHTML = `
+    <strong>${icon('ic-heart', 'icon-xs')}${escapeXml(ep.whyHeading || 'Why send it to the Rise team?')}</strong>
+    <span>${escapeXml(ep.whyText || '')}</span>`;
 
   // A dropdown of common examples under each input — choosing one adds it to
   // the map right away (CMS: each level's Protective / Risk example options).
@@ -782,11 +798,11 @@ function renderPlanner(data) {
 
   // ── Four-stage design ──
   const sg = p.stages || {};
-  const designNames = { minimal: sg.minimalLabel || 'Minimal: essentials only',
-    guidedMinimal: sg.guidedMinimalLabel || 'Guided minimal: the tour in each stage, essentials only',
-    sideMinimal: sg.sideMinimalLabel || 'Side by side minimal: guide on the left, essentials only',
-    calm: sg.calmLabel || 'Calm: guided minimal, easier on the eyes',
-    simple: sg.simpleLabel || 'Simple: fewest words, tap to build' };
+  const designNames = { simple: sg.simpleLabel || 'Simple (from last week) with mods',
+    simpleCalm: sg.simpleCalmLabel || 'Calm/Simple Combo',
+    sideSimple: sg.sideSimpleLabel || 'Side-By-Side/Simple',
+    sideHosted: sg.sideHostedLabel || 'Side-By-Side/Simple + How this works' };
+  document.getElementById('plannerSideHeading').innerHTML = `${icon('ic-compass', 'icon-sm')}<span>${escapeXml(sg.sideHeading || 'How this works')}</span>`;
   document.getElementById('plannerDesignLabel').textContent = sg.designLabel || 'Design';
   document.getElementById('plannerDesignSelect').innerHTML = PLANNER_DESIGNS
     .map(key => `<option value="${key}">${escapeXml(designNames[key] || key)}</option>`).join('');
@@ -954,6 +970,10 @@ const ORIENT_ILLUSTRATIONS = [
 ORIENT_ILLUSTRATIONS.forEach((svg, i) => { ORIENT_ILLUSTRATIONS[i] = orientEase(svg); });
 const ORIENT_PART_STEPS = [[...RING_ORDER, 'fullMap'], ['topFactors'], ['resourcePlan'], ['review']];
 
+// **double stars** in CMS text mark the words to bold (after escaping, so
+// nothing else in the text can turn into markup).
+function boldMarks(html) { return String(html).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>'); }
+
 function renderOrientation(data) {
   const p = data.planner;
   const o = p.orientation;
@@ -1005,7 +1025,7 @@ function renderOrientation(data) {
             <span class="po-step-badge" aria-hidden="true">${icon(st.icon || 'ic-check-circle')}</span>
             <h4>${escapeXml(st.title)}</h4>
           </div>
-          ${st.summary ? `<p class="po-step-summary">${escapeXml(st.summary)}</p>` : ''}
+          ${st.summary ? `<p class="po-step-summary">${boldMarks(escapeXml(st.summary))}</p>` : ''}
           ${(st.bullets || []).length ? `<ul class="po-step-list">${st.bullets.map(x => `<li>${escapeXml(x)}</li>`).join('')}</ul>` : ''}
           ${covers.length ? `
           <div class="po-covers">
@@ -1291,8 +1311,8 @@ function initPlanner() {
       onlyCurrentRing: !!currentRing && !isStagesDesign(), onlyTopFactors: onReview });
     // The Treatment Plan's map shows the top risk factors only.
     document.getElementById('plannerEcoMapRiskTitle').textContent = onReview ? (p.ecoMapTopRiskLabel || 'Top Risk Factors') : p.ecoMapRiskLabel;
-    document.getElementById('plannerEcoMapProtectiveTitle').hidden = onReview;
-    if (onReview && !selectedTopContributors().length) {
+    document.getElementById('plannerEcoMapProtectiveTitle').textContent = onReview ? (p.ecoMapTopProtectiveLabel || 'Top Protective Factors') : p.ecoMapProtectiveLabel;
+    if (onReview && !selectedTopContributors().length && !topProtectiveFactors().length) {
       container.insertAdjacentHTML('beforeend', `<p class="planner-ecomap-empty">${escapeXml(p.ecoMapTopEmpty || 'No top factors chosen yet. Choose them in Top Factors to see them on the map.')}</p>`);
     }
     applyReviewHighlight(reviewHighlightState.ring);
@@ -1373,7 +1393,11 @@ function initPlanner() {
   function updateGuideSummary() {
     const sg = plannerState.data.planner.stages || {};
     const cur = stageIndexForStep(STEP_KEYS[plannerState.currentStep]);
-    document.getElementById('plannerGuideSummary').textContent = `${sg.guideLabel || 'How this stage works'}: ${stageText(Math.max(0, cur)).title}`;
+    // In the hosted panel, the panel's own heading says what it is, so the
+    // guide is just labelled with the stage.
+    document.getElementById('plannerGuideSummary').textContent = isHostedDesign()
+      ? stageText(Math.max(0, cur)).title
+      : `${sg.guideLabel || 'How this stage works'}: ${stageText(Math.max(0, cur)).title}`;
   }
 
   // Back/Next: one step at a time in the original design; in the four-stage
@@ -1390,7 +1414,7 @@ function initPlanner() {
     document.getElementById('planner').classList.toggle('is-stages-design', stages);
     // On <body> so the page header above the tool can slim down too.
     document.body.classList.toggle('is-minimal-design', isMinimalDesign());
-    document.body.classList.toggle('is-calm-design', plannerState.design === 'calm');
+    document.body.classList.toggle('is-calm-design', plannerState.design === 'simpleCalm');
     document.body.classList.toggle('is-simple-design', isSimpleDesign());
     document.getElementById('plannerTipsBtn').hidden = !isSimpleDesign();
     if (isSimpleDesign()) { document.getElementById('plannerGuide').open = true; setSimpleTips(false); }
@@ -1413,6 +1437,8 @@ function initPlanner() {
     // Side by side: the timeline and this stage's guide move into the left column.
     const side = isSideDesign();
     document.getElementById('planner').classList.toggle('is-side-design', side);
+    document.getElementById('planner').classList.toggle('is-hosted-design', isHostedDesign());
+    document.getElementById('plannerSideHeading').hidden = !isHostedDesign();
     const sideCol = document.getElementById('plannerSide');
     const guideTimeline = document.getElementById('plannerGuideTimeline');
     const guide = document.getElementById('plannerGuide');
@@ -1420,7 +1446,11 @@ function initPlanner() {
     if (side) {
       sideCol.append(guide, guideTimeline); // this stage's guide first, then when to use the tool
       guide.open = true;
+      // The stage tabs sit over the activity column only, so they don't read as
+      // the heading of the guide beside it.
+      document.getElementById('plannerActivity').prepend(document.querySelector('.planner-stepper-row'));
     } else {
+      document.getElementById('plannerBody').before(document.querySelector('.planner-stepper-row'));
       document.querySelector('.planner-stepper-row').before(guideTimeline);
       document.getElementById('plannerOrderNote').before(guide);
     }
@@ -1741,7 +1771,7 @@ function initPlanner() {
         <span class="planner-chip-ring-tag">${f.ringLabel}</span>
       </span>`;
 
-    TOP_VALENCES.forEach(valence => {
+    TOP_PICK_VALENCES.forEach(valence => {
       const slots = plannerState.topContributors[valence];
       const selectedIds = new Set(slots.filter(id => id !== null));
       const pool = [];
@@ -1791,6 +1821,8 @@ function initPlanner() {
       }).join('') + `
         <button type="button" class="planner-add-slot-btn" data-add-slot="${valence}">${icon('i-plus', 'icon-xs')} Add another ${valence === 'risk' ? 'risk' : 'protective'} factor</button>`;
     });
+    // What to do with the top protective factors.
+    document.getElementById('plannerTopProtectiveActions').innerHTML = protectiveActionsHtml();
   }
 
   function placeTopContributor(valence, factorId, slotIndex) {
@@ -1821,7 +1853,7 @@ function initPlanner() {
     const slots = plannerState.topContributors[valence];
     if (to < 0 || to >= slots.length || from === to || slots[from] === null) return false;
     [slots[from], slots[to]] = [slots[to], slots[from]];
-    syncPlanOrderFromSlots(valence);
+    if (TOP_VALENCES.includes(valence)) syncPlanOrderFromSlots(valence);
     renderTopFactorsStep();
     persistPlannerState();
     return true;
@@ -1939,8 +1971,7 @@ function initPlanner() {
   function renderInterventionStep() {
     const container = document.getElementById('interventionFactorsList');
     if (!container) return;
-    const reminder = document.getElementById('plannerProtectiveReminder');
-    if (reminder) reminder.innerHTML = protectiveReminderHtml();
+    renderProtectiveActions();
     const factors = selectedTopContributors();
     if (!factors.length) {
       container.innerHTML = `<p class="planner-pool-empty">Pick your top risk factors on the previous step first. Each one gets its own interventions here.</p>`;
@@ -1982,6 +2013,64 @@ function initPlanner() {
           ${chipsHtml ? `<div class="intervention-selected-list">${chipsHtml}</div>` : ''}
         </div>`;
     }).join('');
+  }
+
+  // Interventions: each top protective factor gets its own row with three
+  // buttons to click on or off: amplify, add to the safety plan, add to the
+  // hope box (saved per factor; shown on the Treatment Plan, PDF and email).
+  function renderProtectiveActions() {
+    const el = document.getElementById('plannerProtectiveReminder');
+    if (!el) return;
+    const t = protectiveReminderText();
+    const top = topProtectiveFactors();
+    const lbl = factorGroupLabels('protective');
+    const rows = top.map(f => {
+      const chosen = plannerState.protectiveActionsByFactor[f.id] || [];
+      return `
+        <div class="intervention-factor-row intervention-factor-row-protective pa-row">
+          <div class="intervention-factor-header">
+            <span class="planner-note-tag planner-note-tag-protective">Protective</span>
+            <strong class="intervention-factor-name">${escapeXml(f.text)}</strong>
+            <span class="intervention-factor-ring">${escapeXml(f.ringLabel)}</span>
+          </div>
+          <div class="pa-btns" role="group" aria-label="${escapeXml(t.text)} ${escapeXml(f.text)}">
+            ${protectiveActionDefs().map(a => {
+              const on = chosen.includes(a.key);
+              return `<button type="button" class="pa-btn${on ? ' is-on' : ''}" data-factor-id="${f.id}" data-action="${a.key}" aria-pressed="${on}">
+                <span class="pa-btn-icon" aria-hidden="true">${icon(on ? 'ic-check-circle' : a.icon, 'icon-sm')}</span>
+                <span class="pa-btn-text"><strong>${escapeXml(a.label)}</strong>${a.hint ? `<small>${escapeXml(a.hint)}</small>` : ''}</span>
+              </button>`;
+            }).join('')}
+          </div>
+        </div>`;
+    }).join('');
+    el.innerHTML = `
+      <div class="intervention-group-head intervention-group-head-protective">
+        <h4 class="intervention-group-heading">${icon('ic-sun', 'icon-sm')}${escapeXml(t.heading)}</h4>
+        <p class="intervention-group-hint">${escapeXml(top.length ? t.introText : t.pickFirstText)}</p>
+      </div>
+      ${rows ? `<div class="pa-rows">${rows}</div>` : ''}
+      <div class="pa-links">
+        <a href="safety-plan.html" target="_blank" rel="noopener">${icon('ic-shield', 'icon-xs')}${escapeXml(t.openSafetyPlanText)} <span class="sr-only">(opens in a new tab)</span>${icon('i-arrow-right', 'icon-xs')}</a>
+        <a href="${treatmentLibraryHref(t.hopeKitPractice)}" target="_blank" rel="noopener">${icon('ic-heart', 'icon-xs')}${escapeXml(t.openHopeBoxText)} <span class="sr-only">(opens in a new tab)</span>${icon('i-arrow-right', 'icon-xs')}</a>
+      </div>`;
+  }
+  const protectiveActionsEl = document.getElementById('plannerProtectiveReminder');
+  if (protectiveActionsEl) {
+    protectiveActionsEl.addEventListener('click', e => {
+      const btn = e.target.closest('.pa-btn');
+      if (!btn) return;
+      const id = parseInt(btn.dataset.factorId, 10), key = btn.dataset.action;
+      const list = plannerState.protectiveActionsByFactor[id] = plannerState.protectiveActionsByFactor[id] || [];
+      const i = list.indexOf(key);
+      if (i > -1) list.splice(i, 1); else list.push(key);
+      // keep a fixed order (amplify, safety plan, hope box)
+      const order = protectiveActionDefs().map(a => a.key);
+      list.sort((a, b) => order.indexOf(a) - order.indexOf(b));
+      persistPlannerState();
+      renderProtectiveActions();
+      protectiveActionsEl.querySelector(`.pa-btn[data-factor-id="${id}"][data-action="${key}"]`)?.focus();
+    });
   }
 
   function addIntervention(factorId, text) {
@@ -2180,6 +2269,7 @@ function initPlanner() {
     });
     plannerState.topContributors = { risk: [null, null, null], protective: [null, null, null] };
     plannerState.interventionsByFactor = {};
+    plannerState.protectiveActionsByFactor = {};
     plannerState.phaseComments = ['', '', ''];
     plannerState.planOrder = [];
     plannerState.phase3Checks = [];
@@ -2243,6 +2333,16 @@ function initPlanner() {
       return;
     }
     goToStep(parseInt(btn.dataset.gotoStep, 10));
+  });
+
+  // Phase 3 checklist: tick items off (saved; the PDF and email follow).
+  document.getElementById('plannerPhase3Checklist').addEventListener('change', e => {
+    const box = e.target.closest('.planner-check-input');
+    if (!box) return;
+    const i = parseInt(box.dataset.checkIndex, 10);
+    plannerState.phase3Checks[i] = box.checked;
+    generatePlan(); // redraws the checklist, the PDF and the email summary (and saves)
+    document.querySelector(`#plannerPhase3Checklist .planner-check-input[data-check-index="${i}"]`)?.focus();
   });
 
   document.querySelectorAll('.planner-phase-comment-input').forEach(el => {
@@ -2334,7 +2434,7 @@ function initPlanner() {
 function topContributorFactor(valence, id) {
   for (const ring of RING_ORDER) {
     const f = plannerState.factors[ring][valence].find(x => x.id === id);
-    if (f) return { ...f, ringLabel: plannerState.ringLabelByKey[ring] };
+    if (f) return { ...f, ring, ringLabel: plannerState.ringLabelByKey[ring] };
   }
   return null;
 }
@@ -2411,13 +2511,13 @@ function allFactorsHtml() {
   const listFor = valence => {
     const items = allFactorsList(valence);
     if (!items.length) return `<p class="planner-resource-empty">No ${valence === 'risk' ? 'risk' : 'protective'} factors entered.</p>`;
-    return `<ol class="planner-top-list">${items.map(it => `<li>${escapeXml(it.text)} <em>(${escapeXml(it.ringLabel)})</em></li>`).join('')}</ol>`;
+    return `<ul class="planner-top-list planner-all-list">${items.map(it => `<li>${escapeXml(it.text)} <em>(${escapeXml(it.ringLabel)})</em></li>`).join('')}</ul>`;
   };
   return `
     <h3>Factors</h3>
     <div class="planner-top-contributors">
-      <div><h4 class="planner-col-heading-risk">Risk Factors</h4>${listFor('risk')}</div>
-      <div><h4 class="planner-col-heading-protective">Protective Factors</h4>${listFor('protective')}</div>
+      <div><h4 class="planner-col-heading-risk">All Risk Factors</h4>${listFor('risk')}</div>
+      <div><h4 class="planner-col-heading-protective">All Protective Factors</h4>${listFor('protective')}</div>
     </div>`;
 }
 
@@ -2426,7 +2526,7 @@ function topContributorsPrintHtml() {
     const items = plannerState.topContributors[valence].map(id => id !== null ? topContributorFactor(valence, id) : null).filter(Boolean);
     return items.length ? items.map(it => `${escapeXml(it.text)} (${escapeXml(it.ringLabel)})`).join('; ') : 'None selected';
   };
-  return `<h3>Top Risk Factors</h3><ul><li>${listFor('risk')}</li></ul>`;
+  return `<h3>Top Risk Factors</h3><ul><li>${listFor('risk')}</li></ul><h3>Top Protective Factors</h3><ul><li>${listFor('protective')}</li></ul>`;
 }
 
 // Each top factor shown with its ecological placement (which
@@ -2447,7 +2547,7 @@ function factorGroupLabels(valence) {
 function interventionsHtml() {
   const all = selectedTopContributors();
   if (!all.length) {
-    return `<h3>Interventions</h3><p class="planner-resource-empty">No top risk factors selected yet. Go back to the Top Factors step to add some.</p>`;
+    return `<h3>Interventions</h3><p class="planner-resource-empty">No top risk factors selected yet. Go back to the Top Factors step to add some.</p>${protectiveTableHtml()}`;
   }
   const tableFor = valence => {
     const factors = all.filter(f => f.valence === valence);
@@ -2460,20 +2560,17 @@ function interventionsHtml() {
     const rows = factors.map((f, i) => {
       const list = plannerState.interventionsByFactor[f.id] || [];
       const name = escapeXml(f.text);
+      // The plan shows each factor's priority number; the order is set on
+      // Top factors (no reordering once the plan is generated).
       const orderCell = `
         <td class="intervention-review-order" data-label="Order">
-          <span class="intervention-order-handle" aria-hidden="true" title="Drag to reorder">${icon('ic-grip', 'icon-sm')}</span>
-          <span class="intervention-order-num" aria-hidden="true">${i + 1}</span>
-          <span class="intervention-order-btns">
-            <button type="button" class="intervention-order-btn" data-move="up" data-factor-id="${f.id}" aria-label="Move up: ${name}"${i === 0 ? ' disabled' : ''}>${icon('i-arrow-up', 'icon-xs')}</button>
-            <button type="button" class="intervention-order-btn" data-move="down" data-factor-id="${f.id}" aria-label="Move down: ${name}"${i === factors.length - 1 ? ' disabled' : ''}>${icon('i-arrow-down', 'icon-xs')}</button>
-          </span>
+          <span class="intervention-order-num">${i + 1}</span>
         </td>`;
       const practices = list.length
         ? `<ul class="intervention-review-chips">${list.map(n => `<li>${escapeXml(n)}</li>`).join('')}</ul>`
         : '<span class="intervention-review-none">No intervention selected yet</span>';
       return `
-      <tr class="intervention-review-row intervention-review-row-${f.valence}" draggable="true" data-factor-id="${f.id}" data-valence="${f.valence}">
+      <tr class="intervention-review-row intervention-review-row-${f.valence}" data-factor-id="${f.id}" data-valence="${f.valence}">
         ${orderCell}
         <td class="intervention-review-factor" data-label="Factor">
           <span class="intervention-review-factor-top">
@@ -2489,7 +2586,6 @@ function interventionsHtml() {
     return `
       <div class="intervention-group intervention-group-${valence}">
         <h4 class="intervention-group-heading">${icon(valence === 'protective' ? 'ic-shield' : 'ic-alert', 'icon-sm')}${escapeXml(lbl.heading)}</h4>
-        ${lbl.hint ? `<p class="intervention-group-hint">${escapeXml(lbl.hint)}</p>` : ''}
         <table class="intervention-review-table">
           <thead><tr><th scope="col"><span class="sr-only">Order</span></th><th scope="col">${valence === 'protective' ? 'Protective factor' : 'Risk factor'}</th><th scope="col">Intervention(s)</th></tr></thead>
           <tbody>${rows.join('')}</tbody>
@@ -2498,8 +2594,42 @@ function interventionsHtml() {
   };
   return `
     <h3>Interventions</h3>
-    <p class="intervention-review-reorder-hint">Drag a factor, or use its arrows, to put them in the order you will work on them. Its interventions move with it, and the printed plan follows this order.</p>
-    ${TOP_VALENCES.map(tableFor).join('')}`;
+    ${TOP_VALENCES.map(tableFor).join('')}
+    ${protectiveTableHtml()}`;
+}
+
+// Treatment Plan, under Interventions: the top protective factors as a second
+// table (like "Risk factors to reduce"), each with how you'll use it: the
+// actions picked for it on Interventions (amplify, safety plan, hope box).
+function protectiveTableHtml() {
+  const t = protectiveReminderText();
+  const { items } = planProtectiveFactors();
+  const lbl = factorGroupLabels('protective');
+  const rows = items.map(f => {
+    const acts = chosenProtectiveActions(f.id);
+    const how = acts.length
+      ? `<ul class="intervention-review-chips pt-chips">${acts.map(a => `<li>${icon(a.icon, 'icon-xs')}${escapeXml(a.short)}</li>`).join('')}</ul>`
+      : `<span class="intervention-review-none">${escapeXml(t.noActionText)}</span>`;
+    return `
+      <tr class="pt-row">
+        <td class="pt-icon-cell" aria-hidden="true">${icon(STEP_ICONS[f.ring] || 'ic-sun', 'icon-sm')}</td>
+        <td class="intervention-review-factor" data-label="${escapeXml(t.factorColLabel)}">
+          <span class="intervention-review-factor-top"><strong class="intervention-review-factor-text">${escapeXml(f.text)}</strong></span>
+          <span class="intervention-review-meta"><span class="intervention-review-ring">${escapeXml(f.ringLabel)}</span></span>
+        </td>
+        <td class="intervention-review-practice-cell" data-label="${escapeXml(t.howColLabel)}">${how}</td>
+      </tr>`;
+  }).join('');
+  return `
+    <div class="intervention-group intervention-group-protective pt-group">
+      <h4 class="intervention-group-heading">${icon('ic-sun', 'icon-sm')}${escapeXml(lbl.heading)}</h4>
+      ${items.length ? `
+      <table class="intervention-review-table pt-table">
+        <thead><tr><th scope="col"><span class="sr-only">Level</span></th><th scope="col">${escapeXml(t.factorColLabel)}</th><th scope="col">${escapeXml(t.howColLabel)}</th></tr></thead>
+        <tbody>${rows}</tbody>
+      </table>` : `<p class="planner-resource-empty">${escapeXml(t.emptyText)}</p>`}
+      ${protectiveActionsHtml()}
+    </div>`;
 }
 
 function myInterventionsPrintHtml() {
@@ -2522,51 +2652,89 @@ function myInterventionsPrintHtml() {
       <tbody>${rows.join('')}</tbody>
     </table>`;
   };
-  return `<h3>My Interventions</h3>${TOP_VALENCES.map(tableFor).join('')}`;
+  return `<h3>My Interventions</h3>${TOP_VALENCES.map(tableFor).join('')}${protectivePrintTableHtml()}`;
+}
+// The PDF's version of the protective table.
+function protectivePrintTableHtml() {
+  const t = protectiveReminderText();
+  const { items } = planProtectiveFactors();
+  if (!items.length) return '';
+  return `<h4 class="print-int-group">${escapeXml(factorGroupLabels('protective').heading)}</h4>
+    <table class="print-int-table">
+      <thead><tr><th>${escapeXml(t.factorColLabel)}</th><th>${escapeXml(t.howColLabel)}</th></tr></thead>
+      <tbody>${items.map(f => { const acts = chosenProtectiveActions(f.id).map(a => a.short); return `<tr>
+        <td>${escapeXml(f.text)}<br><span class="print-int-meta">${escapeXml(f.ringLabel)}</span></td>
+        <td>${acts.length ? escapeXml(acts.join(', ')) : `<em>${escapeXml(t.noActionText)}</em>`}</td></tr>`; }).join('')}</tbody>
+    </table>`;
 }
 
-// ── Protective factors: a reminder, not something to select ──
-// Every protective factor the clinician mapped, with a reminder to amplify
-// these strengths throughout treatment and to pull them into the safety plan
-// or a hope kit (CMS: planner.protectiveReminder).
+// ── Top protective factors ──
+// Picked on Top factors (next to the top risk factors). The therapist is
+// encouraged to amplify these strengths, add them to the safety plan and add
+// them to the hope box. Shown on Top factors, Interventions and the Treatment
+// Plan (and in the PDF and email). If none are picked yet, every mapped
+// protective factor shows instead, so none drop out of the plan.
+// (CMS: planner.protectiveReminder.)
 function protectiveReminderText() {
   const r = (plannerState.data && plannerState.data.planner.protectiveReminder) || {};
   return {
-    heading: r.heading || 'Your protective factors',
-    text: r.text || 'You mapped these as protective factors. Remember to amplify these strengths throughout your entire treatment. You can also pull these protective factors into your safety plan or into a hope kit!',
-    emptyText: r.emptyText || 'No protective factors mapped yet. Add some on the level steps to see them here.',
-    safetyPlanLinkText: r.safetyPlanLinkText || 'Make A Safety Plan',
-    hopeKitLinkText: r.hopeKitLinkText || 'Hope Box in the Treatment Library',
-    hopeKitPractice: r.hopeKitPractice || 'Hope Box'
+    heading: r.heading || 'Top protective factors',
+    allHeading: r.allHeading || 'Your protective factors',
+    introText: r.introText || 'These are the strengths that protect your client most.',
+    allIntroText: r.allIntroText || 'These are the protective factors you mapped.',
+    text: r.text || 'Ways to use them:',
+    amplifyText: r.amplifyText || 'Amplify these strengths',
+    amplifyHint: r.amplifyHint || 'Build on them in every session.',
+    safetyPlanLinkText: r.safetyPlanLinkText || 'Add them to the safety plan',
+    hopeKitLinkText: r.hopeKitLinkText || 'Add them to the hope box',
+    hopeKitPractice: r.hopeKitPractice || 'Hope Box',
+    pickFirstText: r.pickFirstText || 'Pick your top protective factors on the Top factors step, then choose how to use each one here.',
+    openSafetyPlanText: r.openSafetyPlanText || 'Open Make A Safety Plan',
+    openHopeBoxText: r.openHopeBoxText || 'Hope Box in the Treatment Library',
+    amplifyShort: r.amplifyShort || 'Amplify',
+    safetyPlanShort: r.safetyPlanShort || 'Safety plan',
+    hopeBoxShort: r.hopeBoxShort || 'Hope box',
+    factorColLabel: r.factorColLabel || 'Protective factor',
+    howColLabel: r.howColLabel || "How you'll use it",
+    noActionText: r.noActionText || 'Nothing picked yet. Choose on Interventions.',
+    emptyText: r.emptyText || 'No protective factors mapped yet. Add some while mapping the factors to see them here.'
   };
 }
-function protectiveReminderHtml() {
+// The chosen top protective factors, in their slot order.
+function topProtectiveFactors() {
+  return plannerState.topContributors.protective
+    .map(id => (id !== null ? topContributorFactor('protective', id) : null)).filter(Boolean);
+}
+// The list the plan shows: the top ones, or every mapped one if none picked.
+function planProtectiveFactors() {
+  const top = topProtectiveFactors();
+  return top.length ? { isTop: true, items: top } : { isTop: false, items: allFactorsList('protective') };
+}
+// The three things to do with each top protective factor.
+function protectiveActionDefs() {
   const t = protectiveReminderText();
-  const items = allFactorsList('protective');
+  return [
+    { key: 'amplify', icon: 'ic-sun', label: t.amplifyText, hint: t.amplifyHint, short: t.amplifyShort },
+    { key: 'safetyPlan', icon: 'ic-shield', label: t.safetyPlanLinkText, short: t.safetyPlanShort },
+    { key: 'hopeBox', icon: 'ic-heart', label: t.hopeKitLinkText, short: t.hopeBoxShort }
+  ];
+}
+// The actions chosen for one protective factor (on Interventions), in order.
+function chosenProtectiveActions(factorId) {
+  const chosen = plannerState.protectiveActionsByFactor[factorId] || [];
+  return protectiveActionDefs().filter(a => chosen.includes(a.key));
+}
+// The three things to do with them, as one green line: amplify, the safety
+// plan (linked) and the hope box (linked).
+function protectiveActionsHtml() {
+  const t = protectiveReminderText();
+  const lower = x => x.charAt(0).toLowerCase() + x.slice(1);
   return `
-    <div class="protective-reminder-head">
-      <span class="protective-reminder-icon" aria-hidden="true">${icon('ic-sun', 'icon-sm')}</span>
-      <div>
-        <h4>${escapeXml(t.heading)}</h4>
-        <p>${escapeXml(t.text)}</p>
-      </div>
-    </div>
-    ${items.length
-      ? `<ul class="protective-reminder-list">${items.map(f => `<li class="planner-chip planner-chip-protective"><span class="planner-chip-text">${escapeXml(f.text)}</span><span class="planner-chip-ring-tag">${escapeXml(f.ringLabel)}</span></li>`).join('')}</ul>`
-      : `<p class="protective-reminder-empty">${escapeXml(t.emptyText)}</p>`}
-    <div class="protective-reminder-links">
-      <a href="safety-plan.html" target="_blank" rel="noopener">${icon('ic-shield', 'icon-xs')}${escapeXml(t.safetyPlanLinkText)} <span class="sr-only">(opens in a new tab)</span></a>
-      <a href="${treatmentLibraryHref(t.hopeKitPractice)}" target="_blank" rel="noopener">${icon('ic-heart', 'icon-xs')}${escapeXml(t.hopeKitLinkText)} <span class="sr-only">(opens in a new tab)</span></a>
-    </div>`;
+    <p class="protective-oneliner">
+      ${icon('ic-sun', 'icon-sm')}
+      <span>${escapeXml(t.amplifyText)}, <a href="safety-plan.html" target="_blank" rel="noopener">${escapeXml(lower(t.safetyPlanLinkText))}<span class="sr-only"> (opens in a new tab)</span></a>, and <a href="${treatmentLibraryHref(t.hopeKitPractice)}" target="_blank" rel="noopener">${escapeXml(lower(t.hopeKitLinkText))}<span class="sr-only"> (opens in a new tab)</span></a>.</span>
+    </p>`;
 }
-function protectiveReminderPrintHtml() {
-  const t = protectiveReminderText();
-  const items = allFactorsList('protective');
-  return `<h3>${escapeXml(t.heading)}</h3>
-    <p>${escapeXml(t.text)}</p>
-    ${items.length ? `<ul>${items.map(f => `<li>${escapeXml(f.text)} (${escapeXml(f.ringLabel)})</li>`).join('')}</ul>` : `<p>${escapeXml(t.emptyText)}</p>`}`;
-}
-
 // ── Treatment goal (reducing suicidal ideation) — shown on every step, under each
 // Review phase heading, and in the printed plan + email summary. ──
 function plannerGoal() {
@@ -2620,30 +2788,44 @@ function checklistLinks(it) {
   return it.linkText && it.linkHref ? [{ text: it.linkText, href: it.linkHref }] : [];
 }
 
-// The Phase 3 items fill in on the Treatment Plan automatically — a list to
-// work through near the end of treatment, nothing to select here.
+// The Phase 3 items fill in on the Treatment Plan automatically, as a real
+// checklist: tick each one off as it's done (saved with the plan; the PDF and
+// email show which are done).
+function phase3Done(i) { return !!plannerState.phase3Checks[i]; }
+function phase3ProgressText(items) {
+  const c = plannerState.data.planner.phase3Checklist || {};
+  const done = items.filter((_, i) => phase3Done(i)).length;
+  return (c.progressLabel || '{done} of {total} done').replace('{done}', done).replace('{total}', items.length);
+}
 function phase3ChecklistHtml() {
   const c = plannerState.data.planner.phase3Checklist;
   const items = phase3ChecklistItems();
   if (!items.length) return '';
-  const rows = items.map(it => {
+  const doneCount = items.filter((_, i) => phase3Done(i)).length;
+  const rows = items.map((it, i) => {
     const link = checklistLinks(it)
       .map(l => `<a class="planner-checklist-link" href="${escapeXml(l.href)}" target="_blank" rel="noopener">${escapeXml(l.text)} →</a>`)
       .join('');
     return `
-      <li class="planner-checklist-item">
-        <div class="planner-checklist-row">
+      <li class="planner-checklist-item${phase3Done(i) ? ' is-done' : ''}">
+        <label class="planner-checklist-row">
+          <input type="checkbox" class="planner-check-input" data-check-index="${i}"${phase3Done(i) ? ' checked' : ''} />
+          <span class="planner-check-box" aria-hidden="true">${icon('ic-check-circle', 'icon-sm')}</span>
           ${it.icon ? `<span class="planner-checklist-icon" aria-hidden="true">${icon(it.icon, 'icon-sm')}</span>` : ''}
           <span class="planner-checklist-text">
             <strong>${escapeXml(it.text)}</strong>
             ${it.detail ? `<span class="planner-checklist-detail">${escapeXml(it.detail)}</span>` : ''}
           </span>
-        </div>${link ? `<div class="planner-checklist-link-row">${link}</div>` : ''}
+        </label>${link ? `<div class="planner-checklist-link-row">${link}</div>` : ''}
       </li>`;
   }).join('');
   return `
     <div class="planner-checklist-head">
       <h3>${escapeXml(c.heading)}</h3>
+      <span class="planner-checklist-progress${doneCount === items.length ? ' is-complete' : ''}" aria-live="polite">
+        <span class="planner-checklist-bar" aria-hidden="true"><span style="width:${Math.round(doneCount / items.length * 100)}%"></span></span>
+        ${escapeXml(phase3ProgressText(items))}
+      </span>
     </div>
     ${c.intro ? `<p class="planner-checklist-intro">${escapeXml(c.intro)}</p>` : ''}
     <ul class="planner-checklist-list">${rows}</ul>`;
@@ -2653,9 +2835,9 @@ function phase3ChecklistPrintHtml() {
   const c = plannerState.data.planner.phase3Checklist;
   const items = phase3ChecklistItems();
   if (!items.length) return '';
-  return `<h3>${escapeXml(c.heading)}</h3>${c.intro ? `<p>${escapeXml(c.intro)}</p>` : ''}<ul class="print-checklist">${items.map(it => `
+  return `<h3>${escapeXml(c.heading)} <span class="print-check-progress">(${escapeXml(phase3ProgressText(items))})</span></h3>${c.intro ? `<p>${escapeXml(c.intro)}</p>` : ''}<ul class="print-checklist">${items.map((it, i) => `
     <li>
-      <span class="print-check-title">${escapeXml(it.text)}</span>
+      <span class="print-check-title"><span class="print-check-box">${phase3Done(i) ? '☑' : '☐'}</span> ${escapeXml(it.text)}</span>
       ${it.detail ? `<span class="print-check-detail">${escapeXml(it.detail)}</span>` : ''}
       ${checklistLinks(it).length ? `<span class="print-check-link">${checklistLinks(it).map(l => `${escapeXml(l.text)} →`).join('&nbsp;&nbsp;·&nbsp;&nbsp;')}</span>` : ''}
     </li>`).join('')}</ul>`;
@@ -2691,17 +2873,18 @@ function buildEmailPlanSummary(data) {
     });
   });
 
-  const protective = allFactorsList('protective');
+  const { isTop, items: protective } = planProtectiveFactors();
   if (protective.length) {
     const t = protectiveReminderText();
-    lines.push('', `${t.heading} (${t.text})`);
-    protective.forEach(f => lines.push(`  ${f.text}`));
+    lines.push('', `${isTop ? t.heading : t.allHeading}:`);
+    protective.forEach(f => { const acts = chosenProtectiveActions(f.id).map(a => a.short); lines.push(`  ${f.text}${acts.length ? `: ${acts.join(', ')}` : ''}`); });
+    lines.push(`  ${t.text} ${t.amplifyText}; ${t.safetyPlanLinkText.toLowerCase()}; ${t.hopeKitLinkText.toLowerCase()}.`);
   }
 
   const checklist = phase3ChecklistItems();
   if (checklist.length) {
     lines.push('', `${data.planner.phase3Checklist.heading}:`);
-    checklist.forEach(it => lines.push(`  - ${it.text}`));
+    checklist.forEach((it, i) => lines.push(`  [${phase3Done(i) ? 'x' : ' '}] ${it.text}`));
   }
   const notes = (plannerState.phaseComments[0] || '').trim();
   if (notes) lines.push('', `${data.planner.phaseCommentLabel || 'Notes'}:`, notes);
@@ -2748,7 +2931,8 @@ function generatePlan() {
   // interventions, the protective-factor reminder, then the Phase 3 items.
   document.getElementById('plannerOutputTopPlan').innerHTML = allFactorsHtml();
   document.getElementById('plannerOutputInterventions').innerHTML = interventionsHtml();
-  document.getElementById('plannerOutputProtective').innerHTML = protectiveReminderHtml();
+  // The top protective factors now sit in the Interventions section above.
+  document.getElementById('plannerOutputProtective').innerHTML = '';
   document.getElementById('plannerOutputMore').innerHTML = moreHtml;
   const checklistEl = document.getElementById('plannerPhase3Checklist');
   checklistEl.innerHTML = phase3ChecklistHtml();
@@ -2784,6 +2968,7 @@ function buildPrintDiagramHtml() {
   const titlesHtml = `
     <div class="planner-ecomap-titles">
       <span class="planner-ecomap-title planner-ecomap-title-risk">${escapeXml(p.ecoMapTopRiskLabel || 'Top Risk Factors')}</span>
+      <span class="planner-ecomap-title planner-ecomap-title-protective">${escapeXml(p.ecoMapTopProtectiveLabel || 'Top Protective Factors')}</span>
     </div>`;
   // Like the on-screen Treatment Plan: the top risk factors only.
   return `<div class="planner-ecomap-wrap print-diagram-wrap">${titlesHtml}${buildEcoMapSvg({ currentRing: null, locked: true, idPrefix: 'print', onlyTopFactors: true })}</div>`;
@@ -2838,8 +3023,6 @@ function buildPrintSheet(data, ringLabelByKey, phases, notes) {
     <h2>Interventions</h2>
     ${myInterventionsPrintHtml()}
 
-    <h2>Protective Factors</h2>
-    ${protectiveReminderPrintHtml()}
 
     ${phase3ChecklistPrintHtml() ? `<h2>End of Treatment</h2>${phase3ChecklistPrintHtml()}` : ''}
 

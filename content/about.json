@@ -115,7 +115,8 @@
   },
   "faqSection": {
     "sectionLabel": "Questions",
-    "heading": "Questions about the toolkit"
+    "heading": "Questions about the toolkit",
+    "readMoreLabel": "Read more"
   },
   "toolkitFaq": {
     "goal": {
@@ -123,6 +124,12 @@
       "paragraphs": [
         "The goal of this toolkit is to reduce suicidal thoughts and behaviors among youth served through the Rise short-term treatment model. It does this by supporting the therapists who work with them: consolidating practical, evidence-informed tools in one place and by providing resources, tips and strategies to make your day-to-day practice easier, more efficient, and more connected.",
         "Rather than replacing clinical judgment or training, it's meant to give therapists a clear roadmap, vetted resources, guidance for working with schools, and support for their own sustainability in this rewarding, yet challenging, work."
+      ],
+      "short": "Reduce suicidal thoughts and behaviors in youth, by supporting the therapists who treat them.",
+      "points": [
+        "Practical tools in one place",
+        "A clear roadmap",
+        "Support for you"
       ]
     },
     "why": {
@@ -134,20 +141,35 @@
       "pairs": [
         {
           "concern": "12 sessions isn't enough.",
-          "solution": "We know 12 sessions is short. That's why we built this toolkit. Developed with therapists, clinical and research experts in youth suicide prevention, the Treatment Roadmap structures our brief model around what matters most in a short window: reducing risk and stabilizing crisis, building emotion regulation, problem-solving and support seeking skills, and building a life worth living, all in service of reducing suicidal thoughts and behaviors."
+          "solution": "We know 12 sessions is short. That's why we built this toolkit. Developed with therapists, clinical and research experts in youth suicide prevention, the Treatment Roadmap structures our brief model around what matters most in a short window: reducing risk and stabilizing crisis, building emotion regulation, problem-solving and support seeking skills, and building a life worth living, all in service of reducing suicidal thoughts and behaviors.",
+          "short": "The Treatment Roadmap focuses each session on what matters most.",
+          "tool": "roadmap"
         },
         {
           "concern": "We spend too much time looking for resources.",
-          "solution": "We have created a vetted Treatment Library for you to pull from. Search for exactly what you need to help clients link to resources in the community, referrals for therapy after your treatment wraps, and access a library of evidence-based worksheets and tools to use in therapy with youth, families and schools."
+          "solution": "We have created a vetted Treatment Library for you to pull from. Search for exactly what you need to help clients link to resources in the community, referrals for therapy after your treatment wraps, and access a library of evidence-based worksheets and tools to use in therapy with youth, families and schools.",
+          "short": "A vetted Treatment Library, searchable in one place.",
+          "tool": "library"
         },
         {
           "concern": "Working in the schools is complicated.",
-          "solution": "We have built a school navigation page filled with resources to support your work in schools. We have a list of questions for you to ask schools to get to know the lay of the land, we have tips for navigating tricky interactions, and suggestions for collaborating with schools to best support youth and families."
+          "solution": "We have built a school navigation page filled with resources to support your work in schools. We have a list of questions for you to ask schools to get to know the lay of the land, we have tips for navigating tricky interactions, and suggestions for collaborating with schools to best support youth and families.",
+          "short": "Navigating Schools: what to ask, and how to work together.",
+          "tool": "schools"
         },
         {
           "concern": "This work takes a personal toll.",
-          "solution": "Working with youth at risk for suicide is some of the hardest clinical work there is. These tools help you spot burnout early, build resilience into your practice, provide you with tips and tricks for your peers, and allow you to schedule a consultation call with our licensed clinical psychologist."
+          "solution": "Working with youth at risk for suicide is some of the hardest clinical work there is. These tools help you spot burnout early, build resilience into your practice, provide you with tips and tricks for your peers, and allow you to schedule a consultation call with our licensed clinical psychologist.",
+          "short": "Therapist Self-Care and consultation, to catch burnout early.",
+          "tool": "selfcare"
         }
+      ],
+      "shortIntro": "Built with Rise therapists, step by step:",
+      "stages": [
+        "Discover",
+        "Design",
+        "Build",
+        "Test"
       ]
     },
     "includes": {
@@ -181,19 +203,27 @@
       "guidance": [
         {
           "title": "Start with the Treatment Roadmap and Treatment Planning Tool.",
-          "body": "Use it to help you plan and deliver your therapy. Revisit session by session to see where you are and what comes next."
+          "body": "Use it to help you plan and deliver your therapy. Revisit session by session to see where you are and what comes next.",
+          "shortTitle": "Roadmap + Planning Tool",
+          "short": "Plan treatment, then revisit each session."
         },
         {
           "title": "Dip into the Treatment Library when you need something specific.",
-          "body": "Align it with the Roadmap, and treat it like a search tool: pull a handout for a family session, grab an assessment before intake, or find a referral when treatment is wrapping up."
+          "body": "Align it with the Roadmap, and treat it like a search tool: pull a handout for a family session, grab an assessment before intake, or find a referral when treatment is wrapping up.",
+          "shortTitle": "Treatment Library",
+          "short": "Search it when you need something specific."
         },
         {
           "title": "Turn to Navigating Schools before or during any school-facing work.",
-          "body": "Review the sample questions ahead of a school meeting, or reference the role-clarification tips when a case starts to feel tangled between systems."
+          "body": "Review the sample questions ahead of a school meeting, or reference the role-clarification tips when a case starts to feel tangled between systems.",
+          "shortTitle": "Navigating Schools",
+          "short": "Check it before any school meeting."
         },
         {
           "title": "Revisit Therapist Self-Care regularly, not just when things feel hard.",
-          "body": "Build a check-in by integrating these tools into your own routine - weekly, monthly, whatever's sustainable - so you catch signs of strain early rather than after burnout sets in."
+          "body": "Build a check-in by integrating these tools into your own routine - weekly, monthly, whatever's sustainable - so you catch signs of strain early rather than after burnout sets in.",
+          "shortTitle": "Therapist Self-Care",
+          "short": "Check in often, not just when it's hard."
         }
       ],
       "tips": [
@@ -206,8 +236,16 @@
         "pre": "If you have suggestions to improve our toolkit, please let us know!",
         "linkText": "Contact us here.",
         "linkHref": "mailto:referral@riseagainstsuicide.org?subject=Therapist%20Toolkit%20feedback",
-        "post": "The goal is to support you best – we need your help knowing how to do this!"
-      }
+        "post": "The goal is to support you best – we need your help knowing how to do this!",
+        "short": "Ideas to make the toolkit better? We'd love to hear them."
+      },
+      "shortIntro": "Use what works for you. A few ideas:",
+      "tipsShort": [
+        "Pick only what fits the case.",
+        "Adapt tools with your clinical judgment.",
+        "Come back often. It's a living resource.",
+        "Want support? Schedule a consultation."
+      ]
     }
   },
   "team": {

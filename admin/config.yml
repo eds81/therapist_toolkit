@@ -183,7 +183,8 @@ collections:
             fields:
               - {label: "Section Label", name: "sectionLabel", widget: "string"}
               - {label: "Heading", name: "heading", widget: "string"}
-          - label: "Toolkit FAQ (verbatim client copy, shown as expandable questions)"
+              - {label: "'Read more' label (opens each question's full text)", name: "readMoreLabel", widget: "string", required: false}
+          - label: "Toolkit FAQ (short animated versions first; the full client copy under Read more)"
             name: "toolkitFaq"
             widget: "object"
             fields:
@@ -192,7 +193,9 @@ collections:
                 widget: "object"
                 fields:
                   - {label: "Heading", name: "heading", widget: "string"}
-                  - label: "Paragraphs"
+                  - {label: "Short version (shown first)", name: "short", widget: "text"}
+                  - {label: "Three key points (pop in under the short version)", name: "points", widget: "list", field: {label: "Point", name: "point", widget: "string"}}
+                  - label: "Paragraphs (full version, under Read more)"
                     name: "paragraphs"
                     widget: "list"
                     field: {label: "Paragraph", name: "paragraph", widget: "text"}
@@ -206,38 +209,49 @@ collections:
                 widget: "object"
                 fields:
                   - {label: "Heading", name: "heading", widget: "string"}
-                  - {label: "Intro", name: "intro", widget: "text"}
+                  - {label: "Short intro (shown first)", name: "shortIntro", widget: "string"}
+                  - {label: "Model stages (animated)", name: "stages", widget: "list", field: {label: "Stage", name: "stage", widget: "string"}}
+                  - {label: "Intro (full version, under Read more)", name: "intro", widget: "text"}
                   - label: "Concern / Solution Pairs"
                     name: "pairs"
                     widget: "list"
                     fields:
                       - {label: "Therapist Concern", name: "concern", widget: "string"}
-                      - {label: "Toolkit Solution", name: "solution", widget: "text"}
+                      - {label: "Short solution (shown first)", name: "short", widget: "string"}
+                      - {label: "Tool it points to (roadmap, library, schools, selfcare)", name: "tool", widget: "string"}
+                      - {label: "Toolkit Solution (full version, under Read more)", name: "solution", widget: "text"}
               - label: "4. What It Includes"
                 name: "includes"
                 widget: "object"
                 fields:
                   - {label: "Heading", name: "heading", widget: "string"}
-                  - label: "Items (fixed set of 4 — do not add or remove)"
+                  - label: "Items (full version, under Read more; the cards above are the home page's 'What's inside' tools)"
                     name: "items"
                     widget: "list"
                     fields:
                       - {label: "Letter", name: "letter", widget: "string"}
                       - {label: "Title", name: "title", widget: "string"}
-                      - {label: "Body", name: "body", widget: "text"}
+                      - {label: "Body (full version, under Read more)", name: "body", widget: "text"}
               - label: "5. How to Use It"
                 name: "useIt"
                 widget: "object"
                 fields:
                   - {label: "Heading", name: "heading", widget: "string"}
-                  - {label: "Intro", name: "intro", widget: "text"}
+                  - {label: "Short intro (shown first)", name: "shortIntro", widget: "string"}
+                  - {label: "Intro (full version, under Read more)", name: "intro", widget: "text"}
                   - label: "Guidance (fixed set of 4 — do not add or remove)"
                     name: "guidance"
                     widget: "list"
                     fields:
-                      - {label: "Title", name: "title", widget: "string"}
-                      - {label: "Body", name: "body", widget: "text"}
-                  - label: "General Tips (add or remove freely)"
+                      - {label: "Short title (on the card)", name: "shortTitle", widget: "string"}
+                      - {label: "Short line (on the card)", name: "short", widget: "string"}
+                      - {label: "Title (full version)", name: "title", widget: "string"}
+                      - {label: "Body (full version)", name: "body", widget: "text"}
+                  - label: "Short tips (sticky notes)"
+                    name: "tipsShort"
+                    widget: "list"
+                    field: {label: "Tip", name: "tip", widget: "string"}
+                  - label: "General Tips (full version, under Read more)"
                     name: "tips"
                     widget: "list"
                     field: {label: "Tip", name: "tip", widget: "string"}
@@ -245,6 +259,7 @@ collections:
                     name: "closing"
                     widget: "object"
                     fields:
+                      - {label: "Short line (in the closing banner, before the link)", name: "short", widget: "string"}
                       - {label: "Text Before Link", name: "pre", widget: "string"}
                       - {label: "Link Text", name: "linkText", widget: "string"}
                       - {label: "Link Target", name: "linkHref", widget: "string"}
@@ -351,6 +366,7 @@ collections:
               - {label: "Eco Map Risk Title (left side of the circle map)", name: "ecoMapRiskLabel", widget: "string"}
               - {label: "Eco Map Protective Title (right side of the circle map)", name: "ecoMapProtectiveLabel", widget: "string"}
               - {label: "Eco Map Title on the Treatment Plan (its map shows only the top risk factors)", name: "ecoMapTopRiskLabel", widget: "string", required: false}
+              - {label: "Treatment Plan map: title over the top protective factors", name: "ecoMapTopProtectiveLabel", widget: "string", required: false}
               - {label: "Treatment Plan map: message when no top factors are chosen", name: "ecoMapTopEmpty", widget: "string", required: false}
               - label: "Design options (the Design dropdown above the tool, and the four stages)"
                 name: "stages"
@@ -358,11 +374,11 @@ collections:
                 collapsed: true
                 fields:
                   - {label: "Design dropdown label", name: "designLabel", widget: "string"}
-                  - {label: "Dropdown: minimal design (the four stages, essentials only)", name: "minimalLabel", widget: "string", required: false}
-                  - {label: "Dropdown: guided minimal design (guided, essentials only)", name: "guidedMinimalLabel", widget: "string", required: false}
-                  - {label: "Dropdown: side-by-side minimal design", name: "sideMinimalLabel", widget: "string", required: false}
-                  - {label: "Dropdown: calm design (guided minimal, easier on the eyes)", name: "calmLabel", widget: "string", required: false}
-                  - {label: "Dropdown: simple design (fewest words, tap to build)", name: "simpleLabel", widget: "string", required: false}
+                  - {label: "Dropdown: Simple design", name: "simpleLabel", widget: "string", required: false}
+                  - {label: "Dropdown: Calm/Simple Combo (Simple's content with Calm's look)", name: "simpleCalmLabel", widget: "string", required: false}
+                  - {label: "Dropdown: Side-By-Side/Simple", name: "sideSimpleLabel", widget: "string", required: false}
+                  - {label: "Dropdown: Side-By-Side/Simple + How this works", name: "sideHostedLabel", widget: "string", required: false}
+                  - {label: "Side-By-Side/Simple + How this works: panel heading", name: "sideHeading", widget: "string", required: false}
                   - {label: "Simple design: 'Tips' button", name: "tipsLabel", widget: "string", required: false}
                   - {label: "Simple design: 'Hide tips' button", name: "hideTipsLabel", widget: "string", required: false}
                   - {label: "Simple design: label for the tap-to-add example chips (for screen readers)", name: "tapToAddLabel", widget: "string", required: false}
@@ -433,7 +449,7 @@ collections:
                       - {label: "Icon", name: "icon", widget: "select", options: ["ic-layers", "ic-star", "ic-tool", "ic-clipboard", "ic-check-circle", "ic-target", "ic-compass", "ic-search", "ic-flag", "ic-book-open", "ic-edit", "ic-shield"]}
                       - {label: "Title", name: "title", widget: "string"}
                       - {label: "Short title (in the strip across the top)", name: "shortTitle", widget: "string"}
-                      - {label: "Summary", name: "summary", widget: "string"}
+                      - {label: "Summary (put **double stars** around words to bold them)", name: "summary", widget: "string"}
                       - {label: "Points", name: "bullets", widget: "list", field: {label: "Point", name: "point", widget: "string"}}
                       - {label: "Show the five-level circle map on this slide", name: "showLevels", widget: "boolean", default: false}
                   - {label: "Note (last slide)", name: "note", widget: "string", required: false}
@@ -482,12 +498,26 @@ collections:
                 name: "protectiveReminder"
                 widget: "object"
                 fields:
-                  - {label: "Heading", name: "heading", widget: "string"}
-                  - {label: "Text", name: "text", widget: "text"}
+                  - {label: "Heading (Interventions and Treatment Plan) when top protective factors are picked", name: "heading", widget: "string"}
+                  - {label: "Heading when none are picked yet (every mapped protective factor shows)", name: "allHeading", widget: "string"}
+                  - {label: "Sentence under the heading (top protective factors picked)", name: "introText", widget: "text"}
+                  - {label: "Sentence under the heading (none picked yet)", name: "allIntroText", widget: "text"}
+                  - {label: "Label above the three actions", name: "text", widget: "text"}
+                  - {label: "Action 1: amplify", name: "amplifyText", widget: "string"}
+                  - {label: "Action 1: amplify hint", name: "amplifyHint", widget: "string", required: false}
+                  - {label: "Action 2: safety plan link text", name: "safetyPlanLinkText", widget: "string"}
+                  - {label: "Action 3: hope box link text", name: "hopeKitLinkText", widget: "string"}
+                  - {label: "Treatment Library practice the hope box link opens", name: "hopeKitPractice", widget: "string"}
                   - {label: "Text when none are mapped", name: "emptyText", widget: "string"}
-                  - {label: "Safety plan link text", name: "safetyPlanLinkText", widget: "string"}
-                  - {label: "Hope kit link text", name: "hopeKitLinkText", widget: "string"}
-                  - {label: "Treatment Library practice the hope kit link opens", name: "hopeKitPractice", widget: "string"}
+                  - {label: "Interventions: text when no top protective factors are picked yet", name: "pickFirstText", widget: "string"}
+                  - {label: "Interventions: link to the safety plan", name: "openSafetyPlanText", widget: "string"}
+                  - {label: "Interventions: link to the hope box", name: "openHopeBoxText", widget: "string"}
+                  - {label: "Short label: amplify (on the Treatment Plan, PDF and email)", name: "amplifyShort", widget: "string"}
+                  - {label: "Short label: safety plan", name: "safetyPlanShort", widget: "string"}
+                  - {label: "Short label: hope box", name: "hopeBoxShort", widget: "string"}
+                  - {label: "Treatment Plan table: protective factor column", name: "factorColLabel", widget: "string"}
+                  - {label: "Treatment Plan table: how you'll use it column", name: "howColLabel", widget: "string"}
+                  - {label: "Treatment Plan table: when nothing is picked for a factor", name: "noActionText", widget: "string"}
               - label: "Treatment Library link (top of Select Interventions; opens in a new tab)"
                 name: "libraryLink"
                 widget: "object"
@@ -534,6 +564,8 @@ collections:
                   - {label: "Button Label", name: "buttonLabel", widget: "string"}
                   - {label: "Email Address", name: "address", widget: "string"}
                   - {label: "Hint Text", name: "hint", widget: "text"}
+                  - {label: "Hover note: heading", name: "whyHeading", widget: "string"}
+                  - {label: "Hover note: why share a copy with the Rise team", name: "whyText", widget: "text"}
               - label: "Treatment Goal (in the printed plan and email; the goal card at the top of the page is under Site-wide → Goal)"
                 name: "goal"
                 widget: "object"
@@ -546,6 +578,7 @@ collections:
                 fields:
                   - {label: "Heading", name: "heading", widget: "string"}
                   - {label: "Intro", name: "intro", widget: "text"}
+                  - {label: "Progress label ({done} and {total} fill in)", name: "progressLabel", widget: "string"}
                   - label: "Items"
                     name: "items"
                     widget: "list"
@@ -613,6 +646,7 @@ collections:
                   - {label: "Intro", name: "intro", widget: "text"}
                   - {label: "Button text (before the step name, e.g. 'Add to')", name: "addLabel", widget: "string"}
                   - {label: "Added label", name: "addedLabel", widget: "string"}
+                  - {label: "Tag on factors marked 'Add to the safety plan' in the planner", name: "markedLabel", widget: "string", required: false}
 
       - file: "content/resources.json"
         name: "resourceLibrary"

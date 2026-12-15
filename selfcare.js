@@ -29,13 +29,15 @@ function render(data) {
   document.getElementById('scQuote').innerHTML = `"${sc.quote.text}"<cite>— ${sc.quote.cite}</cite>`;
 
   // A card with an href (e.g. Schedule a Consultation → Consultation) is a link.
-  document.getElementById('scItems').innerHTML = sc.items.map(it => {
+  document.getElementById('scItems').innerHTML = sc.items.map((it, i) => {
     const tag = it.href ? 'a' : 'div';
     return `
-    <${tag} class="sc-item${it.href ? ' sc-item-link' : ''}"${it.href ? ` href="${it.href}"` : ''}>
-      <div class="sc-icon-wrap">${icon(it.icon)}</div>
-      <h4>${it.title}</h4>
-      <p>${it.body}</p>
+    <${tag} class="sc-item sc-item-${i + 1}${it.href ? ' sc-item-link' : ''}"${it.href ? ` href="${it.href}"` : ''}>
+      ${typeof SELFCARE_TILE_SCENES !== 'undefined' && SELFCARE_TILE_SCENES[i] ? `<div class="sc-preview" aria-hidden="true">${SELFCARE_TILE_SCENES[i]}</div>` : ''}
+      <div class="sc-item-body">
+        <h4><span class="sc-icon-wrap">${icon(it.icon)}</span>${it.title}</h4>
+        <p>${it.body}</p>
+      </div>
     </${tag}>`;
   }).join('');
 
@@ -57,6 +59,8 @@ function render(data) {
     </div>`).join('');
 
   document.getElementById('scWowIntro').textContent = sc.wallOfWins.intro;
+  // Animated scene (scenes.js) atop the Wall of Wins.
+  if (typeof SELFCARE_SCENES !== 'undefined') document.getElementById('scWowIllus').innerHTML = SELFCARE_SCENES.wins;
   document.getElementById('scWowNoteText').textContent = sc.wallOfWins.prototypeNote;
   document.getElementById('wowNameInput').placeholder = sc.wallOfWins.nameFieldPlaceholder;
   document.getElementById('wowTextInput').placeholder = sc.wallOfWins.formPlaceholder;
@@ -92,12 +96,14 @@ function mindfulCardHtml(config, variant) {
     <p class="mindful-intro">${config.intro}</p>
     <button type="button" class="btn btn-outline mindful-start-btn" data-mindful-start="${variant}">${config.startLabel}</button>
     <div class="mindful-practice" data-mindful-practice="${variant}" hidden>
-      <div class="mindful-breath" data-mindful-breath="${variant}">
-        <div class="mindful-breath-circle">
-          <span class="mindful-breath-label" data-mindful-breathlabel="${variant}">Breathe in</span>
+      <div class="mindful-practice-grid">
+        <div class="mindful-breath" data-mindful-breath="${variant}">
+          <div class="mindful-breath-circle">
+            <span class="mindful-breath-label" data-mindful-breathlabel="${variant}" aria-live="polite">Breathe in</span>
+          </div>
         </div>
+        <ol class="mindful-prompts">${config.prompts.map((p, i) => `<li><span class="mindful-step">${i + 1}</span><span>${p}</span></li>`).join('')}</ol>
       </div>
-      <ul class="mindful-prompts">${config.prompts.map(p => `<li>${p}</li>`).join('')}</ul>
       <button type="button" class="btn btn-primary mindful-stop-btn" data-mindful-stop="${variant}">${config.stopLabel}</button>
     </div>`;
 }
@@ -112,10 +118,13 @@ function initMindfulness() {
 
   function startPractice(variant) {
     const practice = document.querySelector(`[data-mindful-practice="${variant}"]`);
-    const circle = document.querySelector(`[data-mindful-breath="${variant}"]`);
+    const circle = document.querySelector(`[data-mindful-breath="${variant}"] .mindful-breath-circle`);
     const label = document.querySelector(`[data-mindful-breathlabel="${variant}"]`);
     if (!practice) return;
     practice.hidden = false;
+    // While practising, the Begin button steps aside (I'm ready brings it back).
+    document.querySelector(`[data-mindful-start="${variant}"]`).hidden = true;
+    clearTimeout(timers[variant]);
     circle.classList.add('is-breathing');
     let phaseIndex = 0;
     (function cyclePhase() {
@@ -128,10 +137,13 @@ function initMindfulness() {
 
   function stopPractice(variant) {
     const practice = document.querySelector(`[data-mindful-practice="${variant}"]`);
-    const circle = document.querySelector(`[data-mindful-breath="${variant}"]`);
+    const circle = document.querySelector(`[data-mindful-breath="${variant}"] .mindful-breath-circle`);
     clearTimeout(timers[variant]);
     if (practice) practice.hidden = true;
     if (circle) circle.classList.remove('is-breathing');
+    const start = document.querySelector(`[data-mindful-start="${variant}"]`);
+    start.hidden = false;
+    start.focus();
   }
 
   document.querySelectorAll('[data-mindful-start]').forEach(btn => {

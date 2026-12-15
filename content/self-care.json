@@ -3,7 +3,7 @@
     "sectionLabel": "Therapist Self-Care",
     "heading": "Therapist Self-Care",
     "concern": "This work takes a personal toll.",
-    "intro": "Working with youth at risk for suicide is some of the hardest clinical work there is. These tools help you spot burnout early, build resilience into your practice, provide tips and tricks from your peers, and let you schedule a consultation call with our licensed clinical psychologist.",
+    "intro": "This work is hard. These tools help you spot burnout early, build resilience, learn from peers, and talk to someone when you need to.",
     "quote": {
       "text": "I can tolerate darkness.",
       "cite": "Rise therapist"
@@ -17,48 +17,48 @@
       {
         "icon": "i-heart",
         "title": "Self-Care Tip Sheets",
-        "body": "Ideas curated for and by therapists doing high-acuity work."
+        "body": "Ideas from therapists doing this work."
       },
       {
         "icon": "i-play-circle",
         "title": "Therapist Stories",
-        "body": "Videos and testimonials from therapists sharing real challenges and how they navigated them."
+        "body": "Real challenges, and how peers got through them."
       },
       {
         "icon": "i-moon",
         "title": "Pre-Session Mindfulness",
-        "body": "Brief grounding practices to prepare for emotionally demanding sessions."
+        "body": "Quick grounding before a hard session."
       },
       {
         "icon": "i-calendar",
         "title": "Schedule a Consultation",
-        "body": "Book time with a clinical psychologist or Rise team member for peer support.",
+        "body": "Talk with a psychologist or the Rise team.",
         "href": "consultation.html"
       }
     ],
     "why": {
       "heading": "Why This Matters",
-      "intro": "Building resilience into your practice isn't a luxury — it's part of doing this work well and staying in it for the long haul.",
+      "intro": "Caring for yourself is part of doing this work well.",
       "cards": [
         {
           "colorClass": "why-icon-teal",
           "icon": "i-heart",
           "lead": "This work is hard — and that's not a reflection of your skill.",
-          "body": "Vicarious trauma and compassion fatigue are a normal response to sustained high-acuity work, not a sign you're doing something wrong.",
+          "body": "Vicarious trauma and compassion fatigue are normal responses, not a sign you are doing something wrong.",
           "citation": ""
         },
         {
           "colorClass": "why-icon-orange",
           "icon": "i-users",
           "lead": "You're not doing this alone.",
-          "body": "Every therapist on the Rise roster carries a caseload like yours — peer support and consultation exist because this work is genuinely heavier when carried solo.",
+          "body": "Every Rise therapist carries a caseload like yours. Support exists because this work is heavier alone.",
           "citation": ""
         },
         {
           "colorClass": "why-icon-yellow",
           "icon": "i-zap",
           "lead": "Therapist burnout is real, and support helps.",
-          "body": "Therapists doing this work report high exhaustion and emotional demand, and need more support",
+          "body": "Therapists in this work report high exhaustion and need more support",
           "citation": "Villarreal-Otalora et al., 2023"
         }
       ]
@@ -83,8 +83,8 @@
     ],
     "wallOfWins": {
       "heading": "Wall of Wins",
-      "intro": "A place to celebrate the small (and big) wins — share one, or just read what others have shared.",
-      "prototypeNote": "Prototype preview: entries you add here are visible only in your browser and reset when you reload the page. Nothing is saved or shared with other therapists yet.",
+      "intro": "Celebrate a win, big or small, or read what others shared.",
+      "prototypeNote": "Preview: wins you add stay in this browser only and clear when you reload.",
       "nameFieldPlaceholder": "Your name or initials (optional)",
       "formPlaceholder": "Share a win, a moment of pride, or just how you're doing today...",
       "submitLabel": "Share",
@@ -113,12 +113,12 @@
     },
     "mindfulness": {
       "heading": "Session Mindfulness",
-      "intro": "A brief grounding practice before a hard session, and a brief reset after one.",
+      "intro": "Ground yourself before a hard session. Reset after.",
       "pre": {
         "icon": "i-moon",
         "title": "Pre-Session Mindfulness",
         "subtitle": "Before you begin",
-        "intro": "Take a minute to ground yourself before you walk in.",
+        "intro": "A minute to ground yourself before you walk in.",
         "startLabel": "Begin practice",
         "stopLabel": "I'm ready",
         "prompts": [
@@ -131,7 +131,7 @@
         "icon": "i-sun",
         "title": "Post-Session Mindfulness",
         "subtitle": "After you finish",
-        "intro": "Take a minute to reset before you move to the next thing.",
+        "intro": "A minute to reset before the next thing.",
         "startLabel": "Begin practice",
         "stopLabel": "Done",
         "prompts": [
