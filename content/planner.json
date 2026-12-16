@@ -4,7 +4,7 @@
     "topFactorsNote": "We suggest choosing **at least 3** risk factors to target in treatment. There may be more, and adding more is OK too.",
     "addButtonLabel": "Add",
     "heading": "Treatment Planning Tool",
-    "subheading": "Use this tool to create a personalized treatment plan for your client. Clients are embedded in ecosystems with multiple layers, each of which holds risk and protective factors. This tools helps you map out what drives and protects against your client's suicide risk and develop a treatment plan that explicitly targets these factors.",
+    "subheading": "Use this tool to create a personalized treatment plan for your client. Clients are embedded in ecosystems with multiple layers, each of which holds risk and protective factors. This tool helps you map out what drives and protects against your client's suicide risk and develop a treatment plan that explicitly targets these factors.",
     "factorGroups": {
       "protective": {
         "heading": "Protective factors to amplify",
@@ -136,7 +136,7 @@
     },
     "reviewButtonLabel": "Review Plan",
     "reviewHeading": "Review Your Client Ecological Formulation",
-    "intro": "First, you will map the risk and protective factors in your client's world, from the individual to the community layers, to find the right treatment targets. \n\nSecond, you will select the top factors that you plan to target in your treatment. With only 12 sessions, this step helps you refine your treatment focus.\n\nThird, you will choose evidence-based practices that address each target to build your treatment plan, with a focus on amplifying protective factors throughout.\n\nFourth, you will review and finalize your treatment plan.",
+    "intro": "**First**, you will map the risk and protective factors in your client's world, from the individual to the community layers, to find the right treatment targets. \n\n**Second**, you will select the top factors that you plan to target in your treatment. With only 12 sessions, this step helps you refine your treatment focus.\n\n**Third**, you will choose evidence-based practices that address each target to build your treatment plan, with a focus on amplifying protective factors throughout.\n\n**Fourth**, you will review and finalize your treatment plan.",
     "fullMap": {
       "stepLabel": "Full Map",
       "title": "Your Full Map",

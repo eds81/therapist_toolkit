@@ -358,8 +358,8 @@ collections:
             fields:
               - {label: "Section Label", name: "sectionLabel", widget: "string"}
               - {label: "Heading", name: "heading", widget: "string"}
-              - {label: "Subheading", name: "subheading", widget: "string", required: false}
-              - {label: "Intro", name: "intro", widget: "text", hint: "Leave a blank line between paragraphs."}
+              - {label: "Subheading (shown as the first intro paragraph; **double stars** bold words)", name: "subheading", widget: "text", required: false}
+              - {label: "Intro", name: "intro", widget: "text", hint: "Leave a blank line between paragraphs. Put **double stars** around words to bold them, e.g. **First**."}
               - {label: "Disclaimer", name: "disclaimer", widget: "text", hint: "Shown above the tool. Keep this — it's the clinical-judgment safeguard."}
               - {label: "Risk Column Label", name: "riskColumnLabel", widget: "string"}
               - {label: "Protective Column Label", name: "protectiveColumnLabel", widget: "string"}

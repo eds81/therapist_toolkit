@@ -4188,3 +4188,232 @@ body.simple-show-tips .is-side-design .planner-side { position: static; }
 /* No small label bars above page and section titles, site-wide */
 .section-label { display: none !important; }
 .is-calm-design .planner-subheading { font-weight: 400; color: var(--text-mid); }
+
+/* One title size on every page (the home page's welcome headline stays larger) */
+#aboutPageHeading, #roadmapHeading, #spHeading, #plannerHeading, #reslibHeading,
+#refHeading, #schHeading, #scHeading, #scConsultHeading { font-size: clamp(28px, 4vw, 42px) !important; line-height: 1.15; }
+/* Consultation: no small label above the title (like the other pages) */
+.consult-eyebrow { display: none !important; }
+/* Planning tool intro: bold words (e.g. First, Second) in the text colour */
+.planner-intro strong { color: var(--text); font-weight: 800; }
+
+/* Planning tool intro: a looping scene of the four steps beside the text; the
+   matching bold word (First…Fourth) turns teal while its phase plays */
+.planner-header .section-inner { position: relative; }
+.planner-hero-illus { position: absolute; right: 24px; top: 72px; width: 330px; pointer-events: none; }
+@keyframes pisPhase { 0% { opacity: 0; } 3% { opacity: 1; } 22% { opacity: 1; } 25%, 100% { opacity: 0; } }
+@keyframes pisWord { 0% { color: var(--text); } 3%, 22% { color: var(--teal); } 25%, 100% { color: var(--text); } }
+.pis-phase { opacity: 0; animation: pisPhase 16s ease-in-out infinite; }
+.pis-phase-2 { animation-delay: 4s; } .pis-phase-3 { animation-delay: 8s; } .pis-phase-4 { animation-delay: 12s; }
+.planner-intro p strong { animation: pisWord 16s ease-in-out infinite; }
+.planner-intro p:nth-child(2) strong { animation-delay: 4s; } .planner-intro p:nth-child(3) strong { animation-delay: 8s; } .planner-intro p:nth-child(4) strong { animation-delay: 12s; }
+/* within each phase: pills slide in, a star drops, chips appear, checks draw */
+@keyframes pisPill { 0%, 100% { transform: translateX(-60px); opacity: 0; } 8%, 22% { transform: none; opacity: 1; } }
+@keyframes pisStar { 0%, 100% { transform: translate(296px, 20px) scale(.4); opacity: 0; } 6%, 22% { transform: translate(296px, 64px) scale(1); opacity: 1; } }
+@keyframes pisChip { 0%, 100% { opacity: 0; transform: translateY(-6px); } 6%, 22% { opacity: 1; transform: none; } }
+@keyframes pisCheck { 0%, 100% { stroke-dashoffset: 1; } 6%, 22% { stroke-dashoffset: 0; } }
+.pis-pill { animation: pisPill 16s ease-out infinite; animation-delay: var(--d, 0s); }
+.pis-star { animation: pisStar 16s cubic-bezier(.2,.8,.3,1.3) infinite 4.3s; }
+.pis-phase-3 .pis-chip { animation: pisChip 16s ease-out infinite; animation-delay: calc(8s + var(--d, 0s)); }
+.pis-check { stroke-dasharray: 1; stroke-dashoffset: 1; animation: pisCheck 16s ease-out infinite; animation-delay: calc(12s + var(--d, 0s)); }
+@media (max-width: 1180px) { .planner-hero-illus { width: 260px; top: 90px; } .planner-intro { max-width: calc(100% - 290px); } .planner-subheading { max-width: calc(100% - 290px); } }
+@media (max-width: 860px) {
+  .planner-hero-illus { position: static; width: 100%; max-width: 280px; margin: 8px 0 4px; }
+  .planner-intro, .planner-subheading { max-width: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pis-phase, .pis-pill, .pis-star, .pis-chip, .pis-check, .planner-intro p strong { animation: none !important; }
+  .pis-phase-1 { opacity: 1; }
+}
+@media print { .planner-hero-illus { display: none !important; } }
+
+/* Smoother hand-offs in the intro scene: each step fades and rises in while the
+   last drifts up and out (a short crossfade), and the bold word eases in step */
+@keyframes pisPhase {
+  0%   { opacity: 0; transform: translateY(10px) scale(.97); }
+  5%   { opacity: 1; transform: none; }
+  21%  { opacity: 1; transform: none; }
+  26%  { opacity: 0; transform: translateY(-10px) scale(.98); }
+  100% { opacity: 0; transform: translateY(-10px) scale(.98); }
+}
+@keyframes pisWord {
+  0%   { color: var(--text); }
+  5%   { color: var(--teal); }
+  21%  { color: var(--teal); }
+  26%  { color: var(--text); }
+  100% { color: var(--text); }
+}
+.pis-phase { transform-box: fill-box; transform-origin: 50% 50%; animation-timing-function: cubic-bezier(.45, 0, .25, 1); }
+.planner-intro p strong { animation-timing-function: cubic-bezier(.45, 0, .25, 1); }
+/* the pieces inside each step arrive once their step has faded in */
+@keyframes pisPill { 0% { transform: translateX(-50px); opacity: 0; } 7% { transform: none; opacity: 1; } 100% { transform: none; opacity: 1; } }
+@keyframes pisStar { 0% { transform: translate(296px, 24px) scale(.4) rotate(-40deg); opacity: 0; } 6% { transform: translate(296px, 64px) scale(1) rotate(0); opacity: 1; } 100% { transform: translate(296px, 64px) scale(1); opacity: 1; } }
+@keyframes pisChip { 0% { opacity: 0; transform: translateY(-6px); } 5% { opacity: 1; transform: none; } 100% { opacity: 1; transform: none; } }
+@keyframes pisCheck { 0% { stroke-dashoffset: 1; } 5% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 0; } }
+.pis-pill { animation: pisPill 16s cubic-bezier(.2, .8, .3, 1) infinite; animation-delay: calc(.6s + var(--d, 0s)); }
+.pis-star { animation: pisStar 16s cubic-bezier(.2, .8, .3, 1.3) infinite 4.9s; }
+.pis-phase-3 .pis-chip { animation: pisChip 16s ease-out infinite; animation-delay: calc(8.6s + var(--d, 0s)); }
+.pis-check { animation: pisCheck 16s ease-out infinite; animation-delay: calc(12.6s + var(--d, 0s)); }
+/* true crossfade: each step starts leaving just before the next arrives, and they overlap */
+@keyframes pisPhase {
+  0%    { opacity: 0; transform: translateY(10px) scale(.97); }
+  6%    { opacity: 1; transform: none; }
+  22.5% { opacity: 1; transform: none; }
+  28.5% { opacity: 0; transform: translateY(-10px) scale(.98); }
+  100%  { opacity: 0; transform: translateY(-10px) scale(.98); }
+}
+@keyframes pisWord {
+  0%    { color: var(--text); }
+  6%    { color: var(--teal); }
+  22.5% { color: var(--teal); }
+  28.5% { color: var(--text); }
+  100%  { color: var(--text); }
+}
+/* the outgoing step fades exactly as the incoming one rises, so the scene never dims */
+@keyframes pisPhase {
+  0%   { opacity: 0; transform: translateY(8px); }
+  6%   { opacity: 1; transform: none; }
+  25%  { opacity: 1; transform: none; }
+  31%  { opacity: 0; transform: translateY(-8px); }
+  100% { opacity: 0; transform: translateY(-8px); }
+}
+@keyframes pisWord {
+  0%   { color: var(--text); }
+  6%   { color: var(--teal); }
+  25%  { color: var(--teal); }
+  31%  { color: var(--text); }
+  100% { color: var(--text); }
+}
+.pis-phase, .planner-intro p strong { animation-timing-function: linear; }
+
+/* ── Intro steps, interactive (initIntroSteps): one step "on" at a time ── */
+/* the scene: the step that's on fades and rises in; the others fade out */
+.pis-phase { animation: none !important; opacity: 0; transform: translateY(8px); transition: opacity .8s ease, transform .8s ease; transform-box: fill-box; transform-origin: 50% 50%; }
+.pis-phase.is-on { opacity: 1; transform: none; }
+.pis-pill, .pis-star, .pis-chip, .pis-check { animation: none !important; }
+@keyframes pisPillIn { from { transform: translateX(-50px); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes pisStarIn { from { transform: translate(296px, 24px) scale(.4) rotate(-40deg); opacity: 0; } to { transform: translate(296px, 64px) scale(1); opacity: 1; } }
+@keyframes pisChipIn { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+@keyframes pisCheckIn { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+.pis-phase.is-on .pis-pill { animation: pisPillIn .7s cubic-bezier(.2,.8,.3,1) both !important; animation-delay: calc(var(--d, 0s) * .5 + .2s) !important; }
+.pis-phase.is-on .pis-star { animation: pisStarIn .7s cubic-bezier(.2,.8,.3,1.3) .4s both !important; }
+.pis-star { transform: translate(296px, 64px); }
+.pis-phase.is-on .pis-chip { animation: pisChipIn .5s ease-out both !important; animation-delay: calc(var(--d, 0s) * .6 + .2s) !important; }
+.pis-check { stroke-dasharray: 1; stroke-dashoffset: 0; }
+.pis-phase.is-on .pis-check { animation: pisCheckIn .45s ease-out both !important; animation-delay: calc(var(--d, 0s) * .6 + .2s) !important; }
+/* the text: the step that's on is full strength; the others fade back */
+.planner-intro p strong { animation: none !important; transition: color .5s ease; }
+.planner-intro.is-stepped p[data-step] { opacity: .38; transition: opacity .6s ease; cursor: pointer; border-radius: 8px; margin-left: -8px; padding: 2px 8px; }
+.planner-intro.is-stepped p[data-step]:hover { opacity: .7; }
+.planner-intro.is-stepped p[data-step].is-on { opacity: 1; }
+.planner-intro.is-stepped p[data-step].is-on strong { color: var(--teal); }
+.planner-intro.is-stepped p[data-step]:focus-visible { outline: 3px solid var(--yellow); outline-offset: 2px; }
+/* the dots under the scene */
+.pis-dots { display: flex; justify-content: center; gap: 8px; margin-top: 6px; pointer-events: auto; }
+.planner-hero-illus { pointer-events: auto; }
+.pis-dot { width: 10px; height: 10px; border-radius: 50%; border: 0; padding: 0; background: var(--cream-dark); cursor: pointer; transition: background .3s, transform .3s; }
+.pis-dot.is-on { background: var(--teal); transform: scale(1.3); }
+.pis-dot:hover { background: #9CC9D0; }
+.pis-dot:focus-visible { outline: 3px solid var(--yellow); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) {
+  .pis-phase, .planner-intro.is-stepped p[data-step] { transition: none; }
+  .pis-phase.is-on .pis-pill, .pis-phase.is-on .pis-star, .pis-phase.is-on .pis-chip, .pis-phase.is-on .pis-check { animation: none !important; }
+}
+@media (prefers-reduced-motion: reduce) { .pis-phase-1:not(.is-on) { opacity: 0; } }
+
+/* Intro steps as cards in The Goal's style; the step that's on is full strength */
+.planner-intro .pi-card { margin: 0 0 10px; max-width: 760px; }
+.planner-intro .pi-card:last-child { margin-bottom: 0; }
+.planner-intro.is-stepped .pi-card { opacity: .42; transition: opacity .6s ease, border-color .6s ease, box-shadow .6s ease; cursor: pointer; border-left-color: var(--teal-light); box-shadow: none; }
+.planner-intro.is-stepped .pi-card:hover { opacity: .75; }
+.planner-intro.is-stepped .pi-card.is-on { opacity: 1; border-left-color: var(--teal); box-shadow: var(--shadow-sm); }
+.planner-intro.is-stepped .pi-card:focus-visible { outline: 3px solid var(--yellow); outline-offset: 2px; }
+.planner-intro .pi-card .goal-banner-context { margin-bottom: 0; }
+.planner-intro .pi-card .goal-banner-context strong { color: inherit; }
+@media (prefers-reduced-motion: reduce) { .planner-intro.is-stepped .pi-card { transition: none; } }
+.is-minimal-design .planner-header .goal-banner.pi-card { display: flex !important; }
+.planner-intro .pi-card .goal-banner-headline { color: var(--teal-dark); font-weight: 900; }
+/* Compact step cards, two by two */
+.planner-intro:has(.pi-card) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; max-width: 820px; }
+.planner-intro .pi-card { margin: 0 !important; max-width: none; padding: 10px 14px; gap: 10px; border-width: 1.5px; border-left-width: 4px; border-radius: 10px; }
+.planner-intro .pi-card .goal-banner-icon { width: 28px; height: 28px; }
+.planner-intro .pi-card .goal-banner-icon svg { width: 15px; height: 15px; }
+.planner-intro .pi-card .goal-banner-body { gap: 0; }
+.planner-intro .pi-card .goal-banner-label { font-size: 10px; letter-spacing: .08em; }
+.planner-intro .pi-card .goal-banner-headline { font-size: 15px; line-height: 1.25; }
+.planner-intro .pi-card .goal-banner-context { font-size: 13px; line-height: 1.45; margin-top: 2px; }
+@media (max-width: 860px) { .planner-intro:has(.pi-card) { max-width: none; } }
+@media (max-width: 600px) { .planner-intro:has(.pi-card) { grid-template-columns: 1fr; gap: 8px; } }
+
+/* Most compact: one slim row of step cards (label + stage name); the active
+   step's sentence shows once, under the row */
+.planner-intro:has(.pi-card) { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; max-width: 820px; }
+.planner-intro .pi-card { padding: 7px 10px; gap: 8px; align-items: center; border-left-width: 3px; }
+.planner-intro .pi-card .goal-banner-icon { width: 22px; height: 22px; }
+.planner-intro .pi-card .goal-banner-icon svg { width: 12px; height: 12px; }
+.planner-intro .pi-card .goal-banner-label { font-size: 9.5px; }
+.planner-intro .pi-card .goal-banner-headline { font-size: 13px; line-height: 1.2; }
+.planner-intro .pi-card .goal-banner-context { display: none; }
+.planner-intro.is-stepped .pi-card { opacity: .55; }
+.planner-intro.is-stepped .pi-card.is-on { opacity: 1; }
+.pi-detail { grid-column: 1 / -1; margin: 2px 0 0; font-size: 15px; color: var(--text-mid); line-height: 1.55; min-height: 3.1em; }
+@keyframes piDetailIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+.pi-detail.is-in { animation: piDetailIn .45s ease-out; }
+@media (max-width: 1180px) { .planner-intro:has(.pi-card) { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .planner-intro:has(.pi-card) { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (prefers-reduced-motion: reduce) { .pi-detail.is-in { animation: none; } }
+
+/* Treatment Library header, compact: the curation note and The Goal side by
+   side; the PDF note as one small line */
+.reslib-hero .section-inner { padding-bottom: 20px; }
+.reslib-hero .section-intro { margin-bottom: 16px; }
+.reslib-hero-boxes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; max-width: 980px; margin-bottom: 10px; align-items: stretch; }
+.reslib-hero-boxes > [hidden] { display: none !important; }
+.reslib-hero-boxes .reslib-curation, .reslib-hero-boxes .goal-banner { margin: 0; max-width: none; padding: 12px 14px; }
+.reslib-hero-boxes .reslib-curation p, .reslib-hero-boxes .goal-banner-context { font-size: 13px; line-height: 1.5; }
+.reslib-hero-boxes .goal-banner-icon { width: 32px; height: 32px; }
+.reslib-hero-boxes .goal-banner-icon svg { width: 17px; height: 17px; }
+.reslib-hero-boxes .goal-banner-headline { font-size: 15px; }
+.reslib-pdf-notice { background: none; border: 0; padding: 0; font-size: 12.5px; color: var(--text-light); display: flex; gap: 6px; align-items: center; max-width: none; }
+.reslib-pdf-notice::before { content: ''; width: 14px; height: 14px; flex-shrink: 0; border-radius: 50%; border: 2px solid var(--teal); box-sizing: border-box; background: radial-gradient(circle, var(--teal) 0 1.5px, transparent 2px); }
+@media (max-width: 760px) { .reslib-hero-boxes { grid-template-columns: 1fr; } }
+.reslib-hero + .reslib-main > .section-inner { padding-top: 16px; }
+
+/* ── One header spacing on every page ──
+   menu → title 80px · title → intro 16px · intro → next block 24px */
+.is-minimal-design .planner-header .section-inner,
+.consultation-page .section-inner { padding-top: 80px; }
+.about-header-split { align-items: start; }
+#aboutPageHeading, #roadmapHeading, #spHeading, #plannerHeading, #reslibHeading,
+#refHeading, #schHeading, #scHeading, #scConsultHeading { margin-top: 0 !important; margin-bottom: 16px !important; }
+#aboutPageIntro, #roadmapIntro, #spIntro, #plannerSubheading, #reslibSub,
+#refIntro, #schIntro, #scIntro, #scConsultIntro { margin-top: 0 !important; margin-bottom: 24px !important; }
+.consult-hero { margin-bottom: 24px; }
+.consult-hero #scConsultIntro { margin-bottom: 0 !important; }
+
+/* (the intro scene was removed: the text uses the full width) */
+.planner-intro, .planner-subheading { max-width: 820px !important; }
+
+/* Intro step cards: exactly The Goal card's size and look (two by two) */
+.planner-intro:has(.pi-card) { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 12px; max-width: 820px; }
+.planner-intro .pi-card {
+  padding: 16px 20px; gap: 14px; align-items: flex-start;
+  border: 2px solid var(--teal-light); border-left: 6px solid var(--teal); border-radius: var(--radius-sm);
+}
+.planner-intro .pi-card .goal-banner-icon { width: 40px; height: 40px; }
+.planner-intro .pi-card .goal-banner-icon svg { width: 22px; height: 22px; }
+.planner-intro .pi-card .goal-banner-body { gap: 2px; }
+.planner-intro .pi-card .goal-banner-label { font-size: 11px; letter-spacing: .1em; }
+.planner-intro .pi-card .goal-banner-headline { font-size: 18px; line-height: 1.3; }
+.planner-intro.is-stepped .pi-card { border-left-color: var(--teal-light); box-shadow: none; }
+.planner-intro.is-stepped .pi-card.is-on { border-left-color: var(--teal); box-shadow: var(--shadow-sm); }
+.pi-detail { font-size: 14px; line-height: 1.55; min-height: 2.4em; margin-top: 4px; }
+@media (max-width: 600px) { .planner-intro:has(.pi-card) { grid-template-columns: 1fr !important; } }
+/* Step cards in one row across the page (The Goal's size) */
+.planner-intro:has(.pi-card) { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; max-width: none !important; }
+.pi-detail { max-width: 820px; }
+@media (max-width: 1100px) { .planner-intro:has(.pi-card) { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; } }
+@media (max-width: 600px) { .planner-intro:has(.pi-card) { grid-template-columns: 1fr !important; } }
+
+/* Planning tool intro: plain paragraphs; the step words (FIRST…FOURTH) in capitals */
+.planner-intro p strong { text-transform: uppercase; letter-spacing: .04em; color: var(--text); font-weight: 800; }

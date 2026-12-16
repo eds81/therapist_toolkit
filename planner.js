@@ -704,9 +704,11 @@ function renderPlanner(data) {
 
   document.getElementById('plannerLabel').textContent = p.sectionLabel;
   document.getElementById('plannerHeading').textContent = p.heading;
-  document.getElementById('plannerSubheading').textContent = p.subheading || '';
+  document.getElementById('plannerSubheading').innerHTML = boldMarks(escapeXml(p.subheading || ''));
+  // The intro: plain paragraphs; **double stars** bold words (e.g. **First**,
+  // shown in capitals).
   document.getElementById('plannerIntro').innerHTML = String(p.intro || '').split(/\n\s*\n/)
-    .map(para => `<p>${escapeXml(para.trim())}</p>`).join('');
+    .map(x => x.trim()).filter(Boolean).map(para => `<p>${boldMarks(escapeXml(para))}</p>`).join('');
   // Five level steps: a note that they can be done in any order.
   const orderNote = document.getElementById('plannerOrderNote');
   orderNote.innerHTML = p.levelOrderNote ? `${icon('ic-compass', 'icon-sm')}<span>${escapeXml(p.levelOrderNote)}</span>` : '';
@@ -973,6 +975,7 @@ const ORIENT_PART_STEPS = [[...RING_ORDER, 'fullMap'], ['topFactors'], ['resourc
 // **double stars** in CMS text mark the words to bold (after escaping, so
 // nothing else in the text can turn into markup).
 function boldMarks(html) { return String(html).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>'); }
+
 
 function renderOrientation(data) {
   const p = data.planner;
