@@ -136,7 +136,7 @@
     },
     "reviewButtonLabel": "Review Plan",
     "reviewHeading": "Review Your Client Ecological Formulation",
-    "intro": "<strong> First </strong>, you will map the risk and protective factors in your client's world, from the individual to the community layers, to find the right treatment targets. \n\n<strong> Second </strong>, you will select the top factors that you plan to target in your treatment. With only 12 sessions, this step helps you refine your treatment focus.\n\n<strong> Third </strong>, you will choose evidence-based practices that address each target to build your treatment plan, with a focus on amplifying protective factors throughout.\n\n<strong> Fourth </strong>, you will review and finalize your treatment plan.",
+    "intro": "First, you will map the risk and protective factors in your client's world, from the individual to the community layers, to find the right treatment targets. \n\nSecond, you will select the top factors that you plan to target in your treatment. With only 12 sessions, this step helps you refine your treatment focus.\n\nThird, you will choose evidence-based practices that address each target to build your treatment plan, with a focus on amplifying protective factors throughout.\n\nFourth, you will review and finalize your treatment plan.",
     "fullMap": {
       "stepLabel": "Full Map",
       "title": "Your Full Map",
