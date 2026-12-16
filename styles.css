@@ -3376,7 +3376,6 @@ a.sc-item-link:focus-visible { outline: 3px solid var(--yellow); outline-offset:
 
 /* ── Minimal design: only what's needed to build the plan ── */
 .is-minimal-design .planner-header .section-label,
-.is-minimal-design .planner-header .planner-intro,
 .is-minimal-design .planner-header .planner-roadmap-link,
 .is-minimal-design .planner-header .goal-banner,
 .is-minimal-design .ps-desc,
@@ -4178,3 +4177,14 @@ body.simple-show-tips .is-side-design .planner-side { position: static; }
 .planner-topfactors-note svg { stroke: #B7950B; flex-shrink: 0; margin-top: 2px; }
 .planner-topfactors-note strong { color: var(--teal-dark); font-weight: 900; }
 .planner-topfactors-note[hidden] { display: none; }
+
+/* Planning tool intro: both paragraphs show (Tamar's new one in the
+   subheading slot, then the original intro), as regular text like the other
+   pages' intros */
+.planner-subheading { font-size: 16px; font-weight: 400; color: var(--text-mid); line-height: 1.7; max-width: 820px; margin: 10px 0 12px; }
+.is-minimal-design .planner-subheading { margin-bottom: 12px; }
+.is-minimal-design .planner-header .section-inner { padding-bottom: 8px; }
+
+/* No small label bars above page and section titles, site-wide */
+.section-label { display: none !important; }
+.is-calm-design .planner-subheading { font-weight: 400; color: var(--text-mid); }

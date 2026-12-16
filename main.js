@@ -32,9 +32,11 @@ function render(data) {
   }).join('');
   document.getElementById('heroHeadline').innerHTML = `${data.hero.headlineLine1}<br/>${data.hero.headlineLine2}`;
   document.getElementById('heroSub').innerHTML = data.hero.sub;
+  // The second button only shows when it has text (CMS: leave blank to hide).
+  const cta2 = data.hero.ctaSecondary || {};
   document.getElementById('heroActions').innerHTML = `
     <a href="${data.hero.ctaPrimary.href}" class="btn btn-primary">${data.hero.ctaPrimary.text}</a>
-    <a href="${data.hero.ctaSecondary.href}" class="btn btn-outline">${data.hero.ctaSecondary.text}</a>`;
+    ${cta2.text && cta2.href ? `<a href="${cta2.href}" class="btn btn-outline">${cta2.text}</a>` : ''}`;
 
   // Discover group outcomes PDF — shown as "coming soon" until a PDF is uploaded
   const outcomes = data.hero.discoverOutcomes;

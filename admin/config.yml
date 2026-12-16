@@ -43,8 +43,8 @@ collections:
                 name: "ctaSecondary"
                 widget: "object"
                 fields:
-                  - {label: "Text", name: "text", widget: "string"}
-                  - {label: "Link", name: "href", widget: "string"}
+                  - {label: "Text (leave blank to hide this button)", name: "text", widget: "string", required: false}
+                  - {label: "Link (e.g. roadmap.html)", name: "href", widget: "string", required: false}
               - label: "Discover Findings (link under the buttons; also shown on the About page)"
                 name: "discoverOutcomes"
                 widget: "object"
